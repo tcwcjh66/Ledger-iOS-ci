@@ -227,6 +227,12 @@ struct RootView: View {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { handle(url) }
                 }
             }
+            #if DEBUG
+            // 仅 Debug 测试包：CI 冒烟通过环境变量直接唤起指定深链，绕开系统「在 Ledger 中打开？」确认框
+            if let raw = ProcessInfo.processInfo.environment["LEDGER_SMOKE_ROUTE"], let url = URL(string: raw) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { handle(url) }
+            }
+#endif
             _ = fun.sync(store: store)
             alertFxTargetsIfNeeded()
             WatchSyncManager.shared.start(store: store)
