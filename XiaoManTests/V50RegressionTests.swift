@@ -94,7 +94,7 @@ final class V50RegressionTests: XCTestCase {
         let sim = AIFinanceButlerV5.simulateCutting(data: data, keywords: ["奶茶"], dailyOverride: 25, now: fixedNow)
         XCTAssertEqual(sim.monthlySave, 750, accuracy: 0.01)
         XCTAssertEqual(sim.yearlySave, 9125, accuracy: 0.01)
-        XCTAssertTrue(sim.message.contains("9125.00"))
+        XCTAssertTrue(sim.message.contains("9,125.00"))
 
         let real = AIFinanceButlerV5.simulateCutting(data: data, keywords: ["瑞幸咖啡"], now: fixedNow)
         XCTAssertEqual(real.yearlySave, 3041.67, accuracy: 0.05)
@@ -130,7 +130,7 @@ final class V50RegressionTests: XCTestCase {
         let budget = AIFinanceButlerV5.answer(question: "帮我生成下个月预算", data: data, now: fixedNow)
         XCTAssertTrue(budget.contains("建议下月总预算"), budget)
         let save = AIFinanceButlerV5.answer(question: "如果每天少喝一杯 25 元奶茶，一年能省多少？", data: data, now: fixedNow)
-        XCTAssertTrue(save.contains("9125.00"), save)
+        XCTAssertTrue(save.contains("9,125.00"), save)
         let habit = AIFinanceButlerV5.answer(question: "我有哪些消费习惯可以自动分类？", data: data, now: fixedNow)
         XCTAssertTrue(habit.contains("瑞幸") || habit.contains("消费习惯") || habit.contains("暂时还没有"), habit)
     }

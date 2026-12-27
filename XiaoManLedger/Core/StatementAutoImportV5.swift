@@ -198,7 +198,7 @@ enum StatementAutoImportV5 {
             guard let signed = parseSignedAmount((rest as NSString).substring(with: last.range)) else { skipped += 1; continue }
             let amount = abs(signed)
             if amount <= 0 { skipped += 1; continue }
-            let type: TxType = signed < 0 ? .expense : .expense
+            let type: TxType = signed < 0 ? .expense : .income
             let merchantPart = rest.replacingOccurrences(of: (rest as NSString).substring(with: last.range), with: " ")
                 .trimmingCharacters(in: CharacterSet(charactersIn: " \t,，|;；-"))
             let merchant = merchantPart.isEmpty ? "账单导入" : String(merchantPart.prefix(24))

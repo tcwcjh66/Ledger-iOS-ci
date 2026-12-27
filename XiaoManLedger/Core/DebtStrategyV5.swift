@@ -140,7 +140,7 @@ enum DebtStrategyEngine {
         let stillOwed = working.contains { $0.balance > 0.25 }
         let totalInterest = Money.round2(working.reduce(0) { $0 + $1.interest })
         let totalPaid = Money.round2(totalBalance + totalInterest)
-        let orderedFinal = priority(working)
+        let orderedFinal = initialOrder.compactMap { id in working.first { $0.id == id } }
         let items = orderedFinal.enumerated().map { idx, w in
             DebtStrategyItem(id: w.id, name: w.name, originalBalance: Money.round2(active.first { $0.id == w.id }?.remaining ?? 0),
                              aprPercent: w.apr, minimumPayment: Money.round2(active.first { $0.id == w.id }.flatMap { meta[$0.id]?.minimumPayment } ?? max(20, Money.round2((active.first { $0.id == w.id }?.remaining ?? 0) * 0.05))),
