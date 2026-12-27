@@ -528,7 +528,7 @@ final class V73RegressionTests: XCTestCase {
             tx("ok1", 10, "2026-12-27", note: "保留一"),
             tx("ok2", 20, "2026-12-28", note: "保留二"),
             tx("ok2", 25, "2026-12-28", note: "重复"),
-            tx("orphan", 30, "2026-12-28", account: "deleted", category: "deleted")
+            tx("orphan", 30, "2026-12-28", category: "deleted", account: "deleted")
         ])
         let before = data.transactions.count
         let result = DataHealthV73.repair(&data, now: fixedNow)
