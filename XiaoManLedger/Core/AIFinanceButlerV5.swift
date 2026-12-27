@@ -255,7 +255,8 @@ enum AIFinanceButlerV5 {
         let monthIncome = data.transactions.filter { $0.type == .income && $0.goalId == nil && String($0.date.prefix(7)) == currentYM }.reduce(0) { $0 + $1.amount }
 
         // 省钱模拟
-        if q.contains("省") || q.contains("少") {
+        let savingIntent = q.contains("省") || (q.contains("少") && !q.contains("多少"))
+        if savingIntent {
             let keys = ["奶茶", "咖啡", "外卖", "烟", "打车", "零食", "饮料", "游戏", "会员", "快递"]
             let matched = keys.filter { q.contains($0) }
             let keywords = matched.isEmpty ? ["这项消费"] : matched
