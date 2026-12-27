@@ -222,12 +222,8 @@ struct PersonalityPoster: View {
 private struct PersonaHeroCard: View {
     let p: SpendingPersona
 
-    private var gradient: Color {
+    private var gradient: LinearGradient {
         XMColor.funGradients[p.gradientIndex % XMColor.funGradients.count]
-    }
-
-    private var backgroundGradient: LinearGradient {
-        LinearGradient(colors: [Color.white.opacity(0.88), gradient.opacity(0.28)], startPoint: .top, endPoint: .bottom)
     }
 
     var body: some View {
@@ -256,13 +252,20 @@ private struct PersonaHeroCard: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity)
-        .background(backgroundGradient, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
+        .background {
+            RoundedRectangle(cornerRadius: 30, style: .continuous)
+                .fill(Color.white.opacity(0.86))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 30, style: .continuous)
+                        .fill(gradient.opacity(0.30))
+                }
+        }
         .overlay(RoundedRectangle(cornerRadius: 30, style: .continuous).strokeBorder(.white.opacity(0.9), lineWidth: 1.2))
         .shadow(color: XMColor.blue.opacity(0.16), radius: 16, y: 8)
     }
 
     private func traitChip(text: String, index: Int) -> some View {
-        let chipGradient: Color = XMColor.funGradients[(p.gradientIndex + index + 1) % XMColor.funGradients.count]
+        let chipGradient: LinearGradient = XMColor.funGradients[(p.gradientIndex + index + 1) % XMColor.funGradients.count]
         return Text(text)
             .font(.system(size: 12, weight: .bold))
             .foregroundStyle(XMColor.textPrimary.opacity(0.88))
