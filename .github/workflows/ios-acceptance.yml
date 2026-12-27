@@ -19,10 +19,11 @@ jobs:
           xcodebuild -version
           swift --version
 
-      - name: Run v3.9 + v4.0 + v5.0 + v6.0 + v7.0 regression tests (simulator)
+      - name: Run ALL XiaoManTests unit + regression tests (simulator)
         run: |
           set -o pipefail
           mkdir -p build
+          rm -rf build/TestResults.xcresult
           SIM_NAME=$(xcrun simctl list devices available | awk -F '(' '/^[[:space:]]+iPhone/ {gsub(/^[ \t]+|[ \t]+$/, "", $1); print $1; exit}')
           if [ -z "$SIM_NAME" ]; then
             echo "No iPhone simulator available"; xcrun simctl list devices available; exit 1
@@ -33,12 +34,79 @@ jobs:
             -scheme XiaoManLedger \
             -destination "platform=iOS Simulator,name=$SIM_NAME" \
             -derivedDataPath build/TestDerivedData \
-            -only-testing:XiaoManTests/V39RegressionTests \
-            -only-testing:XiaoManTests/V40RegressionTests \
-            -only-testing:XiaoManTests/V50RegressionTests \
-            -only-testing:XiaoManTests/V60RegressionTests \
-            -only-testing:XiaoManTests/V70RegressionTests \
+            -only-testing:XiaoManTests \
+            -enableCodeCoverage YES \
+            -resultBundlePath build/TestResults.xcresult \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/test.log
+
+      - name: Report code coverage (all targets)
+        if: always()
+        run: |
+          set -euo pipefail
+          test -d build/TestResults.xcresult
+          xcrun xccov view --report --json build/TestResults.xcresult > build/coverage.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open('build/coverage.json'))
+          total_exe = total_cov = 0
+          for t in d.get('targets', []):
+              exe = t.get('executableLines', 0)
+              cov = t.get('coveredLines', 0)
+              total_exe += exe
+              total_cov += cov
+              if exe:
+                  print(f"COVERAGE {t.get('name')}: {t.get('lineCoverage', 0) * 100:.1f}% ({cov}/{exe} lines)")
+          if total_exe:
+              print(f"COVERAGE TOTAL: {total_cov / total_exe * 100:.1f}% ({total_cov}/{total_exe} lines)")
+          PY
+
+      - name: UI smoke on simulator (launch + every deep link + screenshots)
+        run: |
+          set -euo pipefail
+          SIM_NAME=$(xcrun simctl list devices available | awk -F '(' '/^[[:space:]]+iPhone/ {gsub(/^[ \t]+|[ \t]+$/, "", $1); print $1; exit}')
+          test -n "$SIM_NAME"
+          xcrun simctl boot "$SIM_NAME" 2>/dev/null || true
+          xcrun simctl bootstatus "$SIM_NAME" -b
+          APP="build/TestDerivedData/Build/Products/Debug-iphonesimulator/XiaoManLedger.app"
+          test -d "$APP"
+          xcrun simctl uninstall "$SIM_NAME" com.xiaoman.ledger >/dev/null 2>&1 || true
+          xcrun simctl install "$SIM_NAME" "$APP"
+          xcrun simctl spawn "$SIM_NAME" defaults write com.xiaoman.ledger xm.didOnboarding -bool YES
+          mkdir -p build/smoke
+          routes=(
+            "add:add" "quick:quick" "bills:bills" "stats:stats" "me:me"
+            "mascot:mascot" "cashflow:cashflow" "scan:scan" "report:report" "rules:rules"
+            "networth:networth" "budgetplan:budgetplan" "ask:ask" "say:say"
+            "reminders:reminders" "autobook:autobook" "travel:travel" "webdav:webdav"
+            "familyshare:familyshare" "annualstory:annualstory" "security:security" "update:update" "butler:butler"
+            "receipt:receipt" "rules4:rules4" "budget5:budget5" "assets2:assets2" "coach:coach"
+            "family3:family3" "system4:system4" "themes2:themes2" "security4:security4" "release3:release3"
+            "reconcile7:reconcile7" "ai4:ai4" "invoice7:invoice7" "forecast7:forecast7" "radar7:radar7"
+            "scenes7:scenes7" "freedom7:freedom7" "watch7:watch7" "quality7:quality7" "vault7:vault7"
+            "story7:story7" "class7:class7"
+          )
+          passed=0
+          for item in "${routes[@]}"; do
+            name="${item%%:*}"; route="${item#*:}"
+            xcrun simctl terminate "$SIM_NAME" com.xiaoman.ledger >/dev/null 2>&1 || true
+            xcrun simctl launch "$SIM_NAME" com.xiaoman.ledger -xm.didOnboarding YES > "build/smoke/launch_${name}.txt"
+            OUT=$(cat "build/smoke/launch_${name}.txt")
+            PID="${OUT##*: }"
+            sleep 2
+            if ! kill -0 "$PID" 2>/dev/null; then
+              echo "SMOKE FAIL launch $name (pid=$PID)"; cat "build/smoke/launch_${name}.txt"; exit 1
+            fi
+            xcrun simctl openurl "$SIM_NAME" "xiaoman://$route"
+            sleep 2
+            if ! kill -0 "$PID" 2>/dev/null; then
+              echo "SMOKE FAIL route $name (process exited after openurl)"; exit 1
+            fi
+            xcrun simctl io "$SIM_NAME" screenshot "build/smoke/${name}.png" >/dev/null
+            echo "SMOKE PASS $name"
+            passed=$((passed + 1))
+          done
+          xcrun simctl terminate "$SIM_NAME" com.xiaoman.ledger >/dev/null 2>&1 || true
+          echo "SMOKE ALL PASSED: $passed / ${#routes[@]}"
 
       - name: Build LedgerWatch (watchOS Simulator)
         run: |
@@ -73,4 +141,16 @@ jobs:
           name: Ledger-iOS-v7.0-unsigned-ipa
           path: build/Ledger-iOS-v*-unsigned.ipa
           if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload full test report, coverage & smoke screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ledger-v7.0-full-test-evidence
+          path: |
+            build/test.log
+            build/coverage.json
+            build/smoke/*.png
+          if-no-files-found: ignore
           retention-days: 14
