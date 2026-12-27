@@ -173,6 +173,7 @@ struct HomeView: View {
             .padding(.top, 12)
             .contentTransition(.numericText())
             .accessibilityLabel(privacyMask ? "本月支出已隐藏" : "本月支出 \(Money.symbol(st.expense))")
+            .accessibilityIdentifier("home.monthExpense")
 
             HStack(spacing: 12) {
                 Text("收入 \(privacyMask ? "¥••••" : Money.symbol(st.income))")

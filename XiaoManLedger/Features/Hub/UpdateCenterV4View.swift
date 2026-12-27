@@ -44,8 +44,10 @@ struct UpdateCenterV4View: View {
                 .font(XMFont.rounded(26, weight: .heavy)).foregroundStyle(.white)
             Text("v7.0「AI 原生 · 长期可用」：对账中心、本地 AI 4.0、报销票据、12 个月预测、订阅雷达、场景账本、数据自由、Watch 3.0 与小组件 4.0、年度故事、财务小课堂、隐私保险箱与零闪退稳定性全面到位。")
                 .font(.system(size: 12.5, weight: .semibold)).foregroundStyle(.white.opacity(0.94)).lineSpacing(2)
+            Text("v7.1 质量完善：新增 XCUITest 按钮级真实交互（记一笔 / 重置示例 / 一键清空 / 重启持久化），Apple Watch 伴侣 App 正式嵌入 iOS 安装包。")
+                .font(.system(size: 11.5, weight: .semibold)).foregroundStyle(.white.opacity(0.9)).lineSpacing(2)
             HStack(spacing: 8) {
-                miniPill("iPhone 专用")
+                miniPill("iPhone + Apple Watch")
                 miniPill("免费 Apple ID 侧载")
                 miniPill("零第三方库")
                 Spacer(minLength: 0)

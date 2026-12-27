@@ -41,6 +41,17 @@
                ReferencedContainer = "container:XiaoManLedger.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "T00000000000000000000006"
+               BuildableName = "XiaoManUITests.xctest"
+               BlueprintName = "XiaoManUITests"
+               ReferencedContainer = "container:XiaoManLedger.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

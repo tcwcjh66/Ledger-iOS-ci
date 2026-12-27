@@ -142,6 +142,7 @@ struct AddTransactionSheet: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("add.category.\(cat.id)")
                 .animation(.snappy(duration: 0.2), value: selected)
             }
         }
@@ -405,6 +406,7 @@ struct AddTransactionSheet: View {
                             .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                         }
                         .buttonStyle(KeypadButtonStyle())
+                        .accessibilityIdentifier("add.key.\(key)")
                     }
                 }
             }
@@ -430,7 +432,8 @@ struct AddTransactionSheet: View {
             }
             GlassPrimaryButton(isEditing ? "保存修改" : "保存", systemImage: "checkmark",
                                tint: draft.type == .income ? XMColor.green : XMColor.blue,
-                               isEnabled: draft.amount > 0 && !draft.accountId.isEmpty) {
+                               isEnabled: draft.amount > 0 && !draft.accountId.isEmpty,
+                               accessibilityID: "add.save") {
                 save()
             }
         }

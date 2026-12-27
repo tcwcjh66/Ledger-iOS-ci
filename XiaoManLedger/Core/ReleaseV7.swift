@@ -19,8 +19,8 @@ struct ReleaseGateV7: Identifiable, Equatable, Sendable {
 }
 
 enum ReleaseQualityV7 {
-    static let version = "7.0.0"
-    static let build = 700
+    static let version = "7.1.0"
+    static let build = 710
     static let releaseTitle = "AI 原生 · 长期可用"
     static let releaseDate = "2026-12-27"
 
@@ -44,7 +44,8 @@ enum ReleaseQualityV7 {
         ("v4.0 回归", 18),
         ("v5.0 回归", 20),
         ("v6.0 回归", 24),
-        ("v7.0 回归", 24)
+        ("v7.0 回归", 24),
+        ("v7.1 UI 交互", 3)
     ]
 
     static var totalAutomationTests: Int { testCoverage.reduce(0) { $0 + $1.count } }
@@ -61,7 +62,7 @@ enum ReleaseQualityV7 {
         "v7 十二个中心可从趣味中心与深链进入，无白屏",
         "隐私保险箱开启后敏感备注自动脱敏，导出带水印",
         "财务小课堂每日一题答对后进度与连续打卡增长",
-        "CI 全绿并产出 v7.0.0 未签名 IPA"
+        "CI 全绿并产出 v7.1.0 未签名 IPA（含 Watch 伴侣 App）"
     ]
 
     static func gates(data: LedgerData, backupsCount: Int, settings: LedgerSettings, privacyEnabled: Bool = false,
@@ -90,6 +91,10 @@ enum ReleaseQualityV7 {
     }
 
     static let changelog: [String] = [
+        "v7.1.0 · 质量完善 · 真机级 UI 自动化",
+        "新增 XCUITest：真实点击数字键盘保存账单、重启持久化、重置示例、一键清空并验证空白保留",
+        "Apple Watch 伴侣 App 正式嵌入 iOS 包（Watch/LedgerWatch.app），主界面 + 手表端同步链路补齐",
+        "无障碍标识与 Debug UI 测试重置钩子接入，自动化覆盖 163 项单元/回归 + 3 项 UI 交互",
         "v7.0.0 · AI 原生 · 长期可用",
         "新增对账中心 2.0：自动去重、退款冲销、转账识别、缺失补录",
         "本地 AI 财务助手 4.0：月报、问答、语音多笔，iOS 26+ 可用 Apple 智能增强",

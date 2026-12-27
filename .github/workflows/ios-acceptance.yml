@@ -8,7 +8,7 @@ on:
 jobs:
   build-ipa:
     runs-on: macos-26
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -39,15 +39,36 @@ jobs:
             -resultBundlePath build/TestResults.xcresult \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/test.log
 
+      - name: Run XCUITest button-level UI tests (simulator)
+        run: |
+          set -o pipefail
+          SIM_NAME=$(xcrun simctl list devices available | awk -F '(' '/^[[:space:]]+iPhone/ {gsub(/^[ \t]+|[ \t]+$/, "", $1); print $1; exit}')
+          test -n "$SIM_NAME"
+          rm -rf build/UITestResults.xcresult
+          xcodebuild test \
+            -project XiaoManLedger.xcodeproj \
+            -scheme XiaoManLedger \
+            -destination "platform=iOS Simulator,name=$SIM_NAME" \
+            -derivedDataPath build/TestDerivedData \
+            -only-testing:XiaoManUITests \
+            -enableCodeCoverage YES \
+            -resultBundlePath build/UITestResults.xcresult \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/uitest.log
+
       - name: Report code coverage (all targets)
         if: always()
         run: |
           set -euo pipefail
-          test -d build/TestResults.xcresult
-          xcrun xccov view --report --json build/TestResults.xcresult > build/coverage.json
-          python3 - <<'PY'
-          import json
-          d = json.load(open('build/coverage.json'))
+          for RES in build/TestResults.xcresult build/UITestResults.xcresult; do
+            [ -d "$RES" ] || continue
+            BASE=$(basename "$RES" .xcresult)
+            OUT="build/coverage_${BASE}.json"
+            [ "$BASE" = "TestResults" ] && OUT="build/coverage.json"
+            xcrun xccov view --report --json "$RES" > "$OUT"
+            echo "=== coverage: $RES ==="
+            OUT="$OUT" python3 - <<'PY'
+          import json, os
+          d = json.load(open(os.environ['OUT']))
           total_exe = total_cov = 0
           for t in d.get('targets', []):
               exe = t.get('executableLines', 0)
@@ -59,6 +80,7 @@ jobs:
           if total_exe:
               print(f"COVERAGE TOTAL: {total_cov / total_exe * 100:.1f}% ({total_cov}/{total_exe} lines)")
           PY
+          done
 
       - name: UI smoke on simulator (launch + every deep link + screenshots)
         run: |
@@ -129,7 +151,7 @@ jobs:
             -derivedDataPath build/WatchDerivedData \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/watch.log
 
-      - name: Build unsigned IPA (v7.0)
+      - name: Build unsigned IPA (v7.1)
         run: |
           set -o pipefail
           bash Scripts/build_unsigned_ipa.sh
@@ -144,24 +166,46 @@ jobs:
           echo "Widgets extension embedded OK"
           unzip -l "$IPA" | grep -q "PrivacyInfo.xcprivacy"
           echo "Privacy manifest embedded OK"
+          unzip -l "$IPA" | grep -q "Watch/LedgerWatch.app/LedgerWatch"
+          unzip -l "$IPA" | grep -q "Watch/LedgerWatch.app/Info.plist"
+          echo "Watch companion app embedded OK"
+          unzip -p "$IPA" "Payload/XiaoManLedger.app/Watch/LedgerWatch.app/Info.plist" > build/watch_info.plist
+          python3 - <<'PY'
+          import plistlib
+          w = plistlib.load(open('build/watch_info.plist', 'rb'))
+          assert w.get('CFBundleIdentifier') == 'com.xiaoman.ledger.watchkitapp', w.get('CFBundleIdentifier')
+          assert w.get('WKCompanionAppBundleIdentifier') == 'com.xiaoman.ledger', w.get('WKCompanionAppBundleIdentifier')
+          assert w.get('WKApplication') is True, w.get('WKApplication')
+          print('Watch Info.plist OK:', w.get('CFBundleIdentifier'), w.get('WKCompanionAppBundleIdentifier'))
+          PY
+          unzip -p "$IPA" "Payload/XiaoManLedger.app/Info.plist" > build/app_info.plist
+          python3 - <<'PY'
+          import plistlib
+          p = plistlib.load(open('build/app_info.plist', 'rb'))
+          assert p.get('CFBundleShortVersionString') == '7.1.0', p.get('CFBundleShortVersionString')
+          assert str(p.get('CFBundleVersion')) == '710', p.get('CFBundleVersion')
+          print('App version OK:', p.get('CFBundleShortVersionString'), p.get('CFBundleVersion'))
+          PY
           shasum -a 256 "$IPA"
 
       - name: Upload unsigned IPA
         uses: actions/upload-artifact@v4
         with:
-          name: Ledger-iOS-v7.0-unsigned-ipa
+          name: Ledger-iOS-v7.1-unsigned-ipa
           path: build/Ledger-iOS-v*-unsigned.ipa
           if-no-files-found: error
           retention-days: 14
 
-      - name: Upload full test report, coverage & smoke screenshots
+      - name: Upload full test report, coverage & UI screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Ledger-v7.0-full-test-evidence
+          name: Ledger-v7.1-full-test-evidence
           path: |
             build/test.log
+            build/uitest.log
             build/coverage.json
+            build/coverage_UITestResults.json
             build/smoke/*.png
           if-no-files-found: ignore
           retention-days: 14

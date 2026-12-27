@@ -456,6 +456,7 @@ struct ProfileView: View {
                         rowContent(icon: "arrow.counterclockwise", color: "#30B0C7", title: "重置示例数据", subtitle: "回到 7–12 月的 606 笔示例账单")
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("profile.resetSample")
                     divider
                     Button {
                         showClearAllConfirm = true
@@ -463,6 +464,7 @@ struct ProfileView: View {
                         rowContent(icon: "trash.fill", color: "#FF453A", title: "清空全部数据", subtitle: "开始记自己的账", tint: XMColor.red)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("profile.clearAll")
                 }
             }
         }

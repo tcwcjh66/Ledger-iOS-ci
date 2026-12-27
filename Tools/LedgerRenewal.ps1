@@ -58,7 +58,8 @@ function Save-LatestIpaFromActions {
         $run = $runs.workflow_runs | Select-Object -First 1
         if (-not $run) { throw '还没有成功的云端构建' }
         $arts = (Invoke-RestMethod -Uri "https://api.github.com/repos/tcwcjh66/Ledger-iOS/actions/runs/$($run.id)/artifacts" -Headers $h).artifacts
-        $art = $arts | Where-Object { $_.name -eq 'Ledger-iOS-v7.0-unsigned-ipa' } | Select-Object -First 1
+        $art = $arts | Where-Object { $_.name -eq 'Ledger-iOS-v7.1-unsigned-ipa' } | Select-Object -First 1
+        if (-not $art) { $art = $arts | Where-Object { $_.name -like 'Ledger-iOS-v*-unsigned-ipa' } | Select-Object -First 1 }
         if (-not $art) { throw '最新构建里没有 IPA artifact' }
         $zip = Join-Path $env:TEMP 'ledger_renewal_ipa.zip'
         Invoke-WebRequest -Uri "https://api.github.com/repos/tcwcjh66/Ledger-iOS/actions/artifacts/$($art.id)/zip" -Headers $h -OutFile $zip
@@ -67,7 +68,7 @@ function Save-LatestIpaFromActions {
         [System.IO.Compression.ZipFile]::ExtractToDirectory($zip, $extract)
         $ipa = Get-ChildItem -LiteralPath $extract -Recurse -Filter '*.ipa' | Select-Object -First 1
         if (-not $ipa) { throw '压缩包里没有 IPA' }
-        $dst = Join-Path $script:ChatRoot 'Ledger-iOS-v7.0.0-unsigned.ipa'
+        $dst = Join-Path $script:ChatRoot 'Ledger-iOS-v7.1.0-unsigned.ipa'
         Copy-Item -LiteralPath $ipa.FullName -Destination $dst -Force
         return (Get-Item -LiteralPath $dst)
     } catch {

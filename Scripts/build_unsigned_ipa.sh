@@ -21,13 +21,12 @@ xcodebuild build \
   -project XiaoManLedger.xcodeproj \
   -scheme XiaoManLedger \
   -configuration Release \
-  -sdk iphoneos \
   -destination 'generic/platform=iOS' \
   CODE_SIGNING_ALLOWED=NO \
   CODE_SIGN_IDENTITY="" \
   DEVELOPMENT_TEAM="" \
   CONFIGURATION_BUILD_DIR="$OUT_DIR" \
-  | tail -n 60
+  | tail -n 80
 
 APP="$OUT_DIR/XiaoManLedger.app"
 [[ -d "$APP" ]] || APP="$OUT_DIR/Ledger.app"

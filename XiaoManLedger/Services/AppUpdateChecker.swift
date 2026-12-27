@@ -24,11 +24,11 @@ enum AppUpdateChecker {
     static let actionsURLString = "https://github.com/tcwcjh66/Ledger-iOS/actions"
 
     static var currentVersion: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "7.0.0"
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "7.1.0"
     }
 
     static var currentBuild: Int {
-        Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "700") ?? 700
+        Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "710") ?? 710
     }
 
     static var currentBuildText: String { "\(currentBuild)" }
@@ -64,6 +64,13 @@ enum AppUpdateChecker {
     }
 
     static let changelog: [ChangelogEntry] = [
+        ChangelogEntry(version: "7.1.0", title: "质量完善 · UI 自动化与 Watch 合体", date: "2026-12-27", items: [
+            "新增 XCUITest 按钮级真实交互：数字键盘记一笔、保存后首页金额更新、杀进程重启仍保留",
+            "重置示例数据 / 清空全部数据全链路 UI 自动化，清空后重启仍为空白账本",
+            "Apple Watch 独立 App 正式嵌入 iOS 安装包（Watch/LedgerWatch.app），支持预算进度与手表快速记账",
+            "关键控件补充无障碍标识，修复后全量 163 项单元/回归测试与 3 项 UI 测试通过",
+            "版本升级至 7.1.0 (710)，兼容 iOS 18–27，继续采用 Liquid Glass"
+        ]),
         ChangelogEntry(version: "7.0.0", title: "AI 原生 · 长期可用", date: "2026-12-27", items: [
             "对账中心 2.0：微信 / 支付宝 / 银行账单自动匹配、去重、退款冲销、转账识别与缺失一键补录",
             "本地 AI 财务助手 4.0：月度叙事、场景问答、语音多笔草稿，iOS 26+ 可选 Apple 智能端侧增强",

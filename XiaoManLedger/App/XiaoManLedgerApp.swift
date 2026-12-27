@@ -8,6 +8,18 @@ struct XiaoManLedgerApp: App {
     @AppStorage("xm.appearance") private var appearanceRaw: String = XMAppearance.system.rawValue
 
     init() {
+        #if DEBUG
+        // XCUITest 每次需要干净环境时设置 LEDGER_UI_TEST_RESET=1（仅 Debug 生效，不影响发布包）
+        if ProcessInfo.processInfo.environment["LEDGER_UI_TEST_RESET"] == "1" {
+            if let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
+                try? FileManager.default.removeItem(at: support.appendingPathComponent("Ledger", isDirectory: true))
+            }
+            if let bundleID = Bundle.main.bundleIdentifier {
+                UserDefaults.standard.removePersistentDomain(forName: bundleID)
+            }
+            UserDefaults.standard.synchronize()
+        }
+        #endif
         let repository = JSONFileLedgerRepository()
         _store = State(initialValue: LedgerStore(
             repository: repository,

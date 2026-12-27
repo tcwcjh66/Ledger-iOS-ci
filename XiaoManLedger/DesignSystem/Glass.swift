@@ -118,13 +118,15 @@ struct GlassPrimaryButton: View {
     var systemImage: String?
     var tint: Color = XMColor.blue
     var isEnabled: Bool = true
+    var accessibilityID: String? = nil
     let action: () -> Void
 
-    init(_ title: String, systemImage: String? = nil, tint: Color = XMColor.blue, isEnabled: Bool = true, action: @escaping () -> Void) {
+    init(_ title: String, systemImage: String? = nil, tint: Color = XMColor.blue, isEnabled: Bool = true, accessibilityID: String? = nil, action: @escaping () -> Void) {
         self.title = title
         self.systemImage = systemImage
         self.tint = tint
         self.isEnabled = isEnabled
+        self.accessibilityID = accessibilityID
         self.action = action
     }
 
@@ -136,10 +138,12 @@ struct GlassPrimaryButton: View {
                 .controlSize(.large)
                 .tint(tint)
                 .disabled(!isEnabled)
+                .accessibilityIdentifier(accessibilityID ?? "")
         } else {
             Button(action: action) { label }
                 .buttonStyle(FallbackProminentButtonStyle(tint: tint))
                 .disabled(!isEnabled)
+                .accessibilityIdentifier(accessibilityID ?? "")
         }
     }
 
