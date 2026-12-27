@@ -92,7 +92,7 @@ final class InsightsV38Tests: XCTestCase {
 
     func testBudgetForecastRuleSandboxAndReport() {
         let data = Defaults.sampleState(now: now())
-        let plan = BudgetPlan(year: 2026, annualTotal: 24000, quarterly: ["2026-Q4": 6000], commonMonthly: 1500, categoryAnnual: [:], updatedAt: now())
+        let plan = BudgetPlan(year: 2026, annualTotal: 24000, quarterly: ["2026-Q4": 6000], categoryAnnual: [:], commonMonthly: 1500, updatedAt: now())
         let f = BudgetForecastEngine.forecast(ym: "2026-12", data: data, budgetPlan: plan, now: now())
         XCTAssertEqual(f.monthBudget, 1500)
         XCTAssertTrue(f.hasBudget)
