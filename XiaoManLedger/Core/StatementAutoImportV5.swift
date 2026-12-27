@@ -295,27 +295,14 @@ enum StatementAutoImportV5 {
 
     static func normalizeDate(_ raw: String, fallback: Date) -> String? {
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        // 1) 标准日期前缀：yyyy-MM-dd / yyyy/MM/dd / yyyy.MM.dd
         if trimmed.count >= 10 {
-            let candidate = String(trimmed.prefix(10)).replacingOccurrences(of: "/", with: "-").replacingOccurrences(of: ".", with: "-")
+            let candidate = String(trimmed.prefix(10))
+                .replacingOccurrences(of: "/", with: "-")
+                .replacingOccurrences(of: ".", with: "-")
             if DateKey.isValidKey(candidate) { return candidate }
         }
-        let digits = trimmed.filter { $0.isNumber }
-        if digits.count >= 8 {
-            let y = String(digits.prefix(4))
-            let m = String(digits.dropFirst(4).prefix(2))
-            let d = String(digits.dropFirst(6).prefix(2))
-            let key = "\(y)-\(m.paddingLeft(to: 2, with: "0"))-\(d.paddingLeft(to: 2, with: "0"))"
-            if DateKey.isValidKey(key) { return key }
-            let y2 = String(digits.prefix(4))
-            let rawM = Int(digits.dropFirst(4).prefix(2)) ?? 0
-            if rawM > 0, digits.count >= 7 {
-                // 形如 2026111（7 位）：年 + 月 + 日
-                let m2 = String(digits.dropFirst(4).prefix(1))
-                let d2 = String(digits.dropFirst(5).prefix(2))
-                let key2 = "\(y2)-\(m2.paddingLeft(to: 2, with: "0"))-\(d2.paddingLeft(to: 2, with: "0"))"
-                if DateKey.isValidKey(key2) { return key2 }
-            }
-        }
+        // 2) 灵活分隔符日期：2026/11/5 13:22、2026年12月1日（必须先于纯数字分支，避免把时间数字拼进日期）
         if let regex = try? NSRegularExpression(pattern: "(\\d{4})[^0-9]+(\\d{1,2})[^0-9]+(\\d{1,2})") {
             let ns = trimmed as NSString
             if let m = regex.firstMatch(in: trimmed, range: NSRange(location: 0, length: ns.length)), m.numberOfRanges >= 4 {
@@ -326,9 +313,24 @@ enum StatementAutoImportV5 {
                 if DateKey.isValidKey(key) { return key }
             }
         }
+        // 3) 紧凑数字：仅接受完整的 8 位 yyyyMMdd，或 7 位「年 + 1 位月 + 2 位日」
+        let digits = trimmed.filter { $0.isNumber }
+        if digits.count == 8 {
+            let y = String(digits.prefix(4))
+            let m = String(digits.dropFirst(4).prefix(2))
+            let d = String(digits.dropFirst(6).prefix(2))
+            let key = "\(y)-\(m)-\(d)"
+            if DateKey.isValidKey(key) { return key }
+        }
+        if digits.count == 7 {
+            let y = String(digits.prefix(4))
+            let m = String(digits.dropFirst(4).prefix(1)).paddingLeft(to: 2, with: "0")
+            let d = String(digits.dropFirst(5).prefix(2))
+            let key = "\(y)-\(m)-\(d)"
+            if DateKey.isValidKey(key) { return key }
+        }
         return DateKey.isValidKey(DateKey.key(from: fallback)) ? DateKey.key(from: fallback) : "2026-01-01"
     }
-
     private static func normalizeMerchant(_ raw: String) -> String {
         raw.trimmingCharacters(in: .whitespacesAndNewlines)
             .replacingOccurrences(of: "有限公司", with: "")

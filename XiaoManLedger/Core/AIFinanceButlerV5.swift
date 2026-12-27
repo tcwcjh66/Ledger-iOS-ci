@@ -263,16 +263,16 @@ enum AIFinanceButlerV5 {
             let simulation = simulateCutting(data: data, keywords: keywords, dailyOverride: number, now: now)
             return simulation.message
         }
-        // 下月预测
-        if q.contains("下月") || q.contains("下个月") || q.contains("预测") {
-            let f = forecast(data: data, now: now)
-            return "按当前节奏预测：下月支出约 \(Money.symbol(f.nextMonthExpense))，收入约 \(Money.symbol(f.nextMonthIncome))，预计结余 \(Money.symbol(f.expectedNet))。\n风险评级：\(f.riskLabel)。\(f.advice)"
-        }
-        // 预算建议
+        // 预算建议（必须早于「下个月」预测匹配，避免“下个月预算”被误判为预测）
         if q.contains("预算") {
             let a = budgetAdvice(data: data, now: now)
             let lines = a.categories.prefix(3).map { "· \($0.icon) \($0.name)：近 3 月月均 \(Money.symbol($0.averageMonthly))，建议 \(Money.symbol($0.suggested))" }.joined(separator: "\n")
             return "建议下月总预算 \(Money.symbol(a.suggestedTotal))（当前 \(Money.symbol(a.currentTotal))）。\n必要支出上限 \(Money.symbol(a.needsLimit))，弹性消费 \(Money.symbol(a.wantsLimit))，先存下 \(Money.symbol(a.savingsTarget))。\n\(a.reason)\n\(lines.isEmpty ? "" : "\n分类参考：\n" + lines)"
+        }
+        // 下月预测
+        if q.contains("下月") || q.contains("下个月") || q.contains("预测") {
+            let f = forecast(data: data, now: now)
+            return "按当前节奏预测：下月支出约 \(Money.symbol(f.nextMonthExpense))，收入约 \(Money.symbol(f.nextMonthIncome))，预计结余 \(Money.symbol(f.expectedNet))。\n风险评级：\(f.riskLabel)。\(f.advice)"
         }
         // 消费习惯
         if q.contains("习惯") || q.contains("自动分类") || q.contains("规则") {
