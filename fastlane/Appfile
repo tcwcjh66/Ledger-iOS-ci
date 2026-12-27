@@ -1,0 +1,4 @@
+# 免费 Apple ID 侧载默认不填真实 Apple ID；如需 fastlane 自动签名再改成你的邮箱
+app_identifier("com.xiaoman.ledger")
+apple_id(ENV["LEDGER_APPLE_ID"] || "you@example.com")
+team_id(ENV["LEDGER_TEAM_ID"] || "")

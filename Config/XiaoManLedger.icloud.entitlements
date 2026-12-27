@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	  Ledger v3.5 的可选 iCloud / CloudKit 能力文件（默认不接入工程，避免破坏免费 Apple ID 侧载签名）。
+	  启用方法见 Docs/iCloud同步.md：需要付费 Apple Developer 账号，在 Xcode 开启 iCloud → CloudKit，
+	  Container 填 iCloud.com.xiaoman.ledger，并让 Target 的 CODE_SIGN_ENTITLEMENTS 指向本文件（或 Xcode 自动生成的文件）。
+	-->
+	<key>com.apple.developer.icloud-services</key>
+	<array>
+		<string>CloudKit</string>
+	</array>
+	<key>com.apple.developer.icloud-container-identifiers</key>
+	<array>
+		<string>iCloud.com.xiaoman.ledger</string>
+	</array>
+	<key>com.apple.developer.ubiquity-kvstore-identifier</key>
+	<string>$(TeamIdentifierPrefix)com.xiaoman.ledger</string>
+</dict>
+</plist>

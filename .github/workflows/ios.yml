@@ -1,0 +1,76 @@
+name: iOS Build & Test
+
+on:
+  push:
+    branches: [ main ]
+    tags:
+      - 'v*'
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    # 需要 Xcode 26+（iOS 26 SDK：Liquid Glass API / objectVersion 77）
+    runs-on: macos-26
+    defaults:
+      run:
+        working-directory: .
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Static checks + Core smoke tests
+        run: bash Scripts/check.sh
+
+      - name: Build (Simulator, no codesign)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project XiaoManLedger.xcodeproj \
+            -scheme XiaoManLedger \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            | tail -n 60
+
+      - name: Unit tests (Simulator)
+        run: |
+          set -o pipefail
+          # 自动挑选第一台可用的 iPhone 模拟器（不同 Xcode 版本内置机型不同）
+          DEVICE=$(xcrun simctl list devices available | grep -Eo 'iPhone [0-9]+( Pro)?' | head -1)
+          echo "使用模拟器：$DEVICE"
+          xcodebuild test \
+            -project XiaoManLedger.xcodeproj \
+            -scheme XiaoManLedger \
+            -destination "platform=iOS Simulator,name=$DEVICE" \
+            CODE_SIGNING_ALLOWED=NO \
+            | tail -n 80
+
+      - name: Build unsigned device .app + package .ipa
+        run: bash Scripts/build_unsigned_ipa.sh
+
+      - name: Verify Share Extension is embedded in app
+        run: |
+          IPA=$(ls -t build/Ledger-iOS-v*-unsigned.ipa | head -1)
+          echo "检查 $IPA"
+          unzip -l "$IPA" | grep -q "PlugIns/XiaoManShare.appex/XiaoManShare"
+          echo "ok  XiaoManShare.appex 已嵌入"
+
+      - name: Read version for artifact name
+        id: ver
+        run: echo "version=$(grep -m1 'MARKETING_VERSION' XiaoManLedger.xcodeproj/project.pbxproj | sed -E 's/.*= ([^;]+);/\1/' | tr -d '[:space:]')" >> "$GITHUB_OUTPUT"
+
+      - name: Upload unsigned .ipa + .app.zip (artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ledger-unsigned-ipa-v${{ steps.ver.outputs.version }}
+          path: |
+            build/Ledger-iOS-v*-unsigned.ipa
+            build/Ledger-iOS-v*.app.zip
+          if-no-files-found: error
+          retention-days: 30

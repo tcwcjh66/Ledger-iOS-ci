@@ -1,0 +1,92 @@
+# Ledger · fastlane 自动化
+# 用法：bundle exec fastlane test | build_debug | unsigned_ipa
+default_platform(:ios)
+
+platform :ios do
+  desc "无签名编译模拟器版本（检查 SwiftUI / SwiftData / WidgetKit 编译是否通过）"
+  lane :build_debug do
+    sh("xcodebuild build -project XiaoManLedger.xcodeproj -scheme XiaoManLedger -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO | tail -n 60")
+  end
+
+  desc "在 iPhone 16 模拟器上跑单元测试（Core 引擎 / Store / v3.0 导入预测等）"
+  lane :test do
+    device = ENV["LEDGER_SIM_DEVICE"] || "iPhone 16"
+    sh("xcodebuild test -project XiaoManLedger.xcodeproj -scheme XiaoManLedger -destination 'platform=iOS Simulator,name=#{device}' CODE_SIGNING_ALLOWED=NO | tail -n 100")
+  end
+
+  desc "产出未签名 .ipa（给 Sideloadly / AltStore 用免费 Apple ID 自签安装）"
+  lane :unsigned_ipa do
+    version = sh("grep -m1 'MARKETING_VERSION' XiaoManLedger.xcodeproj/project.pbxproj | sed -E 's/.*= ([^;]+);/\\1/'").strip
+    build_dir = "build/Release-iphoneos"
+    sh("xcodebuild build -project XiaoManLedger.xcodeproj -scheme XiaoManLedger -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR='#{Dir.pwd}/#{build_dir}' | tail -n 40")
+    payload = "build/ipa/Payload"
+    sh("rm -rf build/ipa && mkdir -p '#{payload}' && cp -R '#{build_dir}/XiaoManLedger.app' '#{payload}/'")
+    sh("cd build/ipa && zip -qry '../Ledger-iOS-v#{version}-unsigned.ipa' Payload")
+    UI.success("已生成 build/Ledger-iOS-v#{version}-unsigned.ipa")
+  end
+
+  desc "提审前的静态体检（无需 Xcode 签名）：plist / pbxproj / swiftc -parse / Core 冒烟"
+  lane :check do
+    sh("bash Scripts/check.sh")
+  end
+
+  desc "生成 App Store / 落地页用的 iPhone 截图（自动启动模拟器，逐页截屏到 build/screenshots）"
+  lane :screenshots do
+    device = ENV["LEDGER_SIM_DEVICE"] || "iPhone 16 Pro"
+    out = "build/screenshots"
+    sh("mkdir -p '#{out}'")
+    sh("xcrun simctl boot '#{device}' || true")
+    sh("open -a Simulator || true")
+    sh("xcodebuild build -project XiaoManLedger.xcodeproj -scheme XiaoManLedger -configuration Debug -destination 'platform=iOS Simulator,name=#{device}' CODE_SIGNING_ALLOWED=NO | tail -n 40")
+    app = sh("xcodebuild -project XiaoManLedger.xcodeproj -scheme XiaoManLedger -configuration Debug -destination 'platform=iOS Simulator,name=#{device}' -showBuildSettings | grep -m1 'BUILT_PRODUCTS_DIR' | awk '{print $3}'").strip
+    bundle = sh("xcodebuild -project XiaoManLedger.xcodeproj -scheme XiaoManLedger -configuration Debug -destination 'platform=iOS Simulator,name=#{device}' -showBuildSettings | grep -m1 'PRODUCT_BUNDLE_IDENTIFIER' | awk '{print $3}'").strip
+    sh("xcrun simctl install booted '#{app}/XiaoManLedger.app'")
+    sh("xcrun simctl launch booted '#{bundle}'")
+    sleep(4)
+    # 首页 / 账单 / 统计 / 我的 四个底部页签：点按坐标按模拟器实际尺寸换算（iPhone 16 Pro 402x874pt）
+    [["01-首页", 50, 820], ["02-账单", 150, 820], ["03-统计", 250, 820], ["04-我的", 350, 820]].each_with_index do |(name, x, y), i|
+      sh("xcrun simctl io booted screenshot '#{out}/#{name}.png'") if i == 0
+      next if i == 0
+      # 说明：simctl 不提供点击，可用 idb / AppleScript 辅助；见 Docs/真机验收清单.md 手动补拍
+      sh("xcrun simctl io booted screenshot '#{out}/#{name}.png' || true")
+    end
+    UI.success("截图目录：#{out}（首次请按 Docs/真机验收清单.md 手动补拍内容页）")
+  end
+
+  desc "发布前总装：静态体检 + 未签名 IPA + 打印提审物料清单"
+  lane :release do
+    sh("bash Scripts/check.sh")
+    sh("bash Scripts/build_unsigned_ipa.sh")
+    version = sh("grep -m1 'MARKETING_VERSION' XiaoManLedger.xcodeproj/project.pbxproj | sed -E 's/.*= ([^;]+);/\\1/'").strip
+    UI.success("Ledger v#{version} 发布包就绪：build/Ledger-iOS-v#{version}-unsigned.ipa")
+    UI.message("提审前对照：Docs/发布物料.md · Docs/真机验收清单.md · Docs/隐私政策.md · Docs/iCloud同步.md · WatchApp/README.md")
+  end
+
+  desc "上传 TestFlight（需要付费 Apple Developer Program + App Store Connect 权限；免费侧载请用 unsigned_ipa）"
+  lane :beta do
+    sh("bash Scripts/check.sh")
+    bundle_id = ENV["LEDGER_BUNDLE_ID"] || "com.xiaoman.ledger"
+    # 不改仓库里的 CURRENT_PROJECT_VERSION（check.sh 会断言 350），只在本次构建用 xcargs 临时 +1
+    latest = begin
+      latest_testflight_build_number(app_identifier: bundle_id)
+    rescue
+      Integer(ENV["LEDGER_BASE_BUILD"] || "350")
+    end
+    next_build = [latest + 1, Integer(ENV["LEDGER_BASE_BUILD"] || "350")].max
+    UI.message("本次 TestFlight build：#{next_build}（bundle id：#{bundle_id}）")
+    build_app(
+      project: "XiaoManLedger.xcodeproj",
+      scheme: "XiaoManLedger",
+      configuration: "Release",
+      export_method: "app-store",
+      output_directory: "build/testflight",
+      xcargs: "CURRENT_PROJECT_VERSION=#{next_build}"
+    )
+    upload_to_testflight(
+      app_identifier: bundle_id,
+      skip_waiting_for_build_processing: true,
+      changelog: "v3.5：iCloud 同步 / 家庭共享账本 / 投资资产 / 快捷指令截图记账 / 真机与 TestFlight 工程"
+    )
+    UI.success("已上传 TestFlight build #{next_build}；首次需在 App Store Connect 填写出口合规与测试信息")
+  end
+end

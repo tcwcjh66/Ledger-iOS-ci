@@ -1,0 +1,41 @@
+name: Ledger iOS Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-ipa:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode.app
+          xcodebuild -version
+          swift --version
+
+      - name: Build unsigned IPA (v3.8)
+        run: |
+          set -o pipefail
+          bash Scripts/build_unsigned_ipa.sh
+
+      - name: Verify IPA
+        run: |
+          IPA=$(ls -t build/Ledger-iOS-v*-unsigned.ipa | head -1)
+          echo "IPA=$IPA"
+          unzip -l "$IPA" | grep -q "PlugIns/XiaoManShare.appex/XiaoManShare"
+          echo "Share extension embedded OK"
+          shasum -a 256 "$IPA"
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ledger-iOS-v3.8-unsigned-ipa
+          path: build/Ledger-iOS-v*-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14

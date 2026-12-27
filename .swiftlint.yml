@@ -1,0 +1,47 @@
+# Ledger · SwiftLint 规则（渐进式：先守住代码卫生，不阻塞历史大文件）
+included:
+  - XiaoManLedger
+  - XiaoManWidgets
+  - XiaoManTests
+  - Shared
+excluded:
+  - XiaoManLedger/Core/Defaults.swift
+  - build
+  - .build
+disabled_rules:
+  - line_length
+  - file_length
+  - type_body_length
+  - function_body_length
+  - function_parameter_count
+  - cyclomatic_complexity
+  - todo
+  - trailing_comma
+  - identifier_name
+  - multiple_closures_with_trailing_closure
+  - large_tuple
+  - nesting
+opt_in_rules:
+  - empty_count
+  - empty_string
+  - first_where
+  - legacy_constructor
+  - redundant_optional_initialization
+  - toggle_bool
+  - unused_closure_parameter
+  - vertical_whitespace
+  - closing_brace
+  - colon
+  - comma
+  - opening_brace
+  - semicolon
+  - statement_position
+  - trailing_newline
+  - trailing_semicolon
+  - trailing_whitespace
+  - vertical_parameter_alignment
+  - duplicate_conditions
+  - force_cast
+  - force_try
+warning_threshold: 120
+reporter: "xcode"

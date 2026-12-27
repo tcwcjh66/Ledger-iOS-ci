@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleAlternateIcons</key>
+	<dict>
+		<key>AppIconMatcha</key>
+		<dict>
+			<key>CFBundleIconFiles</key>
+			<array>
+				<string>AppIconMatcha</string>
+			</array>
+			<key>UIPrerenderedIcon</key>
+			<false/>
+		</dict>
+		<key>AppIconMidnight</key>
+		<dict>
+			<key>CFBundleIconFiles</key>
+			<array>
+				<string>AppIconMidnight</string>
+			</array>
+			<key>UIPrerenderedIcon</key>
+			<false/>
+		</dict>
+		<key>AppIconPeach</key>
+		<dict>
+			<key>CFBundleIconFiles</key>
+			<array>
+				<string>AppIconPeach</string>
+			</array>
+			<key>UIPrerenderedIcon</key>
+			<false/>
+		</dict>
+	</dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh-Hans</string>
+	<key>CFBundleDisplayName</key>
+	<string>Ledger</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>zh-Hans</string>
+		<string>en</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>com.xiaoman.ledger.deeplink</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>xiaoman</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.finance</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_ledger-merge._tcp</string>
+	</array>
+	<key>NSFaceIDUsageDescription</key>
+	<string>开启应用锁后，用面容 ID 验证身份才能查看你的 Ledger 账本。</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>使用「合并账本 → 附近设备直连」时，需要访问本地网络在同一个 Wi‑Fi / 蓝牙范围内寻找另一台打开 Ledger 的 iPhone，账本只在你确认的设备之间点对点传输。</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>使用语音记账时，需要访问麦克风把你说的「午饭 25 微信」变成一笔账单；音频只在本机识别，不上传。</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>保存年度回顾短片、AA 分账海报到相册时需要此权限；Ledger 不会读取你相册里的其他内容。</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>使用语音记账时，用系统语音识别把你说的话转成文字；默认优先使用设备端离线识别，不上传音频。</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>UIDesignRequiresCompatibility</key>
+	<false/>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UIRequiresFullScreen</key>
+	<true/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+</dict>
+</plist>
