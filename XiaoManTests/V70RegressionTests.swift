@@ -317,10 +317,10 @@ final class V70RegressionTests: XCTestCase {
     func testV70DataFreedomExcelCSV() {
         let data = makeData(txs: [tx("t1", 18, "2026-12-20", note: "咖啡")])
         let sheets = DataFreedomV7.exportExcelCSV(data: data, now: fixedNow)
-        for key in ["transactions", "accounts", "categories", "goals", "recurring", "summary"] {
+        for key in ["transactions.csv", "accounts.csv", "categories.csv", "goals.csv", "recurring.csv", "summary.csv"] {
             XCTAssertNotNil(sheets[key], "缺少工作表 \(key)")
         }
-        XCTAssertTrue(sheets["transactions"]?.contains("咖啡") ?? false)
+        XCTAssertTrue(sheets["transactions.csv"]?.contains("咖啡") ?? false)
         XCTAssertNotNil(DataFreedomV7.exportExcelCSVData(data: data, now: fixedNow))
     }
 
@@ -512,7 +512,7 @@ final class V70RegressionTests: XCTestCase {
         XCTAssertEqual(ReleaseQualityV7.build, 700)
         XCTAssertEqual(ReleaseQualityV7.features.count, 12)
         XCTAssertEqual(ReleaseQualityV7.testCoverage.reduce(0) { $0 + $1.count }, 110)
-        XCTAssertEqual(ReleaseQualityV7.testCoverage.last?.name, "v7.0")
+        XCTAssertEqual(ReleaseQualityV7.testCoverage.last?.name, "v7.0 回归")
         XCTAssertEqual(ReleaseQualityV7.testCoverage.last?.count, 24)
         XCTAssertEqual(ReleaseQualityV7.qaChecklist.count, 12)
         XCTAssertTrue(ReleaseQualityV7.changelog.first?.contains("7.0.0") ?? false)
