@@ -80,7 +80,7 @@ enum FinanceCoachV6 {
             }
         }
         let safeDays = max(1, daysLeft)
-        let months = max(1, Int(ceil(Double(safeDays) / 30.0)))
+        let months = deadlineValid ? max(1, Int(ceil(Double(safeDays) / 30.0))) : 12
         let monthly = Money.round2(remaining / Double(months))
         let weekly = Money.round2(remaining / max(1.0, Double(safeDays) / 7.0))
         let daily = Money.round2(remaining / Double(safeDays))
