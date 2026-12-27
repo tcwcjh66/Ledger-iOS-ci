@@ -807,7 +807,7 @@ struct PrivacyVaultV7View: View {
                     .padding(.vertical, 8)
                     .background(Color.white.opacity(0.58), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Color.white.opacity(0.72), lineWidth: 0.8))
-                Text("导出脱敏示例：" + PrivacyVaultV7.redactedForExport(data: store.data, config: config).transactions.prefix(1).map { PrivacyVaultV7.maskedNote($0.note, sensitive: config.sensitiveCategoryIds.contains($0.categoryId)) }.joined())
+                Text("导出脱敏示例：" + PrivacyVaultV7.redactedForExport(data: store.data, config: config).transactions.prefix(1).map { tx in PrivacyVaultV7.maskedNote(tx.note, sensitive: tx.categoryId.map { config.sensitiveCategoryIds.contains($0) } ?? false) }.joined())
                     .font(.system(size: 11.2, weight: .medium))
                     .foregroundStyle(XMColor.textTertiary)
                     .lineLimit(2)
