@@ -80,6 +80,7 @@ final class LedgerStore {
     // MARK: v3.8 智能记账撤销 / 规则沙盒撤销
     private(set) var lastSmartEntryIDs: [String] = []
     private(set) var ruleUndoTransactions: [Tx]? = nil
+    static let keepSampleKey = "xm.keepSampleOnLaunch"
 
     init(repository: LedgerRepository, now: @escaping () -> Date = { Date() }, bookFileURL: URL? = nil, autoBackupDir: URL? = nil) {
         self.repository = repository
@@ -98,10 +99,18 @@ final class LedgerStore {
         self.fxHistoryURL = bookFileURL?.deletingLastPathComponent().appendingPathComponent("FXHistory.json")
         self.debtMetaURL = bookFileURL?.deletingLastPathComponent().appendingPathComponent("DebtMeta.json")
         let now = now()
+        let blank = Defaults.emptyState(now: now)
         if let loaded = try? repository.load(), !loaded.accounts.isEmpty {
             self.data = loaded
+            // 老版本留下的示例账本：升级后首次启动自动转成空白账本，不再依赖用户点按钮
+            if loaded.settings.isSample && !UserDefaults.standard.bool(forKey: LedgerStore.keepSampleKey) {
+                var fresh = blank
+                fresh.settings.nickname = loaded.settings.nickname
+                self.data = fresh
+            }
         } else {
-            self.data = Defaults.sampleState(now: now)
+            // 新用户默认从空白账本开始；想体验示例可在「我的 → 重置示例数据」手动载入
+            self.data = blank
         }
         if let url = decorationURL, let raw = try? Data(contentsOf: url) {
             self.decorations = DecorationFile.decode(raw)
@@ -647,6 +656,7 @@ final class LedgerStore {
     func clearSample() {
         let nickname = data.settings.nickname
         let now = nowProvider()
+        UserDefaults.standard.set(false, forKey: Self.keepSampleKey)
         data = Defaults.emptyState(now: now)
         data.settings.nickname = nickname
         // 清空全部可能与示例账本绑定的附加数据，避免只清首页流水、其他页面还残留示例
@@ -682,6 +692,7 @@ final class LedgerStore {
     func resetSample() {
         let nickname = data.settings.nickname
         let now = nowProvider()
+        UserDefaults.standard.set(true, forKey: Self.keepSampleKey)
         data = Defaults.sampleState(now: now)
         data.settings.nickname = nickname
         refreshRecurring(now: now, silent: true)

@@ -84,16 +84,16 @@ struct HomeView: View {
     }
 
     private var sampleBanner: some View {
-        HStack(spacing: 8) {
-            Text("🧪")
-            Text("示例数据 · 先体验全部功能")
-                .font(XMFont.rounded(13, weight: .semibold))
-                .foregroundStyle(XMColor.textPrimary)
-            Spacer(minLength: 6)
-            Button {
-                Haptics.success()
-                store.clearSample()
-            } label: {
+        Button {
+            Haptics.success()
+            store.clearSample()
+        } label: {
+            HStack(spacing: 8) {
+                Text("🧪")
+                Text("示例数据 · 点这里清空")
+                    .font(XMFont.rounded(13, weight: .semibold))
+                    .foregroundStyle(XMColor.textPrimary)
+                Spacer(minLength: 6)
                 Text("清空示例")
                     .font(XMFont.rounded(13, weight: .bold))
                     .foregroundStyle(.white)
@@ -101,12 +101,13 @@ struct HomeView: View {
                     .padding(.vertical, 7)
                     .background(Capsule().fill(XMColor.blue))
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel("清空示例数据")
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .glassCard(radius: 24)
+            .contentShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 10)
-        .glassCard(radius: 24)
+        .buttonStyle(.plain)
+        .accessibilityLabel("清空示例数据")
     }
 
     // MARK: 本月 hero
