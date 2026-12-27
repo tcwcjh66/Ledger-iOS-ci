@@ -100,7 +100,7 @@ final class V72RegressionTests: XCTestCase {
         f = SearchFilter(type: .expense, minAmount: 100, maxAmount: 500)
         XCTAssertEqual(LedgerSearch.filter(data.transactions, filter: f, data: data).map(\.id), ["t2"])
 
-        f = SearchFilter(from: "2026-12-21", to: "2026-12-25", categoryId: "transport")
+        f = SearchFilter(categoryId: "transport", from: "2026-12-21", to: "2026-12-25")
         XCTAssertEqual(LedgerSearch.filter(data.transactions, filter: f, data: data).map(\.id), ["t4"])
 
         f = SearchFilter(query: "微信")
