@@ -271,7 +271,7 @@
 			);
 			productName = LedgerWatch;
 			productReference = A0000000000000000000000A /* LedgerWatch.app */;
-			productType = "com.apple.product-type.application.watchapp2";
+			productType = "com.apple.product-type.application";
 		};
 		T00000000000000000000003 /* XiaoManTests */ = {
 			isa = PBXNativeTarget;
