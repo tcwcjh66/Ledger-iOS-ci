@@ -389,32 +389,42 @@ struct FinanceClassV7View: View {
             ForEach(Array(quiz.options.enumerated()), id: \.offset) { idx, option in
                 let selected = selectedAnswers[lesson.id] == idx
                 let answered = selectedAnswers[lesson.id] != nil
+                let letter = ["A", "B", "C", "D"][min(idx, 3)]
+                let letterColor: Color = selected ? Color.white : XMColor.blue
+                let letterBg: Color = selected ? XMColor.blue : XMColor.blue.opacity(0.12)
+                let rowBg: Color = selected ? XMColor.blue.opacity(0.12) : Color.white.opacity(0.55)
+                let rowStroke: Color = selected ? XMColor.blue.opacity(0.4) : Color.white.opacity(0.72)
+                let isCorrect = feedback[lesson.id] == true
+                let markIcon = isCorrect ? "checkmark.circle.fill" : "xmark.circle.fill"
+                let markColor: Color = isCorrect ? XMColor.green : XMColor.red
+                let rowOpacity: Double = (selectedAnswers[lesson.id] == nil || selected) ? 1 : 0.65
+                let corner = RoundedRectangle(cornerRadius: 14, style: .continuous)
                 Button {
                     answer(lesson: lesson, quiz: quiz, choice: idx)
                 } label: {
                     HStack(spacing: 8) {
-                        Text(["A", "B", "C", "D"][min(idx, 3)])
+                        Text(letter)
                             .font(XMFont.rounded(11.5, weight: .heavy))
-                            .foregroundStyle(selected ? .white : XMColor.blue)
+                            .foregroundStyle(letterColor)
                             .frame(width: 22, height: 22)
-                            .background(selected ? XMColor.blue : XMColor.blue.opacity(0.12), in: Circle())
+                            .background(letterBg, in: Circle())
                         Text(option)
                             .font(.system(size: 12.5, weight: .medium))
                             .foregroundStyle(XMColor.textPrimary)
                             .multilineTextAlignment(.leading)
                         Spacer(minLength: 0)
                         if answered && selected {
-                            Image(systemName: feedback[lesson.id] == true ? "checkmark.circle.fill" : "xmark.circle.fill")
-                                .foregroundStyle(feedback[lesson.id] == true ? XMColor.green : XMColor.red)
+                            Image(systemName: markIcon)
+                                .foregroundStyle(markColor)
                         }
                     }
                     .padding(10)
-                    .background((selected ? XMColor.blue.opacity(0.12) : Color.white.opacity(0.55)), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(selected ? XMColor.blue.opacity(0.4) : Color.white.opacity(0.72), lineWidth: 0.8))
+                    .background(rowBg, in: corner)
+                    .overlay(corner.strokeBorder(rowStroke, lineWidth: 0.8))
                 }
                 .buttonStyle(.plain)
                 .disabled(selectedAnswers[lesson.id] != nil)
-                .opacity(selectedAnswers[lesson.id] == nil || selected ? 1 : 0.65)
+                .opacity(rowOpacity)
             }
             if let correct = feedback[lesson.id] {
                 V6InfoBanner(icon: correct ? "🎉" : "💡",
