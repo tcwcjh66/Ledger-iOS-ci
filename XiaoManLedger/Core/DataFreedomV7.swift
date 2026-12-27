@@ -146,7 +146,7 @@ enum DataFreedomV7 {
     static func exportExcelCSV(data: LedgerData, now: Date = Date()) -> [String: String] {
         var txRows = [csvLine(["id", "date", "time", "type", "amount", "category", "account", "note", "goalId"])]
         for t in data.transactions {
-            let cat = data.categories.first(where: { $0.id == t.categoryId })?.name ?? t.categoryId
+            let cat = data.categories.first(where: { $0.id == t.categoryId })?.name ?? t.categoryId ?? "未分类"
             let acc = data.accounts.first(where: { $0.id == t.accountId })?.name ?? t.accountId
             let tf = DateFormatter()
             tf.locale = Locale(identifier: "en_US_POSIX")
@@ -215,7 +215,7 @@ enum DataFreedomV7 {
                                             warnings: ["不是有效的 .ledger 标准文件"], summary: "无法解析 .ledger 文件")
             }
             let drafts = decoded.transactions.map { t -> TxDraft in
-                var d = TxDraft.new(type: t.type, categoryId: t.categoryId, accountId: t.accountId, date: DateKey.date(from: t.date))
+                var d = TxDraft.new(type: t.type, categoryId: t.categoryId ?? "", accountId: t.accountId, date: DateKey.date(from: t.date))
                 d.amountText = TxDraft.text(from: t.amount)
                 d.note = t.note
                 return d

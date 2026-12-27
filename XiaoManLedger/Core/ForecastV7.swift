@@ -97,7 +97,8 @@ enum ForecastV7 {
         let histIncome = incMonths.isEmpty ? 0 : incMonths.reduce(0) { $0 + monthlyIncomes[$1, default: 0] } / Double(incMonths.count)
         let recurringExpense = data.recurring.filter { $0.enabled && $0.type == .expense }.reduce(0) { $0 + $1.amount }
         let recurringIncome = data.recurring.filter { $0.enabled && $0.type == .income }.reduce(0) { $0 + $1.amount }
-        let installmentMonthly = SubscriptionEngine.installmentMonthlyTotal(data.installments)
+        // LedgerData 不保存独立分期计划（分期由 LedgerStore 管理），纯数据预测按 0 处理
+        let installmentMonthly = 0.0
         let baseExpense = max(histExpense, current.expense, recurringExpense) + max(0, installmentMonthly)
         let baseIncomeNoOverride = incomeOverride ?? max(histIncome, current.income, recurringIncome)
         let monthlyRateCost = max(0, debtsRemaining) * max(0, rateChange) / 12.0
@@ -243,7 +244,7 @@ enum ForecastV7 {
         let health = healthCheckup(data: data, investmentsValue: investmentsValue, debtsRemaining: debtsRemaining, forecast: base, now: now)
         let fire = fireProgress(data: data, investmentsValue: investmentsValue, annualExpense: annualExpense, monthlySurplus: surplus, now: now)
         let minBal = base.map { $0.endingBalance }.min() ?? 0
-        let summary = "未来 12 个月预计收入 \(Money.symbol(base.reduce(0) { $0 + $1.1 }))，支出 \(Money.symbol(annualExpense))，年末余额 \(Money.symbol(base.last?.endingBalance ?? 0))，最低点 \(Money.symbol(minBal))。"
+        let summary = "未来 12 个月预计收入 \(Money.symbol(base.reduce(0) { $0 + $1.income }))，支出 \(Money.symbol(annualExpense))，年末余额 \(Money.symbol(base.last?.endingBalance ?? 0))，最低点 \(Money.symbol(minBal))。"
         return ForecastReportV7(months: base, scenarios: scenarios, health: health, fire: fire,
                                 startingBalance: liquidBalance(data: data), summary: summary)
     }
