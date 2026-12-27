@@ -125,11 +125,15 @@ enum SmartEntryEngine {
             draft.categoryId = categories.first(where: { $0.type == .income && $0.id == "other_in" })?.id ?? (categories.first(where: { $0.type == .income })?.id ?? draft.categoryId)
         }
 
-        // 3) 「N 天前」相对日期
-        if let re = try? NSRegularExpression(pattern: "(\\d{1,3})\\s*天前") {
+        // 3) 「N 天前」相对日期（同时支持 3天前 / 三天前）
+        if let re = try? NSRegularExpression(pattern: "([0-9一二两三四五六七八九十]{1,3})\\s*天前") {
             let ns = normalized as NSString
-            if let m = re.firstMatch(in: normalized, range: NSRange(location: 0, length: ns.length)), m.numberOfRanges > 1, let n = Int(ns.substring(with: m.range(at: 1))) {
-                draft.dateKey = DateKey.key(from: DateKey.addDays(-min(365, n), to: now))
+            if let m = re.firstMatch(in: normalized, range: NSRange(location: 0, length: ns.length)), m.numberOfRanges > 1 {
+                let rawDay = ns.substring(with: m.range(at: 1))
+                let days = Int(rawDay) ?? Int(Self.chineseNumber(rawDay) ?? 0)
+                if days > 0 {
+                    draft.dateKey = DateKey.key(from: DateKey.addDays(-min(365, days), to: now))
+                }
             }
         }
 

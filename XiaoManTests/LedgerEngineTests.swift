@@ -188,7 +188,14 @@ final class LedgerStoreTests: XCTestCase {
     }
 
     func testFreshInstallSeedsSampleThenClear() {
+        // v3.9+ 新用户默认空白账本，不再自动灌入示例；手动重置示例可载入 606 笔，再清空必须彻底
         let store = makeStore()
+        XCTAssertFalse(store.settings.isSample)
+        XCTAssertTrue(store.data.transactions.isEmpty)
+        XCTAssertTrue(store.accounts.allSatisfy { $0.initial == 0 })
+        XCTAssertEqual(store.categories.count, 18)
+
+        store.resetSample()
         XCTAssertTrue(store.settings.isSample)
         XCTAssertEqual(store.data.transactions.count, 606)
 
