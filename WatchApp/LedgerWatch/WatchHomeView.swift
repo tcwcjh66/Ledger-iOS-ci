@@ -55,7 +55,7 @@ struct WatchHomeView: View {
                 Text(MoneyText.short(s.monthExpense)).font(.system(size: 20, weight: .heavy, design: .rounded)).minimumScaleFactor(0.6).lineLimit(1)
                 Text(s.totalBudget > 0 ? (s.budgetRemaining >= 0 ? "剩 \(MoneyText.short(s.budgetRemaining))" : "超 \(MoneyText.short(-s.budgetRemaining))") : "未设预算")
                     .font(.system(size: 10.5, weight: .bold, design: .rounded))
-                    .foregroundStyle(s.budgetRemaining >= 0 ? .secondary : .orange)
+                    .foregroundStyle(s.budgetRemaining >= 0 ? Color.white.opacity(0.6) : Color.orange)
             }
         }
         .frame(width: 110, height: 110)

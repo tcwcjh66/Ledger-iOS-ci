@@ -24,18 +24,17 @@ struct WatchQuickAddView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 8) {
-                Picker("类型", selection: $isIncome) {
-                    Text("支出").tag(false)
-                    Text("收入").tag(true)
+                HStack(spacing: 4) {
+                    typeButton(title: "支出", selected: !isIncome, tint: Color(red: 0.24, green: 0.65, blue: 1.0)) { isIncome = false }
+                    typeButton(title: "收入", selected: isIncome, tint: Color.green) { isIncome = true }
                 }
-                .pickerStyle(.segmented)
                 .onChange(of: isIncome) { _, _ in
                     categoryId = isIncome ? "salary" : "food"
                 }
 
                 Text("\(isIncome ? "+" : "-") ¥ \(amountText.isEmpty ? "0" : amountText)")
                     .font(.system(size: 28, weight: .heavy, design: .rounded))
-                    .foregroundStyle(amount > 0 ? (isIncome ? .green : .primary) : .secondary)
+                    .foregroundStyle(amount > 0 ? (isIncome ? Color.green : Color.white) : Color.white.opacity(0.5))
                     .minimumScaleFactor(0.6).lineLimit(1)
 
                 TextField("备注（可选）", text: $note)
@@ -97,6 +96,16 @@ struct WatchQuickAddView: View {
         .navigationTitle("记一笔")
     }
 
+    private func typeButton(title: String, selected: Bool, tint: Color, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 13, weight: .bold, design: .rounded))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 6)
+                .background(selected ? tint.opacity(0.75) : Color.white.opacity(0.10), in: Capsule())
+        }
+        .buttonStyle(.plain)
+    }
     private func press(_ key: String) {
         switch key {
         case "⌫":
