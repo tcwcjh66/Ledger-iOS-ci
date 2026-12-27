@@ -2,7 +2,6 @@ import Foundation
 import Combine
 import CloudKit
 import UIKit
-import Security
 
 // MARK: - v3.5 CloudKit 云同步 + 家庭共享账本
 //
@@ -43,13 +42,20 @@ final class CloudSyncManager: ObservableObject {
     /// 免费 Apple ID 侧载的签名不含 iCloud 容器 entitlement；
     /// 直接创建 CKContainer 会触发 CloudKit 内部 SIGTRAP，必须在初始化前检查。
     private static var hasCloudKitEntitlement: Bool {
-        guard let task = SecTaskCreateFromSelf(nil) else { return false }
-        let key = "com.apple.developer.icloud-container-identifiers" as CFString
-        guard let value = SecTaskCopyValueForEntitlement(task, key, nil) else { return false }
-        if let ids = value as? [String] {
-            return ids.contains(containerIdentifier)
+        guard let url = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision"),
+              let data = try? Data(contentsOf: url),
+              let text = String(data: data, encoding: .isoLatin1) ?? String(data: data, encoding: .utf8),
+              let start = text.range(of: "<?xml"),
+              let end = text.range(of: "</plist>") else { return false }
+        let xml = String(text[start.lowerBound..<end.upperBound])
+        guard let xmlData = xml.data(using: .utf8),
+              let obj = try? PropertyListSerialization.propertyList(from: xmlData, options: [], format: nil),
+              let plist = obj as? [String: Any],
+              let ents = plist["Entitlements"] as? [String: Any],
+              let containers = ents["com.apple.developer.icloud-container-identifiers"] as? [String] else {
+            return false
         }
-        return false
+        return containers.contains(containerIdentifier)
     }
 
     private init() {
