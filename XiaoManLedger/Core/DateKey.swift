@@ -61,8 +61,10 @@ enum DateKey {
     }
 
     static func makeYM(year: Int, month: Int) -> String {
-        let y = year + (month - 1) / 12
-        let m = (month - 1) % 12 + 1
+        // 先换算出“从公元 0 年 1 月起的累计月数”，负数月份按向下取整，避免 Swift 截断除法产生 00 月
+        let total = year * 12 + (month - 1)
+        let y = total >= 0 ? total / 12 : (total - 11) / 12
+        let m = total - y * 12 + 1
         return String(format: "%04d-%02d", y, m)
     }
 

@@ -83,8 +83,19 @@ enum BackupArchiveCodec {
     /// 统一解码：归档 → SyncBundle → 旧版 LedgerData；encrypted 输入必须先经 BackupCrypto 解密
     static func decodeAny(_ raw: Data) throws -> (archive: BackupArchive?, bundle: SyncBundle) {
         guard !raw.isEmpty else { throw BackupV3Error.emptyData }
-        if let archive = try? decodeArchive(raw) {
+        do {
+            let archive = try decodeArchive(raw)
             return (archive, SyncV3Engine.upgraded(archive.bundle))
+        } catch let error as BackupV3Error {
+            // 归档本身可解析但校验/版本不合格时必须原样上抛，避免被当成普通损坏而降级成 corrupted
+            switch error {
+            case .checksumMismatch, .unsupportedArchive, .unsupportedSchema, .emptyData:
+                throw error
+            case .corrupted:
+                break
+            }
+        } catch {
+            // 非归档格式，继续尝试 SyncBundle / 旧版 LedgerData
         }
         if let bundle = try? SyncBundleCodec.decode(raw) {
             guard bundle.schemaVersion <= SyncBundle.currentSchemaVersion else { throw BackupV3Error.unsupportedSchema(bundle.schemaVersion) }
