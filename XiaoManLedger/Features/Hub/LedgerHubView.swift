@@ -236,6 +236,7 @@ struct HubDestinationView: View {
             case .reminderCenterV38: ReminderCenterV38View()
             case .reportV38: ReportV38View()
             case .backupCenterV38: BackupCenterV38View()
+            case .recycleBin: RecycleBinView()
                 }
     }
 }
@@ -257,7 +258,7 @@ enum HubDestination: Hashable {
     case cashflow, budgetV2, interactiveReport, mergeCenter
     case investment, syncCenter
     case netWorth, investmentTrades, rulesCenter, familyCenter, dataMigration, budgetPlan, reportStudio, whaleShop, queryCenter
-    case smartEntryV38, reminderCenterV38, reportV38, backupCenterV38
+    case smartEntryV38, reminderCenterV38, reportV38, backupCenterV38, recycleBin
 }
 
 /// 二级页面通用页头（返回 + 标题 + 右侧按钮）

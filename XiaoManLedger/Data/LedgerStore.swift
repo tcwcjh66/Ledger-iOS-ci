@@ -77,6 +77,9 @@ final class LedgerStore {
     private let fxHistoryURL: URL?
     private(set) var debtMeta: [String: DebtMeta] = [:]
     private let debtMetaURL: URL?
+    // MARK: v3.9 账单回收站
+    private(set) var recycled: [DeletedTx] = []
+    private let trashURL: URL?
     // MARK: v3.8 智能记账撤销 / 规则沙盒撤销
     private(set) var lastSmartEntryIDs: [String] = []
     private(set) var ruleUndoTransactions: [Tx]? = nil
@@ -98,6 +101,7 @@ final class LedgerStore {
         self.budgetPlanURL = bookFileURL?.deletingLastPathComponent().appendingPathComponent("BudgetPlan.json")
         self.fxHistoryURL = bookFileURL?.deletingLastPathComponent().appendingPathComponent("FXHistory.json")
         self.debtMetaURL = bookFileURL?.deletingLastPathComponent().appendingPathComponent("DebtMeta.json")
+        self.trashURL = bookFileURL?.deletingLastPathComponent().appendingPathComponent("Trash.json")
         let now = now()
         let blank = Defaults.emptyState(now: now)
         if let loaded = try? repository.load(), !loaded.accounts.isEmpty {
@@ -152,6 +156,10 @@ final class LedgerStore {
         if let url = debtMetaURL, let raw = try? Data(contentsOf: url),
            let saved = try? JSONDecoder().decode([String: DebtMeta].self, from: raw) {
             self.debtMeta = saved
+        }
+        if let url = trashURL, let raw = try? Data(contentsOf: url) {
+            let cutoff = now.addingTimeInterval(-30 * 86400)
+            self.recycled = RecycleBinCodec.decode(raw).filter { $0.deletedAt >= cutoff }
         }
         let currentYear = DateKey.year(of: DateKey.currentYM(now: now))
         if let url = budgetPlanURL, let raw = try? Data(contentsOf: url), let saved = BudgetPlanFileCodec.decode(raw) {
@@ -321,9 +329,54 @@ final class LedgerStore {
         guard let tx = data.transactions.first(where: { $0.id == id }) else { return "这笔账单不存在" }
         if tx.goalId != nil { return "存钱目标的存取记录，请到「存钱目标」里取回或删除目标" }
         data.transactions.removeAll { $0.id == id }
+        recycled.removeAll { $0.tx.id == id }
+        recycled.insert(DeletedTx(tx: tx, deletedAt: nowProvider()), at: 0)
+        if recycled.count > 300 { recycled = Array(recycled.prefix(300)) }
+        saveRecycleBin()
         commit()
-        showToast("已删除这笔账单", style: .info)
+        showToast("已移入回收站 · 我的 → 账单回收站可恢复", style: .info)
         return nil
+    }
+
+    // MARK: 回收站
+
+    func restoreRecycled(id: String) -> String? {
+        guard let idx = recycled.firstIndex(where: { $0.tx.id == id }) else { return "回收站里没有这笔账单" }
+        let tx = recycled[idx].tx
+        if !data.transactions.contains(where: { $0.id == tx.id }) {
+            if tx.type == .transfer {
+                guard let to = tx.toAccountId, account(tx.accountId) != nil, account(to) != nil else {
+                    return "原转出或转入账户已不存在，无法恢复"
+                }
+            } else {
+                guard account(tx.accountId) != nil else { return "原账户已不存在，无法恢复" }
+                if let cat = tx.categoryId, category(cat) == nil { return "原分类已不存在，无法恢复" }
+            }
+            data.transactions.append(tx)
+        }
+        recycled.remove(at: idx)
+        saveRecycleBin()
+        commit()
+        showToast("已恢复这笔账单", style: .success)
+        return nil
+    }
+
+    func permanentlyDeleteRecycled(id: String) {
+        recycled.removeAll { $0.tx.id == id }
+        saveRecycleBin()
+        showToast("已彻底删除", style: .info)
+    }
+
+    func emptyRecycleBin() {
+        recycled.removeAll()
+        saveRecycleBin()
+        showToast("回收站已清空", style: .info)
+    }
+
+    private func saveRecycleBin() {
+        guard let url = trashURL else { return }
+        try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? RecycleBinCodec.encode(recycled).write(to: url, options: .atomic)
     }
 
     // MARK: 存钱目标
@@ -676,12 +729,13 @@ final class LedgerStore {
         debts = []
         installments = []
         fxOverrides = [:]
+        recycled = []
         let year = Int(DateKey.currentYM(now: now).prefix(4)) ?? 2026
         budgetPlan = BudgetPlan(year: year, annualTotal: 24_000)
         UserDefaults.standard.removeObject(forKey: Self.fxTargetsKey)
         UserDefaults.standard.removeObject(forKey: MerchantRuleBook.storageKey)
         let urls: [URL?] = [decorationURL, challengeURL, reimburseURL, envelopeURL, investmentURL,
-                            investmentTradeURL, familyURL, rulesURL, budgetPlanURL, fxHistoryURL, debtMetaURL]
+                            investmentTradeURL, familyURL, rulesURL, budgetPlanURL, fxHistoryURL, debtMetaURL, trashURL]
         for url in urls.compactMap({ $0 }) {
             try? FileManager.default.removeItem(at: url)
         }

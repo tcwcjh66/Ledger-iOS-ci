@@ -10,6 +10,8 @@ struct RootView: View {
     @State private var fun = FunStore.shared
     @AppStorage("xm.language") private var langRaw: String = AppLanguage.zh.rawValue
     @AppStorage(PrivacyTools.maskKey) private var privacyMask: Bool = false
+    @AppStorage("xm.didOnboarding") private var didOnboarding: Bool = false
+    @State private var showOnboarding = false
     @State private var showCurtain = false
     @State private var showMascotSheet = false
     @State private var showCashflowSheet = false
@@ -77,6 +79,19 @@ struct RootView: View {
                 PrivacyCurtainView()
                     .transition(.opacity)
                     .zIndex(30)
+            }
+
+            if showOnboarding {
+                OnboardingView {
+                    didOnboarding = true
+                    withAnimation(.easeInOut(duration: 0.3)) { showOnboarding = false }
+                }
+                .environment(store)
+                .environment(router)
+                .environment(fun)
+                .environment(appLock)
+                .transition(.opacity)
+                .zIndex(50)
             }
         }
         .environment(router)
@@ -146,8 +161,16 @@ struct RootView: View {
             if !on { showCurtain = false }
         }
         .onOpenURL { url in handle(url) }
+        .onContinueUserActivity("com.apple.corespotlightitem") { activity in
+            if let id = activity.userInfo?["kCSSearchableItemActivityIdentifier"] as? String, !id.isEmpty {
+                router.spotlightTxId = id
+                tab = .bills
+            }
+        }
         .onAppear {
+            if !didOnboarding { showOnboarding = true }
             store.refreshRecurring()
+            SpotlightIndexer.schedule(store: store, delay: 800_000_000)
             router.consumeQuickAddRequest()
             syncSystemIfNeeded()
             _ = fun.sync(store: store)
@@ -205,6 +228,7 @@ struct RootView: View {
         }
         .onChange(of: store.revision) { _, _ in
             CloudSyncManager.shared.scheduleAutoSync(store: store)
+            SpotlightIndexer.schedule(store: store)
         }
     }
 

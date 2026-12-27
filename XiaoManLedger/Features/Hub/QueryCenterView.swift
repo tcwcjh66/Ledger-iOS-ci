@@ -7,6 +7,8 @@ struct QueryCenterView: View {
     @State private var text = ""
     @State private var answer: QueryAnswer?
     @State private var history: [QueryAnswer] = []
+    @State private var aiText: String?
+    @State private var aiLoading = false
     @FocusState private var focused: Bool
 
     var body: some View {
@@ -18,6 +20,8 @@ struct QueryCenterView: View {
                     heroCard
                     askCard
                     if let a = answer { answerCard(a, latest: true) }
+                    if aiLoading { aiThinkingCard }
+                    if let aiText, !aiText.isEmpty { aiCard(aiText) }
                     if history.count > 1 {
                         VStack(alignment: .leading, spacing: 10) {
                             SectionHeader(title: "刚才问过", trailingText: "\(history.count - 1) 条")
@@ -42,6 +46,8 @@ struct QueryCenterView: View {
                 Text("用大白话查账").font(XMFont.rounded(18, weight: .heavy)).foregroundStyle(.white)
                 Text("完全离线解析，不联网、不上传你的账单 ✨")
                     .font(.system(size: 12, weight: .medium)).foregroundStyle(.white.opacity(0.92))
+                Text(LocalFinancialAI.badgeText)
+                    .font(.system(size: 10.5, weight: .bold)).foregroundStyle(.white.opacity(0.82))
             }
             Spacer(minLength: 0)
         }
@@ -123,6 +129,49 @@ struct QueryCenterView: View {
         history.insert(a, at: 0)
         if history.count > 8 { history.removeLast(history.count - 8) }
         Haptics.tap()
+        aiText = nil
+        aiLoading = LocalFinancialAI.isAvailable
+        guard LocalFinancialAI.isAvailable else { return }
+        Task { @MainActor in
+            let reply = await LocalFinancialAI.ask(q, store: store)
+            aiLoading = false
+            withAnimation(.spring(response: 0.4, dampingFraction: 0.82)) {
+                aiText = reply
+            }
+        }
+    }
+
+    private var aiThinkingCard: some View {
+        HStack(spacing: 10) {
+            ProgressView().tint(XMColor.blue)
+            Text("Apple 端侧模型正在离线分析你的账本…")
+                .font(.system(size: 13, weight: .semibold)).foregroundStyle(XMColor.textSecondary)
+            Spacer(minLength: 0)
+        }
+        .padding(14).frame(maxWidth: .infinity, alignment: .leading).glassCard(radius: 22)
+    }
+
+    private func aiCard(_ text: String) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Text("✨").font(.system(size: 17))
+                Text("本地 AI 深度解读").font(XMFont.rounded(15, weight: .heavy)).foregroundStyle(XMColor.textPrimary)
+                Spacer()
+                Text("离线")
+                    .font(.system(size: 10.5, weight: .heavy)).foregroundStyle(XMColor.blue)
+                    .padding(.horizontal, 7).padding(.vertical, 3)
+                    .background(XMColor.blue.opacity(0.12), in: Capsule())
+            }
+            Text(text)
+                .font(.system(size: 14.5, weight: .semibold))
+                .foregroundStyle(XMColor.textPrimary)
+                .lineSpacing(4)
+                .fixedSize(horizontal: false, vertical: true)
+            Text("由 Apple Foundation Models 在本机生成，不会上传账单")
+                .font(.system(size: 11)).foregroundStyle(XMColor.textTertiary)
+        }
+        .padding(15).frame(maxWidth: .infinity, alignment: .leading)
+        .glassCard(radius: 24)
     }
 
     private var tipsCard: some View {

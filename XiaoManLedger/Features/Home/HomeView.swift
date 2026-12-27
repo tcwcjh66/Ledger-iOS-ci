@@ -7,6 +7,7 @@ struct HomeView: View {
     @Environment(\.colorScheme) private var scheme
     @AppStorage(PrivacyTools.maskKey) private var privacyMask: Bool = false
     @AppStorage("xm.appearance") private var appearanceRaw: String = XMAppearance.system.rawValue
+    @AppStorage("xm.homeCompact") private var compactHome: Bool = false
 
     private var currentYM: String { DateKey.currentYM() }
 
@@ -32,9 +33,11 @@ struct HomeView: View {
                     heroCard
                     quickActions
                     whaleStrip
-                    insightCard
-                    DailyFactCard()
-                    goalStrip
+                    if !compactHome {
+                        insightCard
+                        DailyFactCard()
+                        goalStrip
+                    }
                     netWorthStrip
                     recentSection
                 }
@@ -51,6 +54,7 @@ struct HomeView: View {
         }
         .toolbar(.hidden, for: .navigationBar)
         .task { _ = fun.sync(store: store) }
+        .animation(.spring(response: 0.42, dampingFraction: 0.86), value: compactHome)
     }
 
     // MARK: 头部
@@ -67,15 +71,22 @@ struct HomeView: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
                     Text("Ledger")
-                        .font(XMFont.rounded(26, weight: .heavy))
+                        .font(XMFont.rounded(24, weight: .heavy))
                         .foregroundStyle(XMColor.textPrimary)
                     FunPill(text: "Lv.\(fun.level) 🔥\(fun.mascot.streakDays)天", emoji: "✨", index: 3)
                 }
                 Text("\(DateKey.dayLabel(today)) · \(DateKey.weekdayShort(today)) · \(playfulGreeting)")
                     .font(.system(size: 13))
                     .foregroundStyle(XMColor.textSecondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
             }
-            Spacer()
+            Spacer(minLength: 4)
+            GlassIconButton(systemImage: compactHome ? "rectangle.expand.vertical" : "rectangle.compress.vertical", tint: XMColor.blue) {
+                Haptics.soft()
+                withAnimation(.spring(response: 0.42, dampingFraction: 0.85)) { compactHome.toggle() }
+            }
+            .accessibilityLabel(compactHome ? "展开首页卡片" : "收起首页卡片")
             GlassIconButton(systemImage: scheme == .dark ? "sun.max.fill" : "moon.fill", tint: XMColor.blue) {
                 appearanceRaw = scheme == .dark ? XMAppearance.light.rawValue : XMAppearance.dark.rawValue
             }

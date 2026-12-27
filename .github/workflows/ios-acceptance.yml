@@ -19,6 +19,23 @@ jobs:
           xcodebuild -version
           swift --version
 
+      - name: Run v3.9 regression tests (simulator)
+        run: |
+          set -o pipefail
+          mkdir -p build
+          SIM_NAME=$(xcrun simctl list devices available | awk -F '(' '/^[[:space:]]+iPhone/ {gsub(/^[ \t]+|[ \t]+$/, "", $1); print $1; exit}')
+          if [ -z "$SIM_NAME" ]; then
+            echo "No iPhone simulator available"; xcrun simctl list devices available; exit 1
+          fi
+          echo "Using simulator: $SIM_NAME"
+          xcodebuild test \
+            -project XiaoManLedger.xcodeproj \
+            -scheme XiaoManLedger \
+            -destination "platform=iOS Simulator,name=$SIM_NAME" \
+            -derivedDataPath build/TestDerivedData \
+            -only-testing:XiaoManTests/V39RegressionTests \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/test.log
+
       - name: Build unsigned IPA (v3.8)
         run: |
           set -o pipefail

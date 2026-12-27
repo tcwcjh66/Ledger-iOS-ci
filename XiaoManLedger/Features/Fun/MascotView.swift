@@ -9,6 +9,7 @@ struct MascotView: View {
     @State private var wiggle = false
 
     @State private var showShop = false
+    @State private var showAR = false
 
     var body: some View {
         ZStack {
@@ -19,6 +20,7 @@ struct MascotView: View {
                     heroCard
                     Whale3DCard(level: fun.level, title: fun.titleInfo.title, accessory: fun.currentAccessory?.emoji ?? "")
                     levelCard
+                    storyCard
                     accessoryCard
                     questCard
                     NavigationLink(value: AppRoute.achievements) {
@@ -42,6 +44,19 @@ struct MascotView: View {
         }
         .toolbar(.hidden, for: .navigationBar)
         .sheet(isPresented: $showShop) { NavigationStack { WhaleShopView() } }
+        .sheet(isPresented: $showAR) {
+            if let url = Bundle.main.url(forResource: "WhaleAR", withExtension: "usdz") {
+                WhaleARView(url: url).ignoresSafeArea()
+            } else {
+                VStack(spacing: 12) {
+                    Text("🐳").font(.system(size: 54))
+                    Text("AR 小鲸鱼模型没有打包进来").font(XMFont.rounded(17, weight: .bold))
+                    Text("请重新构建安装一次，就能把鲸鱼放到桌面上了。")
+                        .font(.system(size: 13)).foregroundStyle(XMColor.textSecondary)
+                }
+                .padding(24)
+            }
+        }
         .onAppear {
             _ = fun.sync(store: store)
             speech = MascotEngine.pokeLines[abs(fun.mascot.pokeCount) % MascotEngine.pokeLines.count]
@@ -108,6 +123,18 @@ struct MascotView: View {
                 }
                 .buttonStyle(.plain)
             }
+            Button {
+                Haptics.soft()
+                showAR = true
+            } label: {
+                Label("AR 放到桌面", systemImage: "arkit")
+                    .font(XMFont.rounded(14, weight: .heavy)).foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 11)
+                    .background(.white.opacity(0.22), in: Capsule())
+                    .overlay(Capsule().strokeBorder(.white.opacity(0.6), lineWidth: 1))
+            }
+            .buttonStyle(.plain)
             Text("每记一笔 +1 小鱼干 · 完成每日任务 / 解锁成就也有奖励 · 小鱼干首次投喂 3 条")
                 .font(.system(size: 11.5, weight: .semibold)).foregroundStyle(.white.opacity(0.9))
                 .multilineTextAlignment(.center)
@@ -144,6 +171,54 @@ struct MascotView: View {
                         .font(.system(size: 11.5, weight: .semibold)).foregroundStyle(XMColor.textTertiary)
                 }
             }
+        }
+        .padding(16).frame(maxWidth: .infinity, alignment: .leading).glassCard(radius: 26)
+    }
+
+    private var storyCard: some View {
+        let chapters: [(String, String, Int)] = [
+            ("第一章 · 初遇", "你在记账的海边捡到一只会发光的小鲸鱼，它说只要坚持记账，就能一起游向深海。", 0),
+            ("第二章 · 深海学徒", "小鲸鱼学会了辨认你的每一笔开销，开始帮你收集散落的蓝光贝壳。", 3),
+            ("第三章 · 珊瑚湾守护者", "珊瑚湾的账本灯塔重新亮起，小鲸鱼有了自己的第一枚守护徽章。", 6),
+            ("第四章 · 星海领航员", "你已经能从容掌控每一笔钱，小鲸鱼载着你去看星海尽头的极光。", 10)
+        ]
+        let current = chapters.lastIndex(where: { fun.level >= $0.2 }) ?? 0
+        let nextLevel = current + 1 < chapters.count ? chapters[current + 1].2 : nil
+        let progress: Double = {
+            guard let next = nextLevel, next > chapters[current].2 else { return 1 }
+            return min(1, max(0, Double(fun.level - chapters[current].2) / Double(next - chapters[current].2)))
+        }()
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("小鲸鱼养成剧情").font(XMFont.rounded(16, weight: .bold)).foregroundStyle(XMColor.textPrimary)
+                Spacer()
+                FunPill(text: "第 \(current + 1) / \(chapters.count) 章", emoji: "📖", index: 2)
+            }
+            ForEach(Array(chapters.enumerated()), id: \.offset) { idx, ch in
+                HStack(alignment: .top, spacing: 9) {
+                    Text(fun.level >= ch.2 ? (idx == current ? "📖" : "✅") : "🔒")
+                        .font(.system(size: 15))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(ch.0)
+                            .font(XMFont.rounded(13.5, weight: .bold))
+                            .foregroundStyle(idx == current ? XMColor.blue : (fun.level >= ch.2 ? XMColor.textPrimary : XMColor.textTertiary))
+                        if idx == current {
+                            Text(ch.1)
+                                .font(.system(size: 12, weight: .medium)).foregroundStyle(XMColor.textSecondary).lineSpacing(2)
+                        } else if fun.level < ch.2 {
+                            Text("Lv.\(ch.2) 解锁")
+                                .font(.system(size: 11, weight: .semibold)).foregroundStyle(XMColor.textTertiary)
+                        }
+                    }
+                    Spacer(minLength: 0)
+                }
+                .padding(.vertical, 5).padding(.horizontal, 9)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(idx == current ? Color.white.opacity(0.66) : Color.clear, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
+            ProgressView(value: progress).tint(XMColor.blue)
+            Text(nextLevel == nil ? "剧情已完结，继续记账还能解锁隐藏成就～" : "升到 Lv.\(nextLevel ?? 0) 解锁下一章（当前 Lv.\(fun.level)）")
+                .font(.system(size: 11.5, weight: .semibold)).foregroundStyle(XMColor.textTertiary)
         }
         .padding(16).frame(maxWidth: .infinity, alignment: .leading).glassCard(radius: 26)
     }

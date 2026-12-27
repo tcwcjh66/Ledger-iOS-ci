@@ -56,6 +56,7 @@ final class UIRouter {
     var showAddSheet = false
     var showQuickSheet = false
     var editingDraft: TxDraft?
+    var spotlightTxId: String?
 
     func presentAdd(type: TxType = .expense, amountText: String = "") {
         if amountText.isEmpty {

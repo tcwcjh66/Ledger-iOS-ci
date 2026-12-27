@@ -19,6 +19,18 @@ struct DataToolsView: View {
                 VStack(spacing: 14) {
                     HubHeader("自动备份 & CSV")
                     backupCard
+                    NavigationLink(value: HubDestination.recycleBin) {
+                        HStack(spacing: 10) {
+                            Text("♻️").font(.system(size: 22))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("回收站 & 时间机器").font(XMFont.rounded(15, weight: .bold)).foregroundStyle(XMColor.textPrimary)
+                                Text("删除的账单 30 天内可恢复 · 按天快照一键回滚").font(.system(size: 11.5, weight: .medium)).foregroundStyle(XMColor.textSecondary)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(XMColor.textTertiary)
+                        }
+                        .padding(13).glassCard(radius: 22, interactive: true)
+                    }.buttonStyle(.plain)
                     backupList
                     NavigationLink(value: HubDestination.backupCenterV38) {
                         HStack(spacing: 10) {

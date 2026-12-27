@@ -44,6 +44,19 @@ struct BillsView: View {
         .onChange(of: ym) { _, _ in visibleDays = 4 }
         .onChange(of: filter) { _, _ in visibleDays = 4 }
         .onChange(of: search) { _, _ in visibleDays = 4 }
+        .onAppear { locateSpotlightTx() }
+        .onChange(of: router.spotlightTxId) { _, _ in locateSpotlightTx() }
+    }
+
+    private func locateSpotlightTx() {
+        guard let id = router.spotlightTxId,
+              let tx = store.data.transactions.first(where: { $0.id == id }) else { return }
+        ym = tx.ym
+        filter = .all
+        search = tx.note.isEmpty ? (store.category(tx.categoryId)?.name ?? "") : tx.note
+        visibleDays = 31
+        router.spotlightTxId = nil
+        store.showToast("已定位到 Spotlight 搜索的账单", style: .info)
     }
 
     private var titleBlock: some View {
