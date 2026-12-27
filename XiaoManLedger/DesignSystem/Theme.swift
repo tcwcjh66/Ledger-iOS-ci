@@ -117,7 +117,31 @@ enum ThemeCatalog {
             indigo: 0x8E8CFF, purple: 0xC77DFF, pink: 0xFF6FB8, red: 0xFF5C8A, orange: 0xFF9F6B, teal: 0x4FD8E8,
             brown: 0xB89CC8, gray: 0xA8A0C8, green: 0x6FE0B0, textPrimary: 0x3A1B55, textSecondary: 0x7B5A96, textTertiary: 0xC0A4D6,
             pageLight: [0xFFFFFF, 0xFFF0FA, 0xE8F6FF, 0xF3E8FF], pageDark: [0x190A26, 0x2A1440, 0x3C1E5A],
-            heroHexes: [0xFF9CCB, 0x9C8CFF, 0x6FE3FF], assetHexes: [0xFFB0D6, 0xA89CFF, 0x8AE8FF]))
+            heroHexes: [0xFF9CCB, 0x9C8CFF, 0x6FE3FF], assetHexes: [0xFFB0D6, 0xA89CFF, 0x8AE8FF])),
+        ThemePack(id: "glacier", name: "冰川透蓝", emoji: "🧊", subtitle: "白到冰蓝的液态玻璃，清透不冷", palette: ThemePalette(
+            blue: 0x4FB8FF, sky: 0x8FD9FF, mint: 0x7FE3D0, peach: 0xFFC2A6, lemon: 0xFFE48A, lilac: 0xBFCBFF,
+            indigo: 0x7EA8FF, purple: 0xB7B2FF, pink: 0xFFA8CB, red: 0xFF7C8C, orange: 0xFFB877, teal: 0x63D7E0,
+            brown: 0xC9B09A, gray: 0xA6B8CC, green: 0x66DDA0, textPrimary: 0x14365D, textSecondary: 0x5B7898, textTertiary: 0x91A9C2,
+            pageLight: [0xFFFFFF, 0xF2FAFF, 0xE4F5FF, 0xEDF2FF], pageDark: [0x081626, 0x0E2842, 0x14395E],
+            heroHexes: [0x9FE2FF, 0x55BBFF, 0x8CA8FF], assetHexes: [0xB0E9FF, 0x6FC7FF, 0x9FB7FF])),
+        ThemePack(id: "cream", name: "奶油海盐", emoji: "🫧", subtitle: "奶油白搭配浅海盐蓝，软乎乎清爽", palette: ThemePalette(
+            blue: 0x62B8FF, sky: 0xA9DEFF, mint: 0x8FE6D2, peach: 0xFFD0B8, lemon: 0xFFE8A8, lilac: 0xD6CCFF,
+            indigo: 0x8DB6FF, purple: 0xC8B8FF, pink: 0xFFB8CF, red: 0xFF8A96, orange: 0xFFC28C, teal: 0x7EDCE0,
+            brown: 0xD6B79F, gray: 0xB6C4D4, green: 0x84E0B0, textPrimary: 0x1B3A58, textSecondary: 0x647E96, textTertiary: 0x9EB1C4,
+            pageLight: [0xFFFFFF, 0xFBFDFF, 0xF0F8FF, 0xFFF8F2], pageDark: [0x0C1824, 0x14283A, 0x1B3A50],
+            heroHexes: [0xBDE8FF, 0x78C6FF, 0xFFD3B8], assetHexes: [0xC8EEFF, 0x8CD0FF, 0xFFDCC6])),
+        ThemePack(id: "sodaPop", name: "落日汽水", emoji: "🌇", subtitle: "蜜桃橘到奶油紫的晚霞渐变", palette: ThemePalette(
+            blue: 0xFF9B7E, sky: 0xFFC4A8, mint: 0xFFE0B0, peach: 0xFFB89A, lemon: 0xFFE88F, lilac: 0xFFC0DC,
+            indigo: 0xFF9E94, purple: 0xD7A8FF, pink: 0xFF8FB8, red: 0xFF7386, orange: 0xFFB36B, teal: 0xFFD0B8,
+            brown: 0xD4A88F, gray: 0xC8AEB0, green: 0x96DEAA, textPrimary: 0x4A2B30, textSecondary: 0x8C6570, textTertiary: 0xC3A2AD,
+            pageLight: [0xFFFFFF, 0xFFF7F2, 0xFFEBE0, 0xF6ECFF], pageDark: [0x1D1017, 0x301925, 0x442236],
+            heroHexes: [0xFFD1B8, 0xFF9A80, 0xC9A6FF], assetHexes: [0xFFDCC8, 0xFFAE96, 0xD8BCFF])),
+        ThemePack(id: "aurora", name: "极光薄荷", emoji: "🌌", subtitle: "薄荷青与极光蓝交叠的梦幻感", palette: ThemePalette(
+            blue: 0x3FC9C2, sky: 0x88E8E0, mint: 0x7FEFD0, peach: 0xFFC6A8, lemon: 0xFFE596, lilac: 0xB6C8FF,
+            indigo: 0x5F9FFF, purple: 0xA9A0FF, pink: 0xFFA6CC, red: 0xFF7E94, orange: 0xFFB880, teal: 0x48D8D8,
+            brown: 0xBDB0A0, gray: 0xA2BEC6, green: 0x62E0A8, textPrimary: 0x123D4E, textSecondary: 0x527888, textTertiary: 0x8EAFBA,
+            pageLight: [0xFFFFFF, 0xF1FCFB, 0xE4F8FF, 0xEEF2FF], pageDark: [0x081A22, 0x0E2E3A, 0x173E55],
+            heroHexes: [0x9CF3E4, 0x43C9C8, 0x6FA8FF], assetHexes: [0xB0F5EA, 0x5AD5D5, 0x88B8FF]))
     ]
 
     static func pack(_ id: String) -> ThemePack { packs.first { $0.id == id } ?? packs[0] }

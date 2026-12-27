@@ -10,6 +10,16 @@ struct LedgerHubView: View {
     private func T(_ key: String) -> String { L10n.t(key, lang) }
 
     private let features: [(emoji: String, title: String, subtitle: String, dest: HubDestination)] = [
+        ("🧾", "智能收单 4.0", "小票 / 电子发票解析 · 多商品拆行 · 优惠退款", .receiptV6),
+        ("🧠", "规则引擎 4.0", "可视化编辑器 · 冲突检测 · 沙盒重算 · 别名合并", .rulesStudioV6),
+        ("📅", "预算 5.0 · 现金流日历", "零基预算 · 周预算 · 信封滚存 · 90 天日历", .budgetV6),
+        ("💎", "资产全景 2.0", "统一净值 · 信用卡账单 · 隐藏资产 · 提前还款", .assetV6),
+        ("🧑‍🏫", "财务教练 5.0", "目标拆解 · 周报月报 · 习惯打卡 · 场景问答", .coachV6),
+        ("👨‍👩‍👧‍👦", "家庭共享 3.0", "角色权限 · 预算分摊 · AA · 共享账单码", .familyV6),
+        ("📱", "系统生态 4.0", "灵动岛 · 锁屏 · 控制中心 · Siri · Watch", .systemEcoV6),
+        ("🎨", "主题与动效 2.0", "12 套主题 · 图标包 · 分享模板 · 节日彩蛋", .themeMotionV6),
+        ("🛡️", "数据安全 4.0", "备份轮转 · 加密导出恢复 · 体检 · 日志脱敏", .dataSafetyV6),
+        ("🚀", "发布与质量 3.0", "十项工程 · 发布门禁 · 验收清单 · 提审素材", .releaseV6),
         ("🤖", "AI 管家 4.0", "离线问答 · 预算规划 · 下月预测 · 省钱模拟", .aiButlerV5),
         ("📥", "账单导入 3.0", "微信 / 支付宝 / 银行流水智能解析 + 订阅识别", .statementAutoV5),
         ("🏠", "家庭共享 2.0", "贡献榜 · 角色权限 · 共同目标 · 智能分摊", .familyPlusV5),
@@ -269,6 +279,16 @@ struct HubDestinationView: View {
             case .reportPackV5: ReportExportCenterView()
             case .performanceV5: PerformanceCenterV5View()
             case .watchLinkV5: WatchLinkCenterV5View()
+            case .receiptV6: ReceiptScanV6View()
+            case .rulesStudioV6: RulesStudioV6View()
+            case .budgetV6: BudgetV6View()
+            case .assetV6: AssetV6View()
+            case .coachV6: CoachV6View()
+            case .familyV6: FamilyV6View()
+            case .systemEcoV6: SystemEcoV6View()
+            case .themeMotionV6: ThemeMotionV6View()
+            case .dataSafetyV6: DataSafetyV6View()
+            case .releaseV6: ReleaseCenterV6View()
                 }
     }
 }
@@ -294,6 +314,11 @@ enum HubDestination: Hashable {
     case autoBookkeeping, statementImport, webdavSync, travelMode, offlineFamilyShare
     case annualStoryV4, securityV4, updateCenterV4
     case aiButlerV5, statementAutoV5, familyPlusV5, annualStoryV5, debtStrategyV5, reportPackV5, performanceV5, watchLinkV5
+    case receiptV6, rulesStudioV6, budgetV6, assetV6, coachV6, familyV6, systemEcoV6, themeMotionV6, dataSafetyV6, releaseV6
+}
+
+extension HubDestination: Identifiable {
+    var id: String { String(describing: self) }
 }
 
 /// 二级页面通用页头（返回 + 标题 + 右侧按钮）

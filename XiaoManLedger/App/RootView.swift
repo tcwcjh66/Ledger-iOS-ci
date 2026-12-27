@@ -32,6 +32,7 @@ struct RootView: View {
     @State private var showSecuritySheet = false
     @State private var showUpdateSheet = false
     @State private var showButlerSheet = false
+    @State private var v6Sheet: HubDestination?
     @State private var backgroundedAt: Date?
     @State private var tab: AppTab = .home
     @State private var lastTab: AppTab = .home
@@ -199,6 +200,11 @@ struct RootView: View {
             NavigationStack { AIFinanceButlerV5View() }.environment(store).environment(fun).environment(router).environment(appLock)
                 .modifier(RouteDestinations()).hubRouteDestinations()
         }
+        .sheet(item: $v6Sheet) { dest in
+            NavigationStack { HubDestinationView(dest: dest) }
+                .environment(store).environment(fun).environment(router).environment(appLock)
+                .modifier(RouteDestinations()).hubRouteDestinations()
+        }
         .onChange(of: privacyMask) { _, on in
             if !on { showCurtain = false }
         }
@@ -344,6 +350,16 @@ struct RootView: View {
         case "security": showSecuritySheet = true
         case "update": showUpdateSheet = true
         case "butler": showButlerSheet = true
+        case "receipt": v6Sheet = .receiptV6
+        case "rules4": v6Sheet = .rulesStudioV6
+        case "budget5": v6Sheet = .budgetV6
+        case "assets2": v6Sheet = .assetV6
+        case "coach", "coach5": v6Sheet = .coachV6
+        case "family3": v6Sheet = .familyV6
+        case "system4": v6Sheet = .systemEcoV6
+        case "themes2": v6Sheet = .themeMotionV6
+        case "security4": v6Sheet = .dataSafetyV6
+        case "release3": v6Sheet = .releaseV6
         default: tab = .home
         }
     }

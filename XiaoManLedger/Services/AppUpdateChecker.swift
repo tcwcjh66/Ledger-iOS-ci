@@ -24,11 +24,11 @@ enum AppUpdateChecker {
     static let actionsURLString = "https://github.com/tcwcjh66/Ledger-iOS/actions"
 
     static var currentVersion: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "5.0.0"
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "6.0.0"
     }
 
     static var currentBuild: Int {
-        Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "500") ?? 500
+        Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "600") ?? 600
     }
 
     static var currentBuildText: String { "\(currentBuild)" }
@@ -64,6 +64,18 @@ enum AppUpdateChecker {
     }
 
     static let changelog: [ChangelogEntry] = [
+        ChangelogEntry(version: "6.0.0", title: "全生态成熟 · 十项工程", date: "2026-12-27", items: [
+            "智能收单 4.0：小票 / 电子发票解析、商品数量与税额、优惠退款、按比例拆多笔入账",
+            "规则引擎 4.0：冲突检测、优先级解释、沙盒重算与应用、一键撤销、商户别名合并、订阅涨价提醒",
+            "预算 5.0 + 现金流日历：零基预算、周预算、信封滚存、90 天固定账单日历与每日安全额度",
+            "资产全景 2.0：账户 / 信用卡 / 投资 / 借出入统一净值、还款日提醒、分期真实年化与提前还款模拟",
+            "财务教练 5.0：目标拆解、周报月报、习惯打卡与场景化财务问答",
+            "家庭共享 3.0：角色权限、预算分摊、AA 最少转账、共享账单码与家庭邀请码",
+            "系统生态 4.0：灵动岛 / 锁屏 / 控制中心 / Siri / Watch 能力目录与深链一站式入口",
+            "主题与动效 2.0：4 套 v6 主题季皮肤（主题总数 12 套）、3 套分享卡片模板、节日彩蛋与主色实验室",
+            "数据安全 4.0：备份轮转（保留最近 14 份）、数据体检评分、诊断日志脱敏、密码强度与加密备份",
+            "发布与质量 3.0：发布门禁、验收清单、提审素材与 V6.0 回归测试"
+        ]),
         ChangelogEntry(version: "5.0.0", title: "全生态跃迁 · AI 管家与 Watch 工程化", date: "2026-12-27", items: [
             "AI 管家 4.0：离线多轮问答、50/30/20 预算生成、下月花销预测、省钱模拟、消费习惯一键学习",
             "自动记账 3.0：微信 / 支付宝 / 银行流水 CSV·TSV 智能解析、预览排除、跨月订阅识别",
