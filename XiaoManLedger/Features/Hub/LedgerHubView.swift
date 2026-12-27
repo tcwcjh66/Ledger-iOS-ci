@@ -10,6 +10,18 @@ struct LedgerHubView: View {
     private func T(_ key: String) -> String { L10n.t(key, lang) }
 
     private let features: [(emoji: String, title: String, subtitle: String, dest: HubDestination)] = [
+        ("🔍", "对账中心 2.0", "账单去重 · 退款冲销 · 转账识别 · 缺失补录", .reconcileV7),
+        ("🧠", "本地 AI 4.0", "月报解读 · 自然语言查账 · 语音多笔记账", .ai4V7),
+        ("🧾", "票据档案 2.0", "发票税号查重 · 报销单 PDF · 进度核销", .invoiceV7),
+        ("🔮", "12 个月预测 2.0", "现金流预测 · 压力测试 · 健康分 · FIRE", .forecastV7),
+        ("📡", "订阅雷达 2.0", "隐藏订阅 · 涨价历史 · 试用到期 · 取消清单", .radarV7),
+        ("🎪", "场景账本 2.0", "旅行 / 装修 / 婚礼 / 社团 / 副业 / 班级活动", .scenesV7),
+        ("🕊️", "数据自由 2.0", "多平台导入 · 标准 .ledger · 快照差异恢复", .freedomV7),
+        ("⌚", "Watch 与小组件 4.0", "手表离线记 · 今日可花 · 锁屏 / StandBy", .watchV7),
+        ("🛡️", "零闪退 2.0", "崩溃修复向导 · 发版门禁 · 12 步冒烟", .qualityV7),
+        ("🔐", "隐私保险箱 2.0", "诱饵密码 · 隐藏账本 · 脱敏水印 · 无障碍", .vaultV7),
+        ("🎬", "年度消费故事 2.0", "消费人格 · 成就徽章 · 年度高光 · 分享文案", .storyV7),
+        ("🎓", "财务小课堂 2.0", "每日 30 秒 · 小测验 · 连续打卡挑战", .classV7),
         ("🧾", "智能收单 4.0", "小票 / 电子发票解析 · 多商品拆行 · 优惠退款", .receiptV6),
         ("🧠", "规则引擎 4.0", "可视化编辑器 · 冲突检测 · 沙盒重算 · 别名合并", .rulesStudioV6),
         ("📅", "预算 5.0 · 现金流日历", "零基预算 · 周预算 · 信封滚存 · 90 天日历", .budgetV6),
@@ -289,6 +301,18 @@ struct HubDestinationView: View {
             case .themeMotionV6: ThemeMotionV6View()
             case .dataSafetyV6: DataSafetyV6View()
             case .releaseV6: ReleaseCenterV6View()
+            case .reconcileV7: ReconcileViewV7()
+            case .ai4V7: LocalAI4ViewV7()
+            case .invoiceV7: InvoiceVaultV7View()
+            case .forecastV7: ForecastV7View()
+            case .radarV7: SubscriptionRadarV7View()
+            case .scenesV7: SceneBooksV7View()
+            case .freedomV7: DataFreedomV7View()
+            case .watchV7: WatchEcoV7View()
+            case .qualityV7: QualityV7View()
+            case .vaultV7: PrivacyVaultV7View()
+            case .storyV7: AnnualStoryV7View()
+            case .classV7: FinanceClassV7View()
                 }
     }
 }
@@ -315,6 +339,7 @@ enum HubDestination: Hashable {
     case annualStoryV4, securityV4, updateCenterV4
     case aiButlerV5, statementAutoV5, familyPlusV5, annualStoryV5, debtStrategyV5, reportPackV5, performanceV5, watchLinkV5
     case receiptV6, rulesStudioV6, budgetV6, assetV6, coachV6, familyV6, systemEcoV6, themeMotionV6, dataSafetyV6, releaseV6
+    case reconcileV7, ai4V7, invoiceV7, forecastV7, radarV7, scenesV7, freedomV7, watchV7, qualityV7, vaultV7, storyV7, classV7
 }
 
 extension HubDestination: Identifiable {

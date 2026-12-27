@@ -145,7 +145,7 @@ struct WatchHomeView: View {
         let s = model.snapshot
         return HStack(spacing: 6) {
             miniStat("净资产", MoneyText.short(s.netWorth), "💰")
-            miniStat("日均可用", MoneyText.short(max(0, s.dailyAvailable)), "💧")
+            miniStat("今日可花", MoneyText.short(max(0, s.dailyAvailable)), "💧")
         }
     }
 

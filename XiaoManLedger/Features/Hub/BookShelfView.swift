@@ -43,10 +43,19 @@ struct BookShelfView: View {
         }
     }
 
+    /// v7.0 隐私保险箱 2.0：启用保护后，隐藏账本不出现在账本书架与切换列表中
+    private var visibleLiveBooks: [LedgerBook] {
+        PrivacyVaultV7.visibleBooks(store.liveBooks, config: PrivacyVaultV7.load())
+    }
+
+    private var visibleArchivedBooks: [LedgerBook] {
+        PrivacyVaultV7.visibleBooks(store.archivedBooks, config: PrivacyVaultV7.load())
+    }
+
     private var mosaic: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 10) {
-                ForEach(Array(store.liveBooks.enumerated()), id: \.offset) { pair in
+                ForEach(Array(visibleLiveBooks.enumerated()), id: \.offset) { pair in
                     let idx = pair.offset
                     let b = pair.element
                     Button {
@@ -78,9 +87,9 @@ struct BookShelfView: View {
 
     private var liveSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            SectionHeader(title: "使用中的账本", trailingText: "\(store.liveBooks.count) 本")
+            SectionHeader(title: "使用中的账本", trailingText: "\(visibleLiveBooks.count) 本")
             VStack(spacing: 10) {
-                ForEach(store.liveBooks) { b in
+                ForEach(visibleLiveBooks) { b in
                     bookRow(b, archived: false)
                 }
             }
@@ -89,9 +98,9 @@ struct BookShelfView: View {
 
     private var archivedSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            SectionHeader(title: "已归档", trailingText: "\(store.archivedBooks.count) 本")
+            SectionHeader(title: "已归档", trailingText: "\(visibleArchivedBooks.count) 本")
             VStack(spacing: 10) {
-                ForEach(store.archivedBooks) { b in bookRow(b, archived: true) }
+                ForEach(visibleArchivedBooks) { b in bookRow(b, archived: true) }
             }
         }
     }

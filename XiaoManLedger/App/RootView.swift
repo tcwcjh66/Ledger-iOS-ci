@@ -234,6 +234,8 @@ struct RootView: View {
             Task { await CloudSyncManager.shared.syncOnForeground(store: store) }
             autoSyncWebDAVIfNeeded()
             let unclean = LaunchCrashGuard.beginLaunch()
+            QualityV7Engine.beginSession(version: ReleaseQualityV7.version)
+            QualityV7Engine.recordMetric(name: "launch_to_root_ms", milliseconds: Date().timeIntervalSince(AppLaunchClockV7.startedAt) * 1000)
             if unclean {
                 DiagnosticsV5.record(category: "crash", message: "检测到上次异常退出，已进入启动体检")
                 let report = DataSafetyGuard.audit(store.data)
@@ -269,10 +271,11 @@ struct RootView: View {
                     Task { await appLock.unlock() }
                 }
             case .inactive:
-                if privacyMask { showCurtain = true }
+                if privacyMask || (PrivacyVaultV7.load().enabled && PrivacyVaultV7.load().screenshotBlur) { showCurtain = true }
             case .background:
-                if privacyMask { showCurtain = true }
+                if privacyMask || (PrivacyVaultV7.load().enabled && PrivacyVaultV7.load().screenshotBlur) { showCurtain = true }
                 LaunchCrashGuard.markClean()
+                QualityV7Engine.endSession()
                 backgroundedAt = backgroundedAt ?? Date()
                 if store.settings.faceIDLock, store.settings.autoLockSeconds <= 0 { appLock.lockIfNeeded(enabled: true) }
                 if store.settings.liveActivityEnabled {
@@ -360,6 +363,18 @@ struct RootView: View {
         case "themes2": v6Sheet = .themeMotionV6
         case "security4": v6Sheet = .dataSafetyV6
         case "release3": v6Sheet = .releaseV6
+        case "reconcile7": v6Sheet = .reconcileV7
+        case "ai4": v6Sheet = .ai4V7
+        case "invoice7": v6Sheet = .invoiceV7
+        case "forecast7": v6Sheet = .forecastV7
+        case "radar7", "subscriptions7": v6Sheet = .radarV7
+        case "scenes7": v6Sheet = .scenesV7
+        case "freedom7": v6Sheet = .freedomV7
+        case "watch7": v6Sheet = .watchV7
+        case "quality7": v6Sheet = .qualityV7
+        case "vault7": v6Sheet = .vaultV7
+        case "story7": v6Sheet = .storyV7
+        case "class7": v6Sheet = .classV7
         default: tab = .home
         }
     }

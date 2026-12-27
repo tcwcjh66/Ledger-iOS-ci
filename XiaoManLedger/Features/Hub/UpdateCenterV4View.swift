@@ -42,7 +42,7 @@ struct UpdateCenterV4View: View {
             }
             Text("v\(currentVersion) · Build \(currentBuild)")
                 .font(XMFont.rounded(26, weight: .heavy)).foregroundStyle(.white)
-            Text("v6.0「全生态成熟 · 十项工程」：智能收单、规则引擎、预算与现金流日历、资产全景、财务教练、家庭共享、系统生态、主题与动效、数据安全、发布质量全部到位。")
+            Text("v7.0「AI 原生 · 长期可用」：对账中心、本地 AI 4.0、报销票据、12 个月预测、订阅雷达、场景账本、数据自由、Watch 3.0 与小组件 4.0、年度故事、财务小课堂、隐私保险箱与零闪退稳定性全面到位。")
                 .font(.system(size: 12.5, weight: .semibold)).foregroundStyle(.white.opacity(0.94)).lineSpacing(2)
             HStack(spacing: 8) {
                 miniPill("iPhone 专用")

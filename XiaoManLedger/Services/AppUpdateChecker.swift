@@ -24,11 +24,11 @@ enum AppUpdateChecker {
     static let actionsURLString = "https://github.com/tcwcjh66/Ledger-iOS/actions"
 
     static var currentVersion: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "6.0.0"
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "7.0.0"
     }
 
     static var currentBuild: Int {
-        Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "600") ?? 600
+        Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "700") ?? 700
     }
 
     static var currentBuildText: String { "\(currentBuild)" }
@@ -64,6 +64,18 @@ enum AppUpdateChecker {
     }
 
     static let changelog: [ChangelogEntry] = [
+        ChangelogEntry(version: "7.0.0", title: "AI 原生 · 长期可用", date: "2026-12-27", items: [
+            "对账中心 2.0：微信 / 支付宝 / 银行账单自动匹配、去重、退款冲销、转账识别与缺失一键补录",
+            "本地 AI 财务助手 4.0：月度叙事、场景问答、语音多笔草稿，iOS 26+ 可选 Apple 智能端侧增强",
+            "报销与票据档案 2.0：发票税号 / 票号识别、重复拦截、票据归档、报销单 PDF 与到账流转",
+            "12 个月预测与压力测试 2.0：基准 / 收入中断 / 大额支出 / 利率上升情景、财务健康体检与 FIRE 进度",
+            "订阅与固定支出雷达 2.0：到期提醒、涨价识别、闲置与试用跟踪、取消步骤清单",
+            "场景账本模板 2.0：旅行 / 装修 / 婚礼 / 社团 / 副业 / 班级活动，成员垫付均摊与结项报告",
+            "数据自由 2.0：支付宝 / 微信 / 记帐 / 一木 / iCost / 随手记 / 鲨鱼导入，标准 .ledger 与多表 CSV 导出、版本化快照对比",
+            "Apple Watch 独立端 3.0 + 小组件 4.0：锁屏今日可花、主屏速览、StandBy、控制中心对账入口与 Watch 今日可花 complication",
+            "年度消费故事 2.0 与财务小课堂 2.0：消费人格、年度徽章、故事卡与 30 秒课程测验打卡",
+            "隐私保险箱 2.0 + 无障碍、稳定性零闪退 2.0、发布门禁与累计 110 项自动化回归测试"
+        ]),
         ChangelogEntry(version: "6.0.0", title: "全生态成熟 · 十项工程", date: "2026-12-27", items: [
             "智能收单 4.0：小票 / 电子发票解析、商品数量与税额、优惠退款、按比例拆多笔入账",
             "规则引擎 4.0：冲突检测、优先级解释、沙盒重算与应用、一键撤销、商户别名合并、订阅涨价提醒",
