@@ -14,7 +14,7 @@ struct DigestView: View {
         let suggestions = DigestEngine.budgetSuggestions(data: store.data, now: now)
         let insight = DigestEngine.weekInsight(now: now, txs: store.data.transactions)
         let persona = PersonalityEngine.analyze(txs: store.data.transactions, categories: store.data.categories)
-        let monthTxs = store.data.transactions.filter { DateKey.ym(from: $0.date) == ym }
+        let monthTxs = store.data.transactions.filter { DateKey.ym(fromDayKey: $0.date) == ym }
         let mood = moodSummary(for: ym)
         let surprise = FunContent.monthlySurprise(ym: ym)
 
@@ -39,7 +39,7 @@ struct DigestView: View {
 
     private func moodSummary(for ym: String) -> (top: String?, counts: [String: Int]) {
         var counts: [String: Int] = [:]
-        for tx in store.data.transactions where DateKey.ym(from: tx.date) == ym {
+        for tx in store.data.transactions where DateKey.ym(fromDayKey: tx.date) == ym {
             if let m = store.decoration(tx.id)?.mood, !m.isEmpty {
                 counts[m, default: 0] += 1
             }

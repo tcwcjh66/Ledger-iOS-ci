@@ -45,12 +45,7 @@ struct PersonalityView: View {
             Text(p.subtitle).font(XMFont.rounded(14.5, weight: .semibold)).foregroundStyle(XMColor.textSecondary).multilineTextAlignment(.center)
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
                 ForEach(Array(p.traits.enumerated()), id: \.offset) { pair in
-                    Text(pair.element)
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundStyle(XMColor.textPrimary.opacity(0.88))
-                        .padding(.horizontal, 10).padding(.vertical, 8)
-                        .frame(maxWidth: .infinity)
-                        .background(XMColor.funGradients[(p.gradientIndex + pair.offset + 1) % XMColor.funGradients.count].opacity(0.42), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    traitChip(pair.element, index: pair.offset, base: p.gradientIndex)
                 }
             }
             .padding(.top, 4)
@@ -59,6 +54,16 @@ struct PersonalityView: View {
         .background(LinearGradient(colors: [Color.white.opacity(0.88), g.opacity(0.28)], startPoint: .top, endPoint: .bottom), in: RoundedRectangle(cornerRadius: 30, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 30, style: .continuous).strokeBorder(.white.opacity(0.9), lineWidth: 1.2))
         .shadow(color: XMColor.blue.opacity(0.16), radius: 16, y: 8)
+    }
+
+    private func traitChip(_ text: String, index: Int, base: Int) -> some View {
+        let gradient = XMColor.funGradients[(base + index + 1) % XMColor.funGradients.count]
+        return Text(text)
+            .font(.system(size: 12, weight: .bold))
+            .foregroundStyle(XMColor.textPrimary.opacity(0.88))
+            .padding(.horizontal, 10).padding(.vertical, 8)
+            .frame(maxWidth: .infinity)
+            .background(gradient.opacity(0.42), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
     private func metricsCard(_ p: SpendingPersona) -> some View {

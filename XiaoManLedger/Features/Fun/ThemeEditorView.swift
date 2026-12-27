@@ -166,7 +166,7 @@ private extension UIColor {
     var xmHexInt: UInt32 {
         var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
         getRed(&r, green: &g, blue: &b, alpha: &a)
-        return (UInt32(max(0, min(255, r * 255))) << 16) | (UInt32(max(0, min(255, g * 255))) << 8) | UInt32(max(0, min(255, b * 255)))
+        return (UInt32(Swift.max(0, Swift.min(255, r * 255))) << 16) | (UInt32(Swift.max(0, Swift.min(255, g * 255))) << 8) | UInt32(Swift.max(0, Swift.min(255, b * 255)))
     }
 }
 
@@ -174,10 +174,10 @@ private extension UInt32 {
     /// 往白色方向提亮（ratio 0...1）
     func opacityLighten(_ ratio: Double) -> UInt32 {
         let r = Double((self >> 16) & 0xFF), g = Double((self >> 8) & 0xFF), b = Double(self & 0xFF)
-        let t = max(0, min(1, ratio))
-        let nr = UInt32(min(255, r + (255 - r) * t))
-        let ng = UInt32(min(255, g + (255 - g) * t))
-        let nb = UInt32(min(255, b + (255 - b) * t))
+        let t = Swift.max(0.0, Swift.min(1.0, ratio))
+        let nr = UInt32(Swift.min(255.0, r + (255.0 - r) * t))
+        let ng = UInt32(Swift.min(255.0, g + (255.0 - g) * t))
+        let nb = UInt32(Swift.min(255.0, b + (255.0 - b) * t))
         return (nr << 16) | (ng << 8) | nb
     }
 }

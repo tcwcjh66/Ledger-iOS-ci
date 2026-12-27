@@ -17,7 +17,7 @@ struct MascotView: View {
                 VStack(spacing: 14) {
                     HubHeader("小鲸鱼")
                     heroCard
-                    Whale3DCard(level: fun.level, title: fun.titleInfo.title, accessory: fun.mascot.accessory)
+                    Whale3DCard(level: fun.level, title: fun.titleInfo.title, accessory: fun.currentAccessory?.emoji ?? "")
                     levelCard
                     accessoryCard
                     questCard
