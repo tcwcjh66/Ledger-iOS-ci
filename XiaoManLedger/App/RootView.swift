@@ -294,7 +294,9 @@ struct RootView: View {
             }
         }
         .onChange(of: store.data) { _, _ in
-            _ = fun.sync(store: store)
+            let silent = store.consumeFunCelebrationSuppression()
+            _ = fun.sync(store: store, silent: silent)
+            if silent { fun.celebration = nil }
             WatchSyncManager.shared.push(store: store)
             #if canImport(ActivityKit)
             if store.settings.liveActivityEnabled {

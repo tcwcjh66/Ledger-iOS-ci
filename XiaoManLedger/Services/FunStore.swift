@@ -69,7 +69,7 @@ final class FunStore {
     // MARK: 同步（记账数据 → 小鱼干 / 连续打卡 / 徽章）
 
     @discardableResult
-    func sync(store: LedgerStore, now: Date = Date()) -> [Badge] {
+    func sync(store: LedgerStore, now: Date = Date(), silent: Bool = false) -> [Badge] {
         let today = DateKey.key(from: now)
         let yesterday = DateKey.key(from: DateKey.addDays(-1, to: now))
         var m = mascot
@@ -100,7 +100,9 @@ final class FunStore {
             mascot.totalFish += added
             persist()
             let names = AchievementEngine.catalog.filter { newly.contains($0.id) }.prefix(2).map { "\($0.emoji)\($0.title)" }.joined(separator: "、")
-            celebrate(message: "解锁新成就：\(names)（+\(added) 小鱼干）", emoji: "🏅", haptic: false)
+            if !silent {
+                celebrate(message: "解锁新成就：\(names)（+\(added) 小鱼干）", emoji: "🏅", haptic: false)
+            }
         } else {
             persist()
         }

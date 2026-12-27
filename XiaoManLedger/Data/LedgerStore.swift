@@ -84,6 +84,14 @@ final class LedgerStore {
     private(set) var lastSmartEntryIDs: [String] = []
     private(set) var ruleUndoTransactions: [Tx]? = nil
     static let keepSampleKey = "xm.keepSampleOnLaunch"
+    @ObservationIgnored private var suppressNextFunCelebration = false
+
+    /// 重置示例 / 清空全部会一次性生成或移除几百笔流水，不应触发成就解锁弹层挡住页面
+    func consumeFunCelebrationSuppression() -> Bool {
+        let value = suppressNextFunCelebration
+        suppressNextFunCelebration = false
+        return value
+    }
 
     init(repository: LedgerRepository, now: @escaping () -> Date = { Date() }, bookFileURL: URL? = nil, autoBackupDir: URL? = nil) {
         self.repository = repository
@@ -707,6 +715,7 @@ final class LedgerStore {
     }
 
     func clearSample() {
+        suppressNextFunCelebration = true
         let nickname = data.settings.nickname
         let now = nowProvider()
         UserDefaults.standard.set(false, forKey: Self.keepSampleKey)
@@ -744,6 +753,7 @@ final class LedgerStore {
     }
 
     func resetSample() {
+        suppressNextFunCelebration = true
         let nickname = data.settings.nickname
         let now = nowProvider()
         UserDefaults.standard.set(true, forKey: Self.keepSampleKey)
