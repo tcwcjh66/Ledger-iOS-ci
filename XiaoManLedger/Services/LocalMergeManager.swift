@@ -47,7 +47,7 @@ final class LocalMergeManager: NSObject, ObservableObject {
         configure()
         localPayload = payload
         stopAdvertising()
-        browser?.stopBrowsingInPeer()
+        browser?.stopBrowsingForPeers()
         hasSentTo = []
         let b = MCNearbyServiceBrowser(peer: myPeerID, serviceType: Self.serviceType)
         b.delegate = self
@@ -65,7 +65,7 @@ final class LocalMergeManager: NSObject, ObservableObject {
     }
 
     func stopBrowsing() {
-        browser?.stopBrowsingInPeer()
+        browser?.stopBrowsingForPeers()
         browser = nil
         isBrowsing = false
     }

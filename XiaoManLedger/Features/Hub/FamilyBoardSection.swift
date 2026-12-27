@@ -31,7 +31,7 @@ struct FamilyBoardSection: View {
                     HStack(spacing: 10) {
                         Text(medal(row.rank)).font(.system(size: 20)).frame(width: 30)
                         Text(row.emoji).font(.system(size: 20)).frame(width: 36, height: 36)
-                            .background(Color(hex: row.colorHex).opacity(0.2), in: Circle())
+                            .background(Color(xmHex: row.colorHex).opacity(0.2), in: Circle())
                         VStack(alignment: .leading, spacing: 1) {
                             Text(row.name).font(XMFont.rounded(14, weight: .bold)).foregroundStyle(XMColor.textPrimary).lineLimit(1)
                             Text("垫付 \(Money.symbol(row.paidTotal)) · 待分摊 \(Money.symbol(row.shareTotal)) · 已结清 \(row.settledCount) 笔")

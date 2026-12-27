@@ -15,9 +15,7 @@ struct DigestView: View {
         let insight = DigestEngine.weekInsight(now: now, txs: store.data.transactions)
         let persona = PersonalityEngine.analyze(txs: store.data.transactions, categories: store.data.categories)
         let monthTxs = store.data.transactions.filter { DateKey.ym(from: $0.date) == ym }
-        var moodCounts: [String: Int] = [:]
-        for tx in monthTxs { if let m = store.decoration(tx.id)?.mood, !m.isEmpty { moodCounts[m, default: 0] += 1 } }
-        let topMood = moodCounts.max(by: { $0.value < $1.value })?.key
+        let mood = moodSummary(for: ym)
         let surprise = FunContent.monthlySurprise(ym: ym)
 
         ZStack {
@@ -27,7 +25,7 @@ struct DigestView: View {
                     HubHeader("周报与对比")
                     weekCard(week, insight: insight)
                     personalityStrip(persona)
-                    monthlyFunCard(surprise, topMood: topMood, moodCounts: moodCounts, decorated: monthTxs.filter { store.decoration($0.id) != nil }.count, total: monthTxs.count)
+                    monthlyFunCard(surprise, topMood: mood.top, moodCounts: mood.counts, decorated: monthTxs.filter { store.decoration($0.id) != nil }.count, total: monthTxs.count)
                     compareCard(cmp)
                     if !anomalies.isEmpty { anomalyCard(anomalies) }
                     suggestionCard(suggestions)
@@ -37,6 +35,16 @@ struct DigestView: View {
             .scrollIndicators(.hidden)
         }
         .toolbar(.hidden, for: .navigationBar)
+    }
+
+    private func moodSummary(for ym: String) -> (top: String?, counts: [String: Int]) {
+        var counts: [String: Int] = [:]
+        for tx in store.data.transactions where DateKey.ym(from: tx.date) == ym {
+            if let m = store.decoration(tx.id)?.mood, !m.isEmpty {
+                counts[m, default: 0] += 1
+            }
+        }
+        return (counts.max(by: { $0.value < $1.value })?.key, counts)
     }
 
     private func personalityStrip(_ p: SpendingPersona) -> some View {

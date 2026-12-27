@@ -50,7 +50,7 @@ struct ChallengeView: View {
     }
 
     private var heroCard: some View {
-        let all = SavingsChallengeEngine.stamps(state)
+        let all = ChallengeKind.allCases.flatMap { SavingsChallengeEngine.stamps(state, kind: $0) }
         let total = SavingsChallengeEngine.totalSaved(state)
         let streak = SavingsChallengeEngine.currentStreak(state, today: today)
         return VStack(alignment: .leading, spacing: 10) {

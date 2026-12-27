@@ -234,7 +234,7 @@ struct AddIncomeIntent: AppIntent {
     var account: String?
 
     static var parameterSummary: some ParameterSummary {
-        Summary("记一笔收入 \(.$amount) 元") {
+        Summary("记一笔收入 \(\.$amount) 元") {
             \.$note
             \.$account
         }
@@ -274,7 +274,7 @@ struct AskLedgerIntent: AppIntent {
     var question: String
 
     static var parameterSummary: some ParameterSummary {
-        Summary("问 Ledger \(.$question)")
+        Summary("问 Ledger \(\.$question)")
     }
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
@@ -332,7 +332,7 @@ struct XiaoManShortcuts: AppShortcutsProvider {
             intent: AddExpenseIntent(),
             phrases: [
                 "用 Ledger 记一笔",
-                "用 Ledger 记 \(.$amount) 元",
+                "用 Ledger 记 \(\.$amount) 元",
                 "Ledger 记一笔账",
                 "用 Ledger 记早餐"
             ],

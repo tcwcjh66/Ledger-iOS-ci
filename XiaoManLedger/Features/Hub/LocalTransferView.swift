@@ -104,7 +104,7 @@ struct LocalTransferView: View {
             GlassSecondaryButton("选择加密账本文件（.lgb / .json）", systemImage: "folder.fill") {
                 showImporter = true
             }
-            if let incomingName, !incomingName.isEmpty {
+            if !incomingName.isEmpty {
                 Text("已读取：\(incomingName)").font(.system(size: 12, weight: .semibold)).foregroundStyle(XMColor.textSecondary)
             }
         }

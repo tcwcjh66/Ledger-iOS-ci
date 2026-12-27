@@ -11,6 +11,7 @@ struct Whale3DView: UIViewRepresentable {
 
     final class Coordinator {
         var level: Int = 0
+        var hasCrown: Bool = false
         var crown: SCNNode?
         var whale: SCNNode?
     }
@@ -24,27 +25,34 @@ struct Whale3DView: UIViewRepresentable {
         view.defaultCameraController.interactionMode = .orbitTurntable
         view.defaultCameraController.inertiaEnabled = true
         view.antialiasingMode = .multisampling4X
-        view.scene = Self.makeScene(level: level, coordinator: context.coordinator)
+        view.scene = Self.makeScene(level: level, hasCrown: hasCrown, coordinator: context.coordinator)
         return view
     }
 
     func updateUIView(_ uiView: SCNView, context: Context) {
-        guard context.coordinator.level != level else { return }
+        let levelChanged = context.coordinator.level != level
+        let crownChanged = context.coordinator.hasCrown != hasCrown
+        guard levelChanged || crownChanged else { return }
         let saved = context.coordinator.level
         context.coordinator.level = level
+        context.coordinator.hasCrown = hasCrown
         context.coordinator.crown?.isHidden = !hasCrown
-        if saved != 0 {
+        if levelChanged && saved != 0 {
             // 升级时来一个欢快的弹跳
-            context.coordinator.whale?.run(.sequence([.scale(to: 1.12, duration: 0.18), .scale(to: CGFloat(1.0 + min(0.25, Double(level - 1) * 0.03)), duration: 0.25)]))
+            let targetScale = CGFloat(1.0 + min(0.25, Double(level - 1) * 0.03))
+            let up = SCNAction.scale(to: 1.12, duration: 0.18)
+            let down = SCNAction.scale(to: targetScale, duration: 0.25)
+            context.coordinator.whale?.runAction(.sequence([up, down]))
         }
     }
 
     // MARK: 场景
 
-    static func makeScene(level: Int, coordinator: Coordinator) -> SCNScene {
+    static func makeScene(level: Int, hasCrown: Bool, coordinator: Coordinator) -> SCNScene {
         let scene = SCNScene()
         scene.background.contents = UIColor.clear
         coordinator.level = level
+        coordinator.hasCrown = hasCrown
 
         // 相机
         let cameraNode = SCNNode()
