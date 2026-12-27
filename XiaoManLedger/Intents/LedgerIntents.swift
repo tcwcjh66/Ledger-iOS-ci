@@ -332,7 +332,7 @@ struct XiaoManShortcuts: AppShortcutsProvider {
             intent: AddExpenseIntent(),
             phrases: [
                 "用 \(.applicationName) 记一笔",
-                "用 \(.applicationName) 记 \(\.$amount) 元",
+                "用 \(.applicationName) 记一笔消费",
                 "\(.applicationName) 记一笔账",
                 "用 \(.applicationName) 记早餐"
             ],
