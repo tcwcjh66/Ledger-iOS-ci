@@ -76,6 +76,7 @@ struct XiaoManLedgerWidget: Widget {
 struct XiaoManWidgetsBundle: WidgetBundle {
     var body: some Widget {
         XiaoManLedgerWidget()
+        LedgerQuickLaunchWidgetV5()
         LedgerWhaleWidget()
         LedgerAskWidget()
         LedgerLiveActivityWidget()

@@ -19,7 +19,7 @@ jobs:
           xcodebuild -version
           swift --version
 
-      - name: Run v3.9 + v4.0 regression tests (simulator)
+      - name: Run v3.9 + v4.0 + v5.0 regression tests (simulator)
         run: |
           set -o pipefail
           mkdir -p build
@@ -35,9 +35,20 @@ jobs:
             -derivedDataPath build/TestDerivedData \
             -only-testing:XiaoManTests/V39RegressionTests \
             -only-testing:XiaoManTests/V40RegressionTests \
+            -only-testing:XiaoManTests/V50RegressionTests \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/test.log
 
-      - name: Build unsigned IPA (v4.0)
+      - name: Build LedgerWatch (watchOS Simulator)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project XiaoManLedger.xcodeproj \
+            -scheme LedgerWatch \
+            -destination "generic/platform=watchOS Simulator" \
+            -derivedDataPath build/WatchDerivedData \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/watch.log
+
+      - name: Build unsigned IPA (v5.0)
         run: |
           set -o pipefail
           bash Scripts/build_unsigned_ipa.sh
@@ -48,12 +59,14 @@ jobs:
           echo "IPA=$IPA"
           unzip -l "$IPA" | grep -q "PlugIns/XiaoManShare.appex/XiaoManShare"
           echo "Share extension embedded OK"
+          unzip -l "$IPA" | grep -q "PrivacyInfo.xcprivacy"
+          echo "Privacy manifest embedded OK"
           shasum -a 256 "$IPA"
 
       - name: Upload unsigned IPA
         uses: actions/upload-artifact@v4
         with:
-          name: Ledger-iOS-v4.0-unsigned-ipa
+          name: Ledger-iOS-v5.0-unsigned-ipa
           path: build/Ledger-iOS-v*-unsigned.ipa
           if-no-files-found: error
           retention-days: 14

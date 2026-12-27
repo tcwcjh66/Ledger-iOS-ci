@@ -58,18 +58,20 @@ except ImportError:
 else:
     p = XcodeProject.load('XiaoManLedger.xcodeproj/project.pbxproj')
     names = [t.name for t in p.objects.get_targets()]
-    assert set(names) == {'XiaoManLedger', 'XiaoManWidgets', 'XiaoManTests', 'XiaoManShare'}, names
+    assert set(names) == {'XiaoManLedger', 'XiaoManWidgets', 'XiaoManTests', 'XiaoManShare', 'LedgerWatch'}, names
     print('  ok  targets =', names, ' objects =', len(p.objects))
     raw = open('XiaoManLedger.xcodeproj/project.pbxproj', encoding='utf-8').read()
     assert raw.count('LedgerActivity.swift in Sources') == 4, 'LedgerActivity.swift 需同时加入 App / Widget 两个 target'
-    assert 'MARKETING_VERSION = 4.0.0;' in raw and 'CURRENT_PROJECT_VERSION = 400;' in raw, '版本号应为 4.0.0 (400)'
+    assert 'MARKETING_VERSION = 5.0.0;' in raw and 'CURRENT_PROJECT_VERSION = 500;' in raw, '版本号应为 5.0.0 (500)'
+    assert 'MARKETING_VERSION = 4.0.0;' not in raw and 'CURRENT_PROJECT_VERSION = 400;' not in raw, '仍有旧版本号 4.0.0 (400) 未替换'
+    assert 'LedgerWatch' in raw and 'WatchApp/LedgerWatch' in raw, 'Apple Watch watchOS target 未接入 Xcode 工程'
     assert 'MARKETING_VERSION = 3.8.0;' not in raw and 'CURRENT_PROJECT_VERSION = 380;' not in raw, '仍有旧版本号 3.8.0 (380) 未替换'
     assert 'MARKETING_VERSION = 3.7.0;' not in raw and 'CURRENT_PROJECT_VERSION = 370;' not in raw, '仍有旧版本号 3.7.0 (370) 未替换'
     assert 'MARKETING_VERSION = 3.6.0;' not in raw and 'CURRENT_PROJECT_VERSION = 360;' not in raw, '仍有旧版本号 3.6.0 (360) 未替换'
     assert 'XiaoManShare.appex' in raw and 'com.xiaoman.ledger.share' in raw, 'Share Extension 未嵌入 App target'
     assert 'MARKETING_VERSION = 3.4.0;' not in raw and 'CURRENT_PROJECT_VERSION = 340;' not in raw, '仍有旧版本号 3.4.0 (340) 未替换'
     assert 'CODE_SIGN_ENTITLEMENTS = Config/XiaoManLedger.icloud.entitlements;' not in raw, '默认不要接入 iCloud entitlement，避免破坏免费 Apple ID 侧载签名（见 Docs/iCloud同步.md）'
-    print('  ok  v3.8.0 (380) 版本号 + Share Extension 已嵌入 App + 实时活动共享模型已接入双 target')
+    print('  ok  v5.0.0 (500) 版本号 + Share Extension 已嵌入 App + LedgerWatch watchOS target 已接入')
 PY
 
 echo "== 3/4 Swift 语法解析（swiftc -parse） =="

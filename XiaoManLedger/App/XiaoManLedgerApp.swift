@@ -18,9 +18,34 @@ struct XiaoManLedgerApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            A11yRootView()
                 .environment(store)
                 .preferredColorScheme(XMAppearance(rawValue: appearanceRaw)?.colorScheme)
+        }
+    }
+}
+
+/// v5.0：统一接入「减弱动态效果 / 大字模式」无障碍开关（同时尊重系统设置）
+struct A11yRootView: View {
+    @AppStorage("xm.a11y.reduceMotion") private var reduceMotion = false
+    @AppStorage("xm.a11y.largeText") private var largeText = false
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+
+    var body: some View {
+        RootView()
+            .environment(\.accessibilityReduceMotion, reduceMotion || systemReduceMotion)
+            .modifier(LargeTextRootModifier(enabled: largeText))
+    }
+}
+
+private struct LargeTextRootModifier: ViewModifier {
+    let enabled: Bool
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if enabled {
+            content.dynamicTypeSize(.accessibility1)
+        } else {
+            content
         }
     }
 }

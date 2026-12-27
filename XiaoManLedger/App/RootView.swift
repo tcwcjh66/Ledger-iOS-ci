@@ -31,6 +31,7 @@ struct RootView: View {
     @State private var showAnnualStorySheet = false
     @State private var showSecuritySheet = false
     @State private var showUpdateSheet = false
+    @State private var showButlerSheet = false
     @State private var backgroundedAt: Date?
     @State private var tab: AppTab = .home
     @State private var lastTab: AppTab = .home
@@ -194,6 +195,10 @@ struct RootView: View {
             NavigationStack { UpdateCenterV4View() }.environment(store).environment(fun).environment(router).environment(appLock)
                 .modifier(RouteDestinations()).hubRouteDestinations()
         }
+        .sheet(isPresented: $showButlerSheet) {
+            NavigationStack { AIFinanceButlerV5View() }.environment(store).environment(fun).environment(router).environment(appLock)
+                .modifier(RouteDestinations()).hubRouteDestinations()
+        }
         .onChange(of: privacyMask) { _, on in
             if !on { showCurtain = false }
         }
@@ -224,6 +229,7 @@ struct RootView: View {
             autoSyncWebDAVIfNeeded()
             let unclean = LaunchCrashGuard.beginLaunch()
             if unclean {
+                DiagnosticsV5.record(category: "crash", message: "检测到上次异常退出，已进入启动体检")
                 let report = DataSafetyGuard.audit(store.data)
                 if report.fixableCount > 0 {
                     store.showToast("上次可能异常退出，体检发现 \(report.fixableCount) 处异常，可到「数据安全 3.0」一键修复", style: .warning)
@@ -337,6 +343,7 @@ struct RootView: View {
         case "annualstory": showAnnualStorySheet = true
         case "security": showSecuritySheet = true
         case "update": showUpdateSheet = true
+        case "butler": showButlerSheet = true
         default: tab = .home
         }
     }

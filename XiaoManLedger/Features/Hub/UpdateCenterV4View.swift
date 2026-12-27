@@ -42,7 +42,7 @@ struct UpdateCenterV4View: View {
             }
             Text("v\(currentVersion) · Build \(currentBuild)")
                 .font(XMFont.rounded(26, weight: .heavy)).foregroundStyle(.white)
-            Text("v4.0「生态大成」：自动记账 2.0、加密 WebDAV、离线家庭共享、旅行模式、AI 3.0、安全 3.0、年度大片一次到位。")
+            Text("v5.0「全生态跃迁」：AI 管家 4.0、账单导入 3.0、债务策略 2.0、家庭共享 2.0、年度故事 5.0、报表导出中心、性能与无障碍、Watch 工程化全部到位。")
                 .font(.system(size: 12.5, weight: .semibold)).foregroundStyle(.white.opacity(0.94)).lineSpacing(2)
             HStack(spacing: 8) {
                 miniPill("iPhone 专用")

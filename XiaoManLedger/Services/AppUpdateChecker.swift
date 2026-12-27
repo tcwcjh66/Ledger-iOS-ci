@@ -24,11 +24,11 @@ enum AppUpdateChecker {
     static let actionsURLString = "https://github.com/tcwcjh66/Ledger-iOS/actions"
 
     static var currentVersion: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "4.0.0"
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "5.0.0"
     }
 
     static var currentBuild: Int {
-        Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "400") ?? 400
+        Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "500") ?? 500
     }
 
     static var currentBuildText: String { "\(currentBuild)" }
@@ -64,6 +64,18 @@ enum AppUpdateChecker {
     }
 
     static let changelog: [ChangelogEntry] = [
+        ChangelogEntry(version: "5.0.0", title: "全生态跃迁 · AI 管家与 Watch 工程化", date: "2026-12-27", items: [
+            "AI 管家 4.0：离线多轮问答、50/30/20 预算生成、下月花销预测、省钱模拟、消费习惯一键学习",
+            "自动记账 3.0：微信 / 支付宝 / 银行流水 CSV·TSV 智能解析、预览排除、跨月订阅识别",
+            "债务策略 2.0：雪球法 / 雪崩法对比、提前还款模拟、真实年化 APR",
+            "家庭共享 2.0：成员贡献榜、角色权限矩阵、共同目标进度、智能分摊结算",
+            "年度故事 5.0：5 套主题、7 幕分镜脚本、全屏沉浸自动播放、年度长文分享",
+            "报表导出中心：月报 / 年报一键生成 PDF、HTML、CSV(Excel)、JSON 并分享",
+            "性能与无障碍：单遍聚合引擎、10,000 笔压力测试、本地诊断日志、大字模式与减弱动效",
+            "Apple Watch 真正接入 Xcode 工程：独立 watchOS Target 与 Scheme，CI 同步编译验收",
+            "小组件 3.0：中号快捷入口小组件，桌面直达记一笔 / 截图记账 / AI 管家 / 报表导出",
+            "质量与发布闭环：PrivacyInfo 隐私清单、V5.0 回归测试、崩溃痕迹本地记录"
+        ]),
         ChangelogEntry(version: "4.0.0", title: "生态大成 · 自动记账与旅行模式", date: "2026-12-27", items: [
             "自动记账 2.0：支付截图 OCR 多笔识别、置信度、来源识别与指纹去重",
             "加密 WebDAV 双向同步：坚果云 / Nextcloud / NAS，AES-256-GCM，最近 5 份历史回滚",

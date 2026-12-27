@@ -10,6 +10,14 @@ struct LedgerHubView: View {
     private func T(_ key: String) -> String { L10n.t(key, lang) }
 
     private let features: [(emoji: String, title: String, subtitle: String, dest: HubDestination)] = [
+        ("🤖", "AI 管家 4.0", "离线问答 · 预算规划 · 下月预测 · 省钱模拟", .aiButlerV5),
+        ("📥", "账单导入 3.0", "微信 / 支付宝 / 银行流水智能解析 + 订阅识别", .statementAutoV5),
+        ("🏠", "家庭共享 2.0", "贡献榜 · 角色权限 · 共同目标 · 智能分摊", .familyPlusV5),
+        ("🎞️", "年度故事 5.0", "5 套主题 · 7 幕分镜 · 沉浸播放", .annualStoryV5),
+        ("❄️", "债务策略 2.0", "雪球法 / 雪崩法 · 提前还款模拟", .debtStrategyV5),
+        ("📤", "报表导出中心", "PDF / HTML / CSV / JSON 一键生成分享", .reportPackV5),
+        ("⚡️", "性能与无障碍", "1 万笔压力测试 · 诊断日志 · 大字模式", .performanceV5),
+        ("⌚️", "Watch 连接中心", "配对状态 · 快照推送 · watchOS Target", .watchLinkV5),
         ("🧾", "自动记账 2.0", "支付截图 OCR + 多笔识别 + 去重入账", .autoBookkeeping),
         ("🔐", "加密 WebDAV 同步", "坚果云 / NAS 双向同步 + 文件 App", .webdavSync),
         ("✈️", "旅行 · 外币模式", "当地货币 / 旅行预算环 / 日均可用", .travelMode),
@@ -253,6 +261,14 @@ struct HubDestinationView: View {
             case .annualStoryV4: AnnualStoryV4View()
             case .securityV4: SecurityCenterV4View()
             case .updateCenterV4: UpdateCenterV4View()
+            case .aiButlerV5: AIFinanceButlerV5View()
+            case .statementAutoV5: StatementAutoImportV5View()
+            case .familyPlusV5: FamilyPlusV5View()
+            case .annualStoryV5: AnnualStoryV5View()
+            case .debtStrategyV5: DebtStrategyV5View()
+            case .reportPackV5: ReportExportCenterView()
+            case .performanceV5: PerformanceCenterV5View()
+            case .watchLinkV5: WatchLinkCenterV5View()
                 }
     }
 }
@@ -277,6 +293,7 @@ enum HubDestination: Hashable {
     case smartEntryV38, reminderCenterV38, reportV38, backupCenterV38, recycleBin
     case autoBookkeeping, statementImport, webdavSync, travelMode, offlineFamilyShare
     case annualStoryV4, securityV4, updateCenterV4
+    case aiButlerV5, statementAutoV5, familyPlusV5, annualStoryV5, debtStrategyV5, reportPackV5, performanceV5, watchLinkV5
 }
 
 /// 二级页面通用页头（返回 + 标题 + 右侧按钮）
