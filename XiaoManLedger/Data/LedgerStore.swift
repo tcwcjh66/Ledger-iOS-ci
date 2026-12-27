@@ -783,12 +783,13 @@ extension LedgerStore {
             debts = shelf.debts
             installments = shelf.installments
             fxOverrides = shelf.fxOverrides
-            if let saved = shelf.payloads[shelf.activeId], !saved.accounts.isEmpty {
+            // 以 Ledger.json 为主库：主库里的当前账本永远优先于账本架里的旧快照，
+            // 避免清空示例后账本架旧 payload 又把 606 笔示例数据“复活”。
+            if shelf.books.contains(where: { $0.id == shelf.activeId }) {
                 activeBookId = shelf.activeId
-                data = saved
             } else if let first = shelf.books.first {
                 activeBookId = first.id
-                if let p = shelf.payloads[first.id] { data = p }
+                if let p = shelf.payloads[first.id], !p.accounts.isEmpty { data = p }
             }
             payloads[activeBookId] = data
         } else {
