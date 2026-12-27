@@ -31,8 +31,7 @@ struct AddExpenseIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let saved: Bool = await MainActor.run {
-            let container = LedgerModelContainer.make()
-            let repository = SwiftDataLedgerRepository(context: container.mainContext)
+            let repository = JSONFileLedgerRepository()
             let store = LedgerStore(repository: repository)
 
             let text = [note ?? "", TxDraft.text(from: amount), account ?? ""].joined(separator: " ")
@@ -75,8 +74,7 @@ struct TodaySpentIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let reply: String = await MainActor.run {
-            let container = LedgerModelContainer.make()
-            let repository = SwiftDataLedgerRepository(context: container.mainContext)
+            let repository = JSONFileLedgerRepository()
             let store = LedgerStore(repository: repository)
             let today = DateKey.todayKey()
             let txs = store.data.transactions.filter { $0.date == today && $0.type == .expense && $0.goalId == nil }
@@ -114,8 +112,7 @@ struct BudgetRemainingIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let reply: String = await MainActor.run {
-            let container = LedgerModelContainer.make()
-            let repository = SwiftDataLedgerRepository(context: container.mainContext)
+            let repository = JSONFileLedgerRepository()
             let store = LedgerStore(repository: repository)
             let budget = store.settings.totalBudget
             let ym = DateKey.currentYM()
@@ -242,8 +239,7 @@ struct AddIncomeIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let result: String = await MainActor.run {
-            let container = LedgerModelContainer.make()
-            let repository = SwiftDataLedgerRepository(context: container.mainContext)
+            let repository = JSONFileLedgerRepository()
             let store = LedgerStore(repository: repository)
             let text = [note ?? "", TxDraft.text(from: amount), account ?? ""].joined(separator: " ")
             var parsed = QuickParser.parse(text, categories: store.categories, accounts: store.accounts, lastAccountId: store.settings.lastAccountId)
@@ -279,8 +275,7 @@ struct AskLedgerIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let reply: String = await MainActor.run {
-            let container = LedgerModelContainer.make()
-            let repository = SwiftDataLedgerRepository(context: container.mainContext)
+            let repository = JSONFileLedgerRepository()
             let store = LedgerStore(repository: repository)
             return store.naturalQuery(question).text
         }
@@ -295,8 +290,7 @@ struct DebtDueIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let reply: String = await MainActor.run {
-            let container = LedgerModelContainer.make()
-            let repository = SwiftDataLedgerRepository(context: container.mainContext)
+            let repository = JSONFileLedgerRepository()
             let store = LedgerStore(repository: repository)
             let due = store.debtDueSoon(within: 7)
             let borrow = DebtEngine.total(store.debts, direction: .borrow)

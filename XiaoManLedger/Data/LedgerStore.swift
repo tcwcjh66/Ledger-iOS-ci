@@ -646,10 +646,37 @@ final class LedgerStore {
 
     func clearSample() {
         let nickname = data.settings.nickname
-        data = Defaults.emptyState(now: nowProvider())
+        let now = nowProvider()
+        data = Defaults.emptyState(now: now)
         data.settings.nickname = nickname
-        commit()
-        showToast("示例数据已清空，开始记你自己的账吧", style: .success)
+        // 清空全部可能与示例账本绑定的附加数据，避免只清首页流水、其他页面还残留示例
+        decorations = [:]
+        challenges = SavingsChallengeState()
+        reimbursements = [:]
+        fxTargets = [:]
+        envelopeCarry = [:]
+        envelopeLastYM = ""
+        merchantRules = []
+        investments = []
+        investmentTrades = []
+        familyState = FamilyLedgerState()
+        automationRules = []
+        fxHistory = []
+        debtMeta = [:]
+        debts = []
+        installments = []
+        fxOverrides = [:]
+        let year = Int(DateKey.currentYM(now: now).prefix(4)) ?? 2026
+        budgetPlan = BudgetPlan(year: year, annualTotal: 24_000)
+        UserDefaults.standard.removeObject(forKey: Self.fxTargetsKey)
+        UserDefaults.standard.removeObject(forKey: MerchantRuleBook.storageKey)
+        let urls: [URL?] = [decorationURL, challengeURL, reimburseURL, envelopeURL, investmentURL,
+                            investmentTradeURL, familyURL, rulesURL, budgetPlanURL, fxHistoryURL, debtMetaURL]
+        for url in urls.compactMap({ $0 }) {
+            try? FileManager.default.removeItem(at: url)
+        }
+        let saved = commit()
+        showToast(saved ? "示例数据已清空，开始记你自己的账吧" : "示例数据已清空，但写入本地失败，请检查存储空间", style: saved ? .success : .warning)
     }
 
     func resetSample() {
@@ -707,14 +734,18 @@ final class LedgerStore {
 
     // MARK: 持久化 & 小组件快照
 
-    private func commit() {
+    @discardableResult
+    private func commit() -> Bool {
         persist()
     }
 
-    private func persist() {
+    @discardableResult
+    private func persist() -> Bool {
+        var ok = true
         do {
             try repository.save(data)
         } catch {
+            ok = false
             showToast("保存失败：\(error.localizedDescription)", style: .warning)
         }
         payloads[activeBookId] = data
@@ -722,6 +753,7 @@ final class LedgerStore {
         writeAutoBackupIfNeeded()
         publishSnapshot()
         revision += 1
+        return ok
     }
 
     func publishSnapshot(now: Date = Date()) {

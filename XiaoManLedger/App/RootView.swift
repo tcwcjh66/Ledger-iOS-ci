@@ -86,50 +86,60 @@ struct RootView: View {
             AddTransactionSheet(editingDraft: router.editingDraft)
                 .environment(store)
                 .environment(router)
+                .environment(fun)
+                .environment(appLock)
         }
         .sheet(isPresented: $router.showQuickSheet) {
             QuickAddSheet()
                 .environment(store)
                 .environment(router)
+                .environment(fun)
+                .environment(appLock)
         }
         .sheet(isPresented: $showCashflowSheet) {
-            NavigationStack { CashflowCalendarView() }.environment(store).environment(fun)
+            NavigationStack { CashflowCalendarView() }
+                .environment(store).environment(fun).environment(router).environment(appLock)
         }
         .sheet(isPresented: $showMascotSheet) {
             NavigationStack { MascotView() }
                 .environment(store)
                 .environment(fun)
+                .environment(router)
+                .environment(appLock)
         }
         .sheet(isPresented: $showScanImport) {
             StatementImportView(autoClipboard: true)
                 .environment(store)
+                .environment(fun)
+                .environment(router)
+                .environment(appLock)
         }
         .sheet(isPresented: $showReportStudio) {
-            NavigationStack { ReportStudioView() }.environment(store).environment(fun)
+            NavigationStack { ReportStudioView() }.environment(store).environment(fun).environment(router).environment(appLock)
                 .modifier(RouteDestinations()).hubRouteDestinations()
         }
         .sheet(isPresented: $showRulesCenter) {
-            NavigationStack { RulesCenterView() }.environment(store).environment(fun)
+            NavigationStack { RulesCenterView() }.environment(store).environment(fun).environment(router).environment(appLock)
                 .modifier(RouteDestinations()).hubRouteDestinations()
         }
         .sheet(isPresented: $showNetWorthSheet) {
-            NavigationStack { NetWorthView() }.environment(store).environment(fun)
+            NavigationStack { NetWorthView() }.environment(store).environment(fun).environment(router).environment(appLock)
                 .modifier(RouteDestinations()).hubRouteDestinations()
         }
         .sheet(isPresented: $showBudgetPlanSheet) {
-            NavigationStack { BudgetPlanView() }.environment(store).environment(fun)
+            NavigationStack { BudgetPlanView() }.environment(store).environment(fun).environment(router).environment(appLock)
                 .modifier(RouteDestinations()).hubRouteDestinations()
         }
         .sheet(isPresented: $showAskSheet) {
-            NavigationStack { QueryCenterView() }.environment(store).environment(fun)
+            NavigationStack { QueryCenterView() }.environment(store).environment(fun).environment(router).environment(appLock)
                 .modifier(RouteDestinations()).hubRouteDestinations()
         }
         .sheet(isPresented: $showSmartEntrySheet) {
-            NavigationStack { SmartEntryV38View() }.environment(store).environment(fun)
+            NavigationStack { SmartEntryV38View() }.environment(store).environment(fun).environment(router).environment(appLock)
                 .modifier(RouteDestinations()).hubRouteDestinations()
         }
         .sheet(isPresented: $showReminderSheet) {
-            NavigationStack { ReminderCenterV38View() }.environment(store).environment(fun)
+            NavigationStack { ReminderCenterV38View() }.environment(store).environment(fun).environment(router).environment(appLock)
                 .modifier(RouteDestinations()).hubRouteDestinations()
         }
         .onChange(of: privacyMask) { _, on in

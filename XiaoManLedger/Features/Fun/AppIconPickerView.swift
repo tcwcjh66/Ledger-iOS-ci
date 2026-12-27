@@ -30,10 +30,10 @@ struct AppIconPickerView: View {
     @StateObject private var manager = AppIconManager()
 
     private let options: [(id: String?, name: String, emoji: String, desc: String, color: Color)] = [
-        (nil, "默认 · 晴空小鲸鱼", "🐳", "白蓝渐变 + 小鲸鱼", XMColor.blue),
-        ("AppIconPeach", "蜜桃汽水", "🍑", "粉橘蜜桃色，甜甜的", Color(xmHex: "#FF8FA3")),
-        ("AppIconMatcha", "抹茶奶绿", "🍵", "清新抹茶绿，很治愈", Color(xmHex: "#5FB878")),
-        ("AppIconMidnight", "星夜深蓝", "🌌", "暗夜蓝紫，夜间更沉稳", Color(xmHex: "#2B3A8F"))
+        (nil, "默认 · 冰蓝账页", "📘", "白蓝渐变 · 液态玻璃账簿", XMColor.blue),
+        ("AppIconPeach", "蜜桃", "🍑", "柔和蜜桃色", Color(xmHex: "#FF8FA3")),
+        ("AppIconMatcha", "抹茶", "🍵", "清新抹茶绿", Color(xmHex: "#5FB878")),
+        ("AppIconMidnight", "星夜深蓝", "🌌", "沉静暗夜蓝紫", Color(xmHex: "#2B3A8F"))
     ]
 
     var body: some View {

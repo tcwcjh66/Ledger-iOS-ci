@@ -13,6 +13,49 @@ protocol LedgerRepository {
     func clear() throws
 }
 
+/// 纯文件持久化：把账本写成 Application Support/Ledger/Ledger.json。
+/// 相比 SwiftData 整库删插，原子写文件在免费签名侧载、跨 iOS 版本升级时更稳，
+/// 不会因模型迁移失败退回内存库导致「示例数据清不掉、记账重启后消失」。
+@MainActor
+final class JSONFileLedgerRepository: LedgerRepository {
+    private let fileURL: URL
+
+    init(fileURL: URL = LedgerFileLocations.ledgerDataURL) {
+        self.fileURL = fileURL
+    }
+
+    func load() throws -> LedgerData? {
+        guard FileManager.default.fileExists(atPath: fileURL.path) else { return nil }
+        let raw = try Data(contentsOf: fileURL)
+        guard !raw.isEmpty else { return nil }
+        return try BackupCodec.decodeJSON(raw)
+    }
+
+    func save(_ data: LedgerData) throws {
+        let raw = try BackupCodec.encodeJSON(data, pretty: false)
+        let dir = fileURL.deletingLastPathComponent()
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        try raw.write(to: fileURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+    }
+
+    func clear() throws {
+        if FileManager.default.fileExists(atPath: fileURL.path) {
+            try FileManager.default.removeItem(at: fileURL)
+        }
+    }
+}
+
+enum LedgerFileLocations {
+    static var supportDirectory: URL {
+        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+            ?? FileManager.default.temporaryDirectory
+        let dir = base.appendingPathComponent("Ledger", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir
+    }
+    static var ledgerDataURL: URL { supportDirectory.appendingPathComponent("Ledger.json") }
+}
+
 enum LedgerModelContainer {
     static let schema = Schema([
         SettingsEntity.self, AccountEntity.self, CategoryEntity.self,
