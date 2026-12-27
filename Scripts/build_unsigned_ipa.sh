@@ -4,6 +4,7 @@
 # 用法：bash Scripts/build_unsigned_ipa.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
+ROOT="$PWD"
 
 command -v xcodebuild >/dev/null 2>&1 || { echo "❌ 未找到 xcodebuild：请在 macOS + Xcode 26+ 上运行（Linux 仅支持 Scripts/check.sh 静态体检）"; exit 1; }
 
@@ -34,10 +35,10 @@ APP="$OUT_DIR/XiaoManLedger.app"
 
 mkdir -p "$IPA_DIR/Payload"
 cp -R "$APP" "$IPA_DIR/Payload/"
-(cd "$IPA_DIR" && zip -qry "$PWD/build/$IPA_NAME" Payload)
+(cd "$IPA_DIR" && zip -qry "$ROOT/build/$IPA_NAME" Payload)
 
 # 额外产出一份干净的 .app.zip，方便 TrollStore / 企业签名工具直接吃
-(cd "$OUT_DIR" && zip -qry "$PWD/build/Ledger-iOS-v${VERSION}.app.zip" "$(basename "$APP")")
+(cd "$OUT_DIR" && zip -qry "$ROOT/build/Ledger-iOS-v${VERSION}.app.zip" "$(basename "$APP")")
 
 echo "✅ 已生成：build/$IPA_NAME"
 echo "✅ 已生成：build/Ledger-iOS-v${VERSION}.app.zip"
