@@ -7,7 +7,6 @@ struct HomeView: View {
     @Environment(\.colorScheme) private var scheme
     @AppStorage(PrivacyTools.maskKey) private var privacyMask: Bool = false
     @AppStorage("xm.appearance") private var appearanceRaw: String = XMAppearance.system.rawValue
-    @State private var showClearConfirm = false
 
     private var currentYM: String { DateKey.currentYM() }
 
@@ -52,12 +51,6 @@ struct HomeView: View {
         }
         .toolbar(.hidden, for: .navigationBar)
         .task { _ = fun.sync(store: store) }
-        .confirmationDialog("清空示例数据？", isPresented: $showClearConfirm, titleVisibility: .visible) {
-            Button("清空示例，开始记我自己的账", role: .destructive) { store.clearSample() }
-            Button("取消", role: .cancel) {}
-        } message: {
-            Text("会移除示例账单、示例预算与周期规则，保留默认分类，账户余额归零。")
-        }
     }
 
     // MARK: 头部
@@ -97,13 +90,19 @@ struct HomeView: View {
                 .font(XMFont.rounded(13, weight: .semibold))
                 .foregroundStyle(XMColor.textPrimary)
             Spacer(minLength: 6)
-            Button("清空示例") { showClearConfirm = true }
-                .font(XMFont.rounded(13, weight: .bold))
-                .foregroundStyle(.white)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 7)
-                .background(Capsule().fill(XMColor.blue))
-                .buttonStyle(.plain)
+            Button {
+                Haptics.success()
+                store.clearSample()
+            } label: {
+                Text("清空示例")
+                    .font(XMFont.rounded(13, weight: .bold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 7)
+                    .background(Capsule().fill(XMColor.blue))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("清空示例数据")
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)

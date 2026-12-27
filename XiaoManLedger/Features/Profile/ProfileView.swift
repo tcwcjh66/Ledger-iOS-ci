@@ -5,6 +5,8 @@ import UniformTypeIdentifiers
 struct ProfileView: View {
     @Environment(LedgerStore.self) private var store
     @Environment(AppLockManager.self) private var appLock
+    @Environment(FunStore.self) private var fun
+    @Environment(UIRouter.self) private var router
     @AppStorage("xm.appearance") private var appearanceRaw: String = XMAppearance.system.rawValue
     @AppStorage(PrivacyTools.maskKey) private var privacyMask: Bool = false
 
@@ -44,22 +46,23 @@ struct ProfileView: View {
         .onChange(of: store.data) { _, _ in refreshBackupFiles() }
         .sheet(isPresented: $showImport) {
             ImportBackupSheet()
+                .environment(store).environment(fun).environment(router).environment(appLock)
         }
         .sheet(isPresented: $showStatementImport) {
             StatementImportView()
-                .environment(store)
+                .environment(store).environment(fun).environment(router).environment(appLock)
         }
         .sheet(isPresented: $showEncryptedExport) {
             EncryptedExportSheet()
-                .environment(store)
+                .environment(store).environment(fun).environment(router).environment(appLock)
         }
-        .confirmationDialog("重置示例数据？", isPresented: $showResetSampleConfirm, titleVisibility: .visible) {
+        .alert("重置示例数据？", isPresented: $showResetSampleConfirm) {
             Button("重置为示例数据", role: .destructive) { store.resetSample() }
             Button("取消", role: .cancel) {}
         } message: {
             Text("当前账本会被示例数据替换，已有记录将丢失，请先导出备份。")
         }
-        .confirmationDialog("清空全部数据？", isPresented: $showClearAllConfirm, titleVisibility: .visible) {
+        .alert("清空全部数据？", isPresented: $showClearAllConfirm) {
             Button("清空全部", role: .destructive) { store.clearSample() }
             Button("取消", role: .cancel) {}
         } message: {
