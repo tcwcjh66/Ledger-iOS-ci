@@ -56,12 +56,27 @@ final class XiaoManUITests: XCTestCase {
         button.tap()
     }
 
-    private func waitForExpenseLabel(_ expected: String, timeout: TimeInterval = 10, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+    /// 直接轮询元素 label，而不是 XCTNSPredicateExpectation：冷启动模拟器偶尔首屏快照 >10s，
+    /// KVO 谓词等待容易在元素刚出现时误判超时；轮询 + 45s 预算对新模拟器更稳。
+    @discardableResult
+    private func waitForExpenseLabel(_ expected: String, timeout: TimeInterval = 45, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         let label = element("home.monthExpense")
-        let predicate = NSPredicate(format: "label == %@", expected)
-        let expectation = XCTNSPredicateExpectation(predicate: predicate, object: label)
-        let result = XCTWaiter.wait(for: [expectation], timeout: timeout)
-        XCTAssertEqual(result, .completed, "首页本月支出应为 \(expected)，实际：\(label.exists ? label.label : "<不存在>")", file: file, line: line)
+        let deadline = Date().addingTimeInterval(timeout)
+        var last = "<不存在>"
+        while Date() < deadline {
+            if label.exists {
+                let value = label.label
+                last = value
+                if value == expected { return label }
+            }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.5))
+        }
+        // 再给一次最终快照机会，避免恰好在截止瞬间刷新
+        if label.exists {
+            last = label.label
+            if last == expected { return label }
+        }
+        XCTFail("首页本月支出应为 \(expected)，实际：\(last)", file: file, line: line)
         return label
     }
 
