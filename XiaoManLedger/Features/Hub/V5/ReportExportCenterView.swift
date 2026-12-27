@@ -92,7 +92,7 @@ struct ReportExportCenterView: View {
                 VStack(spacing: 2) {
                     Text(kind == .month ? "\(String(year)) 年 \(month) 月" : "\(String(year)) 年度")
                         .font(XMFont.rounded(20, weight: .heavy)).foregroundStyle(XMColor.textPrimary)
-                    Text("共 \(s.txCount) 笔交易").font(.system(size: 12, weight: .medium)).foregroundStyle(XMColor.textSecondary)
+                    Text("共 \(summary.txCount) 笔交易").font(.system(size: 12, weight: .medium)).foregroundStyle(XMColor.textSecondary)
                 }
                 .frame(maxWidth: .infinity)
                 stepButton("chevron.right") {
