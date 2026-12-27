@@ -132,7 +132,7 @@ struct PerformanceCenterV5View: View {
             Text("在内存中生成 10,000 笔跨 365 天的交易（不会写入你的账本），验证单遍聚合、分类统计与月度汇总的流畅度。")
                 .font(.system(size: 12.5, weight: .medium)).foregroundStyle(XMColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             if let b = stressBench { benchmarkRow(b) }
-            GlassPrimaryButton(running ? "压力测试中…" : "运行 10,000 笔压力测试", systemImage: "bolt.fill", accessibilityID: "perf.stress.run", isEnabled: !running) {
+            GlassPrimaryButton(running ? "压力测试中…" : "运行 10,000 笔压力测试", systemImage: "bolt.fill", isEnabled: !running, accessibilityID: "perf.stress.run") {
                 runStress()
             }
             Button {

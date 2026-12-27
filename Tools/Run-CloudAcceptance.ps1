@@ -41,8 +41,10 @@ Write-Host "Repo $Repo private=$wasPrivate branch=$Branch"
 try {
     if ($wasPrivate) {
         Invoke-GHApi -Method PATCH -Path "/repos/$Repo" -Body @{ private = $false } | Out-Null
-        Write-Host '已临时切换为 public 以运行 macOS Actions'
-        Start-Sleep -Seconds 3
+        Write-Host '已临时切换为 public 以运行 macOS Actions（等待 15 秒让计费状态生效）'
+        Start-Sleep -Seconds 15
+        $probe = Invoke-GHApi -Path "/repos/$Repo"
+        if ($probe.private) { throw '仓库仍为 private，Actions 会因计费限制不分配 runner' }
     }
 
     $before = (Invoke-GHApi -Path "/repos/$Repo/actions/workflows/$Workflow/runs?branch=$Branch&per_page=1").workflow_runs
