@@ -369,6 +369,9 @@ struct RootView: View {
         case "reminders": showReminderSheet = true
         case "report3": showReportStudio = true
         case "backup": tab = .me
+        case "backupcenter", "backup3": v6Sheet = .backupCenterV38
+        case "debt5": v6Sheet = .debtStrategyV5
+        case "familyplus": v6Sheet = .familyPlusV5
         case "autobook":
             autoBookClipboard = url.query?.contains("clipboard=1") == true
             showAutoBookSheet = true

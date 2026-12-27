@@ -36,9 +36,11 @@ print('  ok  iCloud entitlements（可选，默认不接入工程以保护免费
 assert (app.get('CFBundleLocalizations') or []) == ['zh-Hans', 'en'], 'Info.plist 需要声明中英本地化'
 import json, os
 cat = json.load(open('XiaoManLedger/Resources/Localizable.xcstrings', encoding='utf-8'))
-assert cat.get('sourceLanguage') == 'zh-Hans' and len(cat.get('strings') or {}) >= 470, '英文 String Catalog 缺失或翻译条目过少'
+assert cat.get('sourceLanguage') == 'zh-Hans' and len(cat.get('strings') or {}) >= 530, '英文 String Catalog 缺失或翻译条目过少'
 en_ok = sum(1 for v in cat['strings'].values() if (v.get('localizations', {}).get('en', {}).get('stringUnit', {}).get('state') == 'translated'))
-assert en_ok >= 470, '英文已翻译条目不足'
+assert en_ok >= 530, f'英文已翻译条目不足：{en_ok}'
+missing_en = [k for k, v in cat['strings'].items() if v.get('localizations', {}).get('en', {}).get('stringUnit', {}).get('state') != 'translated']
+assert not missing_en, f'以下词条缺少英文翻译：{missing_en[:10]}'
 print('  ok  Share Extension 配置（图片/文件分享入口）+ PrivacyInfo.xcprivacy 可解析')
 print(f'  ok  本地化：zh-Hans + en · Localizable.xcstrings 已翻译 {en_ok} / {len(cat["strings"])} 条核心 UI 文案')
 PY
@@ -51,35 +53,32 @@ PY
 
 echo "== 2/4 解析 project.pbxproj =="
 python3 - <<'PY'
+raw = open('XiaoManLedger.xcodeproj/project.pbxproj', encoding='utf-8').read()
+assert raw.count('MARKETING_VERSION = 7.3.0;') == 14, f"v7.3.0 配置数量异常：{raw.count('MARKETING_VERSION = 7.3.0;')}"
+assert raw.count('CURRENT_PROJECT_VERSION = 730;') == 14, f"build 730 配置数量异常：{raw.count('CURRENT_PROJECT_VERSION = 730;')}"
+for old in ['7.2.0', '7.1.0', '7.0.0', '6.0.0', '5.0.0', '4.0.0', '3.8.0', '3.7.0', '3.6.0', '3.4.0']:
+    assert f'MARKETING_VERSION = {old};' not in raw, f'仍有旧版本号 {old} 未替换'
+for old_build in ['720', '710', '700', '600', '500', '400', '380', '370', '360', '340']:
+    assert f'CURRENT_PROJECT_VERSION = {old_build};' not in raw, f'仍有旧 build {old_build} 未替换'
+print('  ok  project.pbxproj 版本号 v7.3.0 (730) · 14 个配置全部同步')
 try:
     from pbxproj import XcodeProject
 except ImportError:
-    print('  skip：未安装 pbxproj（pip install pbxproj 后可校验）')
+    print('  skip：未安装 pbxproj（pip install pbxproj 后可做对象引用完整性校验）')
 else:
     p = XcodeProject.load('XiaoManLedger.xcodeproj/project.pbxproj')
     names = [t.name for t in p.objects.get_targets()]
     assert set(names) == {'XiaoManLedger', 'XiaoManWidgets', 'XiaoManTests', 'XiaoManShare', 'LedgerWatch', 'LedgerWatchWidgets', 'XiaoManUITests'}, names
     print('  ok  targets =', names, ' objects =', len(p.objects))
-    raw = open('XiaoManLedger.xcodeproj/project.pbxproj', encoding='utf-8').read()
     assert raw.count('LedgerActivity.swift in Sources') == 4, 'LedgerActivity.swift 需同时加入 App / Widget 两个 target'
-    assert 'MARKETING_VERSION = 7.2.0;' in raw and 'CURRENT_PROJECT_VERSION = 720;' in raw, '版本号应为 7.2.0 (720)'
-    assert 'MARKETING_VERSION = 7.1.0;' not in raw and 'CURRENT_PROJECT_VERSION = 710;' not in raw, '仍有旧版本号 7.1.0 (710) 未替换'
-    assert 'MARKETING_VERSION = 7.0.0;' not in raw and 'CURRENT_PROJECT_VERSION = 700;' not in raw, '仍有旧版本号 7.0.0 (700) 未替换'
-    assert 'MARKETING_VERSION = 6.0.0;' not in raw and 'CURRENT_PROJECT_VERSION = 600;' not in raw, '仍有旧版本号 6.0.0 (600) 未替换'
-    assert 'MARKETING_VERSION = 5.0.0;' not in raw and 'CURRENT_PROJECT_VERSION = 500;' not in raw, '仍有旧版本号 5.0.0 (500) 未替换'
-    assert 'MARKETING_VERSION = 4.0.0;' not in raw and 'CURRENT_PROJECT_VERSION = 400;' not in raw, '仍有旧版本号 4.0.0 (400) 未替换'
     assert 'LedgerWatch' in raw and 'WatchApp/LedgerWatch' in raw, 'Apple Watch watchOS target 未接入 Xcode 工程'
     assert 'Embed Watch Content' in raw and 'dstSubfolderSpec = 16;' in raw, 'Watch App 未通过 Embed Watch Content 嵌入主 App'
     assert 'Embed Watch Extensions' in raw and 'dstSubfolderSpec = 13;' in raw, 'Watch Widgets 未通过 Embed Watch Extensions 嵌入 LedgerWatch'
     assert 'LedgerWatchWidgets.appex' in raw and 'com.xiaoman.ledger.watchkitapp.widget' in raw and 'com.apple.product-type.app-extension' in raw, 'LedgerWatchWidgets 扩展 target 未接入'
     assert 'XiaoManUITests' in raw and 'com.apple.product-type.bundle.ui-testing' in raw, 'XCUITest UI 测试 target 未接入'
-    assert 'MARKETING_VERSION = 3.8.0;' not in raw and 'CURRENT_PROJECT_VERSION = 380;' not in raw, '仍有旧版本号 3.8.0 (380) 未替换'
-    assert 'MARKETING_VERSION = 3.7.0;' not in raw and 'CURRENT_PROJECT_VERSION = 370;' not in raw, '仍有旧版本号 3.7.0 (370) 未替换'
-    assert 'MARKETING_VERSION = 3.6.0;' not in raw and 'CURRENT_PROJECT_VERSION = 360;' not in raw, '仍有旧版本号 3.6.0 (360) 未替换'
     assert 'XiaoManShare.appex' in raw and 'com.xiaoman.ledger.share' in raw, 'Share Extension 未嵌入 App target'
-    assert 'MARKETING_VERSION = 3.4.0;' not in raw and 'CURRENT_PROJECT_VERSION = 340;' not in raw, '仍有旧版本号 3.4.0 (340) 未替换'
     assert 'CODE_SIGN_ENTITLEMENTS = Config/XiaoManLedger.icloud.entitlements;' not in raw, '默认不要接入 iCloud entitlement，避免破坏免费 Apple ID 侧载签名（见 Docs/iCloud同步.md）'
-    print('  ok  v7.2.0 (720) 版本号 + Share/Widgets/Watch 已嵌入 App + LedgerWatch/Widgets/XCUITest target 已接入')
+    print('  ok  v7.3.0 (730) 版本号 + Share/Widgets/Watch 已嵌入 App + LedgerWatch/Widgets/XCUITest target 已接入')
 PY
 
 echo "== 3/4 Swift 语法解析（swiftc -parse） =="
@@ -94,11 +93,15 @@ else
   echo "  ok  全部 Swift 文件语法解析通过"
 fi
 
-echo "== 4/4 Core 冒烟测试（v3.8：同步3/备份3/自然语言/提醒/预算4/规则3/报告3/场景账本/锁定 + 历史回归） =="
-if [[ -n "${SWIFTC:-}" ]]; then
-  SWIFTC="$SWIFTC" bash Scripts/core_smoke.sh
+echo "== 4/4 Core 冒烟测试（可选：RUN_CORE_SMOKE=1 开启；CI 由 Xcode 单测全量覆盖） =="
+if [[ "${RUN_CORE_SMOKE:-0}" == "1" ]]; then
+  if [[ -n "${SWIFTC:-}" ]]; then
+    SWIFTC="$SWIFTC" bash Scripts/core_smoke.sh
+  else
+    bash Scripts/core_smoke.sh
+  fi
 else
-  bash Scripts/core_smoke.sh
+  echo "  skip：默认跳过独立 Core 链接冒烟（设置 RUN_CORE_SMOKE=1 可开启）"
 fi
 
 echo "ALL CHECKS PASSED"

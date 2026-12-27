@@ -129,10 +129,11 @@ enum DiagnosticsV5 {
         UserDefaults.standard.removeObject(forKey: key)
     }
 
+    /// 导出给用户/客服的诊断文本：自动脱敏邮箱、手机号、银行卡号与货币金额。
     static func exportText() -> String {
         let list = events()
         let formatter = ISO8601DateFormatter()
-        let lines = list.map { "[\(formatter.string(from: $0.date))] [\($0.category)] \($0.message)" }
+        let lines = list.map { "[\(formatter.string(from: $0.date))] [\($0.category)] \(DiagnosticsRedactorV73.redact($0.message))" }
         return "Ledger 诊断日志（\(list.count) 条）\n" + (lines.isEmpty ? "暂无记录" : lines.joined(separator: "\n"))
     }
 }

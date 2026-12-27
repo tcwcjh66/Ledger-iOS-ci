@@ -41,6 +41,7 @@ struct XiaoManLedgerApp: App {
 struct A11yRootView: View {
     @AppStorage("xm.a11y.reduceMotion") private var reduceMotion = false
     @AppStorage("xm.a11y.largeText") private var largeText = false
+    @AppStorage("xm.a11y.boldText") private var boldText = false
     @AppStorage("xm.a11y.reduceTransparency") private var reduceTransparency = false
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(\.accessibilityReduceTransparency) private var systemReduceTransparency
@@ -51,6 +52,7 @@ struct A11yRootView: View {
                 if reduceMotion || systemReduceMotion { transaction.disablesAnimations = true }
             }
             .environment(\.xmReduceTransparency, reduceTransparency || systemReduceTransparency)
+            .environment(\.legibilityWeight, boldText ? LegibilityWeight.bold : nil)
             .modifier(LargeTextRootModifier(enabled: largeText))
     }
 }

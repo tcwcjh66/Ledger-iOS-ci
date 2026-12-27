@@ -22,25 +22,30 @@ extension EnvironmentValues {
 struct GlassBackground: ViewModifier {
     @Environment(\.xmReduceTransparency) private var appReduceTransparency
     @Environment(\.accessibilityReduceTransparency) private var systemReduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
     var radius: CGFloat = 26
     var tint: Color?
     var interactive: Bool = false
 
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
-        let solid = appReduceTransparency || systemReduceTransparency
+        let highContrast = contrast == .increased
+        let solid = appReduceTransparency || systemReduceTransparency || highContrast
         if #available(iOS 26.0, *), !solid {
             content.glassEffect(glass, in: shape)
         } else {
             content.background {
                 shape
-                    .fill(solid ? AnyShapeStyle(Color(hex: 0xFFFFFF).opacity(0.96)) : AnyShapeStyle(.ultraThinMaterial))
+                    .fill(solid ? AnyShapeStyle(Color(hex: 0xFFFFFF).opacity(highContrast ? 1.0 : 0.96)) : AnyShapeStyle(.ultraThinMaterial))
                     .overlay {
                         shape.fill(LinearGradient(
                             colors: [Color.white.opacity(solid ? 0.35 : 0.55), Color.white.opacity(solid ? 0.0 : 0.10)],
                             startPoint: .topLeading, endPoint: .bottomTrailing))
                     }
-                    .overlay { shape.strokeBorder(solid ? Color(hex: 0xC9E2FF).opacity(0.9) : Color.white.opacity(0.62), lineWidth: 0.8) }
+                    .overlay {
+                        shape.strokeBorder(highContrast ? Color(hex: 0x1D5FA8).opacity(0.92) : (solid ? Color(hex: 0xC9E2FF).opacity(0.9) : Color.white.opacity(0.62)),
+                                           lineWidth: highContrast ? 1.8 : 0.8)
+                    }
                     .shadow(color: Color(hex: 0x3EA5FF).opacity(solid ? 0.05 : 0.10), radius: solid ? 4 : 18, x: 0, y: solid ? 2 : 8)
             }
         }
@@ -274,7 +279,7 @@ struct GlassIconButton: View {
         }
         .buttonStyle(.plain)
         .glassCard(radius: max(44, size) / 2, interactive: true)
-        .accessibilityLabel(Text(localizedLabel))
+        .accessibilityLabel(Text(LocalizedStringKey(localizedLabel)))
     }
 }
 

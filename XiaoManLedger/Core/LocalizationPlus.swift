@@ -45,8 +45,9 @@ enum LedgerLocale {
     static func formatCompactMoney(_ amount: Double, lang: String) -> String {
         let safe = amount.isFinite ? amount : 0
         let absV = abs(safe)
-        if absV >= 100_000_000 { return String(format: "%.2f亿", safe / 100_000_000) }
-        if absV >= 10_000 { return String(format: "%.2f万", safe / 10_000) }
+        let en = isEnglish(lang)
+        if absV >= 100_000_000 { return en ? String(format: "%.2fB", safe / 100_000_000) : String(format: "%.2f亿", safe / 100_000_000) }
+        if absV >= 10_000 { return en ? String(format: "%.1fK", safe / 10_000) : String(format: "%.2f万", safe / 10_000) }
         let nf = NumberFormatter(); nf.locale = locale(lang); nf.numberStyle = .decimal; nf.maximumFractionDigits = 0
         return currencySymbol("CNY", lang: lang) + (nf.string(from: NSNumber(value: safe)) ?? String(format: "%.0f", safe))
     }
@@ -136,6 +137,6 @@ extension L10n {
 
     static func t38(_ key: String, _ lang: String) -> String {
         guard lang == AppLanguage.en.rawValue else { return key }
-        return v38Table[key] ?? table[key] ?? key
+        return v38Table[key] ?? table[key] ?? v73Table[key] ?? key
     }
 }

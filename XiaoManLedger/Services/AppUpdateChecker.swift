@@ -24,11 +24,11 @@ enum AppUpdateChecker {
     static let actionsURLString = "https://github.com/tcwcjh66/Ledger-iOS/actions"
 
     static var currentVersion: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "7.2.0"
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "7.3.0"
     }
 
     static var currentBuild: Int {
-        Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "720") ?? 720
+        Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "730") ?? 730
     }
 
     static var currentBuildText: String { "\(currentBuild)" }
@@ -64,6 +64,13 @@ enum AppUpdateChecker {
     }
 
     static let changelog: [ChangelogEntry] = [
+        ChangelogEntry(version: "7.3.0", title: "工程收官 · 数据健壮性与生态质量", date: "2026-12-28", items: [
+            "数据模型自定义 Codable：旧版备份缺字段、Watch 旧快照自动回落默认值，损坏/截断/篡改备份全部拒绝",
+            "性能中心新增数据健康检查与一键修复、10 万笔极限压测、诊断日志脱敏导出、粗体文字与高对比度开关",
+            "磁盘写入失败时新增/编辑流水自动回滚；导入失败保留原账本；Localizable.xcstrings 536 条全部英文覆盖",
+            "按钮级 XCUITest 扩到 26 条：13 个业务中心、数据健康、10 万压测、粗体开关与英文页签；累计 229 项自动化",
+            "CI 增加静态工程门禁（版本/plist/本地化/Swift 语法/Core 冒烟），版本升级至 7.3.0 (730)"
+        ]),
         ChangelogEntry(version: "7.2.0", title: "生态补全 · Watch 小组件与无障碍", date: "2026-12-28", items: [
             "新增 Apple Watch 表盘小组件扩展（LedgerWatchWidgets）：预算环与今日可花 complication，随 Watch 自动安装",
             "按钮级 XCUITest 从 3 条扩到 10 条：记一笔/重启持久化、编辑删除、重置示例、一键清空、快速记账、搜索、预算、分类、导入校验、降低透明度",

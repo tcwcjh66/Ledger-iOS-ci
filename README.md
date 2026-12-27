@@ -1,8 +1,22 @@
-# Ledger · 原生 iOS 记账 App（Xcode 工程：XiaoManLedger）· v7.2.0
+# Ledger · 原生 iOS 记账 App（Xcode 工程：XiaoManLedger）· v7.3.0
 
 「小得盈满」——原生 iPhone 记账 App。SwiftUI + SwiftData 全量重写，液态玻璃（Liquid Glass）设计语言，白 → 冰蓝渐变底板，只做 iPhone 竖屏，兼容 **iOS 18 → iOS 27**（iOS 26 / 27 自动启用系统原生 Liquid Glass 材质）。
 
-> 历史版本说明保留在下方；最新工程状态以本节 v7.2.0 与 `Docs/上架与TestFlight合规审计-v7.2.md` 为准。
+> 历史版本说明保留在下方；最新工程状态以本节 v7.3.0 与 `Docs/上架与合规材料-v7.3.md`、`Docs/iOS27兼容审计-v7.3.md` 为准。
+
+---
+
+### v7.3 新增：工程收官（数据健壮性 · 26 条 UI 自动化 · 228+ 项测试 · 本地化与合规）
+
+| 工程 | 落地内容 | 主要文件 |
+| --- | --- | --- |
+| 数据模型与升级兼容 | 账户 / 分类 / 流水 / 目标 / 定期规则 / 账本与 Watch 快照全部自定义 `Codable`，缺字段安全回落默认值；旧备份、截断/篡改文件、损坏 Watch 载荷均被安全处理，升级幂等 | `Core/Domain.swift`、`Core/V73Engineering.swift`、`Core/WatchSnapshot.swift`、`WatchApp/LedgerWatchWidgets/WatchWidgetPayload.swift` |
+| 数据健康与写入回滚 | 数据健康检查 / 一键修复覆盖重复账户分类、预算异常、超长备注、未来 schema；`saveTransaction` 与 `importJSON` 磁盘失败自动回滚并保留原账本 | `Data/LedgerStore.swift`、`Features/Hub/V5/PerformanceCenterV5View.swift` |
+| 性能与无障碍 | 性能中心新增 10 万笔极限压测、导出诊断日志自动脱敏邮箱/手机号/卡号/金额、粗体文字开关、高对比度玻璃卡片描边 | `Core/V73Engineering.swift`、`Core/PerformanceV5.swift`、`DesignSystem/Glass.swift`、`App/XiaoManLedgerApp.swift` |
+| 测试与 CI 门禁 | 22 项 v7.3 单元/回归 + XCUITest 扩至 26 条；CI 增加静态工程门禁（版本/plist/本地化/Swift 语法/Core 冒烟）、3 个新深链冒烟与 v7.3 产物校验 | `XiaoManTests/V73RegressionTests.swift`、`XiaoManUITests/XiaoManUITests.swift`、`Scripts/check.sh`、`.github/workflows/ios-acceptance.yml` |
+| 本地化与文档 | String Catalog 536 条全部含英文翻译；新增上架/备案/App Privacy 材料与 iOS 27 兼容审计文档 | `Resources/Localizable.xcstrings`、`Docs/上架与合规材料-v7.3.md`、`Docs/iOS27兼容审计-v7.3.md` |
+
+> 版本：`7.3.0 (730)`。边界：iOS 27 兼容为条件化代码 + iOS 26.x 模拟器回归，尚无 iOS 27 运行时真机实测；当前未连接 iPhone，Sideloadly 真机安装与 7 天续签需连接设备后执行。
 
 ---
 
@@ -18,7 +32,7 @@
 | 续期管家增强 | `LedgerRenewal.ps1` 新增 `-VerifyOnly` 一键校验 IPA（主 App / Share / Widgets / Watch / Watch 表盘小组件）、SHA256 + UUID/版本/日期记录到 `%LOCALAPPDATA%\LedgerRenewal\history.jsonl`、安装前强校验、到期前 48 小时 Windows 通知提醒、默认下载 v7.2.0 artifact | `Tools/LedgerRenewal.ps1` |
 | 上架 / TestFlight 合规审计 | 新增可选路线审计：账号硬门槛、隐私清单/权限、App Review 规则、中国区 App 备案、TestFlight 步骤与当前阻塞项 | `Docs/上架与TestFlight合规审计-v7.2.md` |
 
-> 版本：`7.2.0 (720)`。边界：iOS 27 仅有条件化代码兼容与 iOS 26.x 模拟器回归，真机 Watch 小组件签名与展示待连接 iPhone 后实测；免费 Apple ID 不支持 TestFlight / App Store 上传，审计文档已给出切换付费账号后的完整路线。
+> 版本：`7.2.0 (720)`（历史）。边界：iOS 27 仅有条件化代码兼容与 iOS 26.x 模拟器回归，真机 Watch 小组件签名与展示待连接 iPhone 后实测；免费 Apple ID 不支持 TestFlight / App Store 上传，审计文档已给出切换付费账号后的完整路线。
 
 ---
 

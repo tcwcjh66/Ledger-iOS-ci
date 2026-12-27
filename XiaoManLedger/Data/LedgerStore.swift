@@ -252,6 +252,8 @@ final class LedgerStore {
         guard amount > 0 else { return "请输入正确的金额" }
         let dateKey = DateKey.key(from: draft.date)
         let note = draft.note.trimmingCharacters(in: .whitespacesAndNewlines)
+        let snapshot = data
+        let rollbackMessage = "保存失败：存储空间不足或账本文件不可写，本次操作未生效"
 
         if let editId = draft.id, let idx = data.transactions.firstIndex(where: { $0.id == editId }) {
             let old = data.transactions[idx]
@@ -288,7 +290,10 @@ final class LedgerStore {
                     learnMerchantRule(note: note.isEmpty ? old.note : note, categoryId: draft.categoryId)
                 }
             }
-            commit()
+            guard commit() else {
+                data = snapshot
+                return rollbackMessage
+            }
             showToast("已保存修改", style: .success)
             return nil
         }
@@ -317,7 +322,10 @@ final class LedgerStore {
             data.transactions.append(tx)
             data.settings.lastAccountId = tx.accountId
             let finalCatName = data.category(tx.categoryId)?.name ?? cat.name
-            commit()
+            guard commit() else {
+                data = snapshot
+                return rollbackMessage
+            }
             showToast(tx.note != note ? "已记一笔 · \(finalCatName) \(Money.symbol(amount)) · 自动规则生效" : "已记一笔 · \(finalCatName) \(Money.symbol(amount))", style: .success)
         case .transfer:
             guard let from = spendableAccounts.first(where: { $0.id == draft.accountId }),
@@ -326,7 +334,10 @@ final class LedgerStore {
             tx.accountId = from.id
             tx.toAccountId = to.id
             data.transactions.append(tx)
-            commit()
+            guard commit() else {
+                data = snapshot
+                return rollbackMessage
+            }
             showToast("已转账 \(Money.symbol(amount))", style: .success)
         }
         return nil
@@ -801,9 +812,14 @@ final class LedgerStore {
             let decoded = try BackupCodec.decodeJSON(raw)
             var restored = decoded
             if restored.settings.recurringSinceYM.isEmpty { restored.settings.recurringSinceYM = DateKey.currentYM(now: nowProvider()) }
+            restored.schemaVersion = SyncBundle.currentSchemaVersion
+            let snapshot = data
             data = restored
             refreshRecurring(now: nowProvider(), silent: true)
-            commit()
+            guard commit() else {
+                data = snapshot
+                return "导入失败：存储空间不足或账本文件不可写，原账本已保留"
+            }
             showToast("导入成功，共 \(data.transactions.count) 笔账单", style: .success)
             return nil
         } catch {
@@ -1838,9 +1854,44 @@ extension LedgerStore {
     // 2 / 4 / 11. 安全备份 2.0 + 数据迁移与恢复演练
 
     /// 完整归档（含校验和）：password 为空输出明文 JSON，否则 AES-256-GCM 加密 .lgb
+    func dataHealthReportV73() -> DataHealthReportV73 {
+        DataHealthV73.audit(data, now: nowProvider())
+    }
+
+    /// 一键体检并修复当前账本；写入失败时回滚，不破坏原数据。
+    @discardableResult
+    func repairDataHealthV73() -> String {
+        let snapshot = data
+        let result = DataHealthV73.repair(&data, now: nowProvider())
+        guard result.fixedCount > 0 else {
+            let msg = "没有可修复的问题"
+            showToast(msg, style: .info)
+            return msg
+        }
+        guard commit() else {
+            data = snapshot
+            return "修复失败：存储空间不足或账本文件不可写，原账本已保留"
+        }
+        let msg = "修复完成：处理 \(result.fixedCount) 处，健康分 \(result.beforeScore) → \(result.afterScore)"
+        DiagnosticsV5.record(category: "health", message: msg)
+        showToast(msg, style: .success)
+        return msg
+    }
+
+    /// 100,000 笔极限压测（仅内存样本，不写入真实账本）。
+    @discardableResult
+    func runStress100kV73() -> PerformanceBudgetResultV73 {
+        let sample = StressDataV73.make(count: 100_000, now: nowProvider())
+        let bench = LedgerFastAggregate.benchmark(data: sample, label: "100,000 笔聚合", budgetMs: PerformanceBudgetV73.aggregate100kBudgetMs)
+        let eval = PerformanceBudgetV73.evaluate(label: "100,000 笔聚合", elapsedMs: bench.elapsedMs, budgetMs: PerformanceBudgetV73.aggregate100kBudgetMs)
+        DiagnosticsV5.record(category: "stress", message: "\(eval.summary) · 指纹 \(DataHealthV73.fingerprint(sample))")
+        showToast(eval.summary, style: eval.passed ? .success : .warning)
+        return eval
+    }
+
     func exportFullBackup(password: String? = nil) -> Data? {
         do {
-            return try BackupArchiveCodec.encodeAdaptive(makeSyncBundle(deviceName: "iPhone"), password: password, appVersion: "3.8.0", now: nowProvider())
+            return try BackupArchiveCodec.encodeAdaptive(makeSyncBundle(deviceName: "iPhone"), password: password, appVersion: ReleaseQualityV7.version, now: nowProvider())
         } catch {
             showToast((error as? LocalizedError)?.errorDescription ?? "备份失败", style: .warning)
             return nil

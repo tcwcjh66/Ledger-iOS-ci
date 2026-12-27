@@ -51,7 +51,7 @@ function Get-LatestIpaPath {
     return ($candidates | Sort-Object LastWriteTime -Descending | Select-Object -First 1)
 }
 
-# v7.2：IPA 一键校验（主 App + Share/Widgets + Watch + Watch 表盘小组件），返回版本 / UUID / SHA256
+# v7.3：IPA 一键校验（主 App + Share/Widgets + Watch + Watch 表盘小组件），返回版本 / UUID / SHA256
 function Test-LedgerIpaPackage([string]$Path) {
     if (-not $Path -or -not (Test-Path -LiteralPath $Path)) { throw "IPA 不存在：$Path" }
     Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -137,7 +137,7 @@ function Save-LatestIpaFromActions {
         $run = $runs.workflow_runs | Select-Object -First 1
         if (-not $run) { throw '还没有成功的云端构建' }
         $arts = (Invoke-RestMethod -Uri "https://api.github.com/repos/tcwcjh66/Ledger-iOS/actions/runs/$($run.id)/artifacts" -Headers $h).artifacts
-        $art = $arts | Where-Object { $_.name -eq 'Ledger-iOS-v7.2-unsigned-ipa' } | Select-Object -First 1
+        $art = $arts | Where-Object { $_.name -eq 'Ledger-iOS-v7.3-unsigned-ipa' } | Select-Object -First 1
         if (-not $art) { $art = $arts | Where-Object { $_.name -like 'Ledger-iOS-v*-unsigned-ipa' } | Select-Object -First 1 }
         if (-not $art) { throw '最新构建里没有 IPA artifact' }
         $zip = Join-Path $env:TEMP 'ledger_renewal_ipa.zip'
@@ -147,7 +147,7 @@ function Save-LatestIpaFromActions {
         [System.IO.Compression.ZipFile]::ExtractToDirectory($zip, $extract)
         $ipa = Get-ChildItem -LiteralPath $extract -Recurse -Filter '*.ipa' | Select-Object -First 1
         if (-not $ipa) { throw '压缩包里没有 IPA' }
-        $dst = Join-Path $script:ChatRoot 'Ledger-iOS-v7.2.0-unsigned.ipa'
+        $dst = Join-Path $script:ChatRoot 'Ledger-iOS-v7.3.0-unsigned.ipa'
         Copy-Item -LiteralPath $ipa.FullName -Destination $dst -Force
         return (Get-Item -LiteralPath $dst)
     } catch {

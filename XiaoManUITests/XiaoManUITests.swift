@@ -1,7 +1,8 @@
 import XCTest
 
-/// Ledger v7.2 · 按钮级真实 UI 交互测试
-/// 覆盖：记一笔/编辑删除/重置清空/页签切换/一句话记账/搜索/预算/分类/备份校验/无障碍开关。
+/// Ledger v7.3 · 按钮级真实 UI 交互测试（26 条）
+/// 覆盖：记一笔/编辑删除/重置清空/页签切换/一句话记账/搜索/预算/分类/备份校验/降低透明度 +
+/// 数据健康修复/10 万压测/粗体文字/13 个业务中心/英文页签。
 final class XiaoManUITests: XCTestCase {
 
     private var app: XCUIApplication!
@@ -17,12 +18,15 @@ final class XiaoManUITests: XCTestCase {
 
     // MARK: - Helpers
 
-    private func launch(reset: Bool, route: String? = nil) -> XCUIApplication {
+    private func launch(reset: Bool, route: String? = nil, language: String = "zh-Hans") -> XCUIApplication {
         let application = XCUIApplication()
+        let appleLang = language == "en" ? "en" : "zh-Hans"
+        let appleLocale = language == "en" ? "en_US" : "zh_CN"
         application.launchArguments = [
             "-xm.didOnboarding", "YES",
-            "-AppleLanguages", "(zh-Hans)",
-            "-AppleLocale", "zh_CN"
+            "-xm.language", language,
+            "-AppleLanguages", "(\(appleLang))",
+            "-AppleLocale", appleLocale
         ]
         if reset {
             application.launchEnvironment["LEDGER_UI_TEST_RESET"] = "1"
@@ -456,5 +460,149 @@ final class XiaoManUITests: XCTestCase {
         XCTAssertTrue(toggle2.waitForExistence(timeout: 20), "重启后性能与体验页面没有打开")
         if !toggle2.isHittable { scrollToHittable(toggle2) }
         XCTAssertEqual((toggle2.value as? String) ?? "", "1", "重启后降低透明度开关状态丢失")
+    }
+
+    // MARK: - v7.3 扩面 16 条：数据健康 / 极限压测 / 粗细字体 / 13 个业务中心 / 英文切换
+
+    // MARK: 11. 数据健康一键修复 + 10 万笔极限压测
+
+    func testV73PerformanceHealthRepairAnd100kStress() {
+        app = launch(reset: true, route: "performance5")
+        XCTAssertTrue(labelContaining("性能与体验").waitForExistence(timeout: 20), "性能与体验页未打开")
+
+        let repair = element("perf.health.repair")
+        XCTAssertTrue(repair.waitForExistence(timeout: 10), "找不到一键体检并修复按钮")
+        if !repair.isHittable { scrollToHittable(repair) }
+        repair.tap()
+
+        let message = element("perf.health.message")
+        XCTAssertTrue(message.waitForExistence(timeout: 15), "体检修复没有返回结果")
+        XCTAssertTrue(message.label.contains("修复") || message.label.contains("没有可修复"), "意外结果：\(message.label)")
+        attachScreenshot("v7.3-数据健康体检修复")
+
+        let stress = element("perf.stress100k")
+        XCTAssertTrue(stress.waitForExistence(timeout: 10), "找不到 10 万笔压测按钮")
+        if !stress.isHittable { scrollToHittable(stress) }
+        stress.tap()
+
+        let result = element("perf.stress100k.result")
+        XCTAssertTrue(result.waitForExistence(timeout: 35), "10 万笔压测没有返回结果")
+        XCTAssertTrue(result.label.contains("100,000"), "压测结果未包含 100,000：\(result.label)")
+        XCTAssertTrue(app.state == .runningForeground, "压测后 App 不在前台")
+    }
+
+    // MARK: 12. 粗体文字开关真实切换并跨重启持久化
+
+    func testV73BoldTextTogglePersists() {
+        app = launch(reset: true, route: "performance5")
+        let toggle = element("perf.a11y.boldText")
+        XCTAssertTrue(toggle.waitForExistence(timeout: 20), "性能与体验页未打开")
+        if !toggle.isHittable { scrollToHittable(toggle) }
+        XCTAssertEqual((toggle.value as? String) ?? "", "0", "粗体文字默认应关闭")
+        toggle.tap()
+        waitForToggleValue(toggle, equals: "1", timeout: 6)
+        attachScreenshot("v7.3-粗体文字已开启")
+
+        app.terminate()
+        app = launch(reset: false, route: "performance5")
+        let toggle2 = element("perf.a11y.boldText")
+        XCTAssertTrue(toggle2.waitForExistence(timeout: 20), "重启后性能页未打开")
+        if !toggle2.isHittable { scrollToHittable(toggle2) }
+        XCTAssertEqual((toggle2.value as? String) ?? "", "1", "重启后粗体文字开关状态丢失")
+        // 清理现场，避免影响后续用例
+        toggle2.tap()
+        waitForToggleValue(toggle2, equals: "0", timeout: 6)
+    }
+
+    // MARK: 13-25. 业务中心深链页可达性（OCR / 自然语言 / 同步 / 旅行 / 订阅 / 债务 / 家庭 / 主题 / 隐私 / 故事 / 课堂 / 备份 / 数据安全）
+
+    func testV73ScanImportCenterOpens() {
+        app = launch(reset: true, route: "scan")
+        XCTAssertTrue(labelContaining("智能导入").waitForExistence(timeout: 20), "截图 OCR 智能导入页未打开")
+        XCTAssertTrue(labelContaining("选择账单文件").exists || labelContaining("智能导入").exists)
+        attachScreenshot("v7.3-智能导入")
+    }
+
+    func testV73SmartEntryCenterOpens() {
+        app = launch(reset: true, route: "say")
+        XCTAssertTrue(labelContaining("一句话记账 2.0").waitForExistence(timeout: 20), "自然语言记账页未打开")
+        attachScreenshot("v7.3-一句话记账")
+    }
+
+    func testV73WebDAVSyncCenterOpens() {
+        app = launch(reset: true, route: "webdav")
+        XCTAssertTrue(labelContaining("加密多端同步").waitForExistence(timeout: 20), "WebDAV 同步页未打开")
+        XCTAssertTrue(labelContaining("WebDAV").exists, "同步页缺少 WebDAV 配置入口")
+        attachScreenshot("v7.3-加密多端同步")
+    }
+
+    func testV73TravelCenterOpens() {
+        app = launch(reset: true, route: "travel")
+        XCTAssertTrue(labelContaining("旅行 · 外币模式").waitForExistence(timeout: 20), "旅行外币页未打开")
+        attachScreenshot("v7.3-旅行外币")
+    }
+
+    func testV73SubscriptionRadarOpens() {
+        app = launch(reset: true, route: "radar7")
+        XCTAssertTrue(labelContaining("订阅雷达 2.0").waitForExistence(timeout: 20), "订阅雷达页未打开")
+        attachScreenshot("v7.3-订阅雷达")
+    }
+
+    func testV73DebtStrategyOpens() {
+        app = launch(reset: true, route: "debt5")
+        XCTAssertTrue(labelContaining("债务策略 2.0").waitForExistence(timeout: 20), "债务策略页未打开")
+        attachScreenshot("v7.3-债务策略")
+    }
+
+    func testV73FamilyPlusOpens() {
+        app = launch(reset: true, route: "familyplus")
+        XCTAssertTrue(labelContaining("家庭共享 2.0").waitForExistence(timeout: 20), "家庭共享页未打开")
+        attachScreenshot("v7.3-家庭共享")
+    }
+
+    func testV73ThemeMotionOpens() {
+        app = launch(reset: true, route: "themes2")
+        XCTAssertTrue(labelContaining("主题与动效 2.0").waitForExistence(timeout: 20), "主题与动效页未打开")
+        attachScreenshot("v7.3-主题与动效")
+    }
+
+    func testV73PrivacyVaultOpens() {
+        app = launch(reset: true, route: "vault7")
+        XCTAssertTrue(labelContaining("隐私保险箱 2.0").waitForExistence(timeout: 20), "隐私保险箱页未打开")
+        attachScreenshot("v7.3-隐私保险箱")
+    }
+
+    func testV73AnnualStoryOpens() {
+        app = launch(reset: true, route: "story7")
+        XCTAssertTrue(labelContaining("年度消费故事").waitForExistence(timeout: 20), "年度消费故事页未打开")
+        attachScreenshot("v7.3-年度消费故事")
+    }
+
+    func testV73FinanceClassOpens() {
+        app = launch(reset: true, route: "class7")
+        XCTAssertTrue(labelContaining("财务小课堂 2.0").waitForExistence(timeout: 20), "财务小课堂页未打开")
+        attachScreenshot("v7.3-财务小课堂")
+    }
+
+    func testV73BackupCenterOpens() {
+        app = launch(reset: true, route: "backupcenter")
+        XCTAssertTrue(labelContaining("备份体检 2.0").waitForExistence(timeout: 20), "备份中心页未打开")
+        attachScreenshot("v7.3-备份体检")
+    }
+
+    func testV73DataSafetyCenterOpens() {
+        app = launch(reset: true, route: "security4")
+        XCTAssertTrue(labelContaining("数据安全 4.0").waitForExistence(timeout: 20), "数据安全中心页未打开")
+        attachScreenshot("v7.3-数据安全")
+    }
+
+    // MARK: 26. 英文环境：底部页签使用英文文案
+
+    func testV73EnglishLanguageTabLabels() {
+        app = launch(reset: true, language: "en")
+        XCTAssertTrue(tabButton("Home").waitForExistence(timeout: 20), "英文模式下找不到 Home 页签")
+        XCTAssertTrue(tabButton("Me").exists, "英文模式下找不到 Me 页签")
+        XCTAssertTrue(tabButton("Bills").exists, "英文模式下找不到 Bills 页签")
+        attachScreenshot("v7.3-英文首页")
     }
 }

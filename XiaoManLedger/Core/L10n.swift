@@ -35,6 +35,6 @@ enum L10n {
 
     static func t(_ key: String, _ lang: String) -> String {
         guard lang == AppLanguage.en.rawValue else { return key }
-        return table[key] ?? key
+        return table[key] ?? v73Table[key] ?? key
     }
 }

@@ -507,12 +507,12 @@ final class V72RegressionTests: XCTestCase {
     // MARK: 18. 发布门禁与版本元数据
 
     func testV72ReleaseMetadataAndGates() {
-        XCTAssertEqual(ReleaseQualityV7.version, "7.2.0")
-        XCTAssertEqual(ReleaseQualityV7.build, 720)
-        XCTAssertTrue(ReleaseQualityV7.changelog.first?.contains("7.2.0") ?? false)
-        XCTAssertGreaterThanOrEqual(ReleaseQualityV7.testCoverage.last?.count ?? 0, 10, "按钮级 UI 自动化应达到 10 条")
-        XCTAssertGreaterThanOrEqual(ReleaseQualityV7.totalAutomationTests, 140)
-        XCTAssertTrue(ReleaseQualityV7.qaChecklist.contains { $0.contains("v7.2.0") })
+        XCTAssertEqual(ReleaseQualityV7.version, "7.3.0")
+        XCTAssertEqual(ReleaseQualityV7.build, 730)
+        XCTAssertTrue(ReleaseQualityV7.changelog.first?.contains("7.3.0") ?? false)
+        XCTAssertGreaterThanOrEqual(ReleaseQualityV7.testCoverage.last?.count ?? 0, 26, "按钮级 UI 自动化应达到 26 条")
+        XCTAssertGreaterThanOrEqual(ReleaseQualityV7.totalAutomationTests, 229)
+        XCTAssertTrue(ReleaseQualityV7.qaChecklist.contains { $0.contains("v7.3.0") })
 
         let categories = makeCategories()
         let data = makeData(txs: [tx("t1", 30, "2026-12-27")], budget: 3000, categories: categories)
@@ -525,6 +525,6 @@ final class V72RegressionTests: XCTestCase {
         XCTAssertEqual(gates.filter(\.isRequired).count, 5)
         XCTAssertTrue(gates.allSatisfy(\.passed))
         XCTAssertTrue(ReleaseQualityV7.gateSummary(gates).contains("可以发布"))
-        XCTAssertEqual(AppUpdateChecker.compareVersions("7.2.0", "7.1.9"), 1)
+        XCTAssertEqual(AppUpdateChecker.compareVersions("7.3.0", "7.2.9"), 1)
     }
 }

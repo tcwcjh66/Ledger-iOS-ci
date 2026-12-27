@@ -19,9 +19,9 @@ struct ReleaseGateV7: Identifiable, Equatable, Sendable {
 }
 
 enum ReleaseQualityV7 {
-    static let version = "7.2.0"
-    static let build = 720
-    static let releaseTitle = "生态补全 · Watch 小组件与无障碍"
+    static let version = "7.3.0"
+    static let build = 730
+    static let releaseTitle = "工程收官 · 数据健壮性与生态质量"
     static let releaseDate = "2026-12-28"
 
     static let features: [ReleaseFeatureV7] = [
@@ -40,14 +40,15 @@ enum ReleaseQualityV7 {
     ]
 
     static let testCoverage: [(name: String, count: Int)] = [
-        ("v3.9 回归", 24),
-        ("v4.0 回归", 18),
-        ("v5.0 回归", 20),
+        ("核心 / 洞察 / 性能基础", 85),
+        ("v3.9 回归", 5),
+        ("v4.0 回归", 11),
+        ("v5.0 回归", 14),
         ("v6.0 回归", 24),
         ("v7.0 回归", 24),
-        ("v7.1 UI 交互", 3),
-        ("v7.2 工程回归", 17),
-        ("v7.2 UI 交互", 10)
+        ("v7.2 工程回归", 18),
+        ("v7.3 工程回归", 22),
+        ("XCUITest 按钮级交互", 26)
     ]
 
     static var totalAutomationTests: Int { testCoverage.reduce(0) { $0 + $1.count } }
@@ -65,9 +66,12 @@ enum ReleaseQualityV7 {
         "隐私保险箱开启后敏感备注自动脱敏，导出带水印",
         "财务小课堂每日一题答对后进度与连续打卡增长",
         "Apple Watch 表盘小组件（预算环 + 今日可花）随 Watch App 嵌入安装包",
-        "10 条按钮级 XCUITest（记一笔 / 编辑删除 / 重置清空 / 标签页 / 快速记账 / 搜索 / 预算 / 分类 / 导入校验 / 降低透明度）全绿",
-        "10,000 笔压力测试聚合耗时低于 3000ms，降低透明度开启后玻璃卡片退化为实色不遮挡内容",
-        "CI 全绿并产出 v7.2.0 未签名 IPA（含 Watch 伴侣 App 与 Watch Widgets 扩展）"
+        "26 条按钮级 XCUITest（含 v7.3 新增数据健康、10 万压测、粗体文字、13 个业务中心与英文页签）全绿",
+        "10,000 笔压测低于 3000ms；新增 100,000 笔极限压测可在性能页一键运行",
+        "旧版备份缺字段自动回落默认值，损坏 / 截断 / 被篡改备份被拒绝，磁盘写入失败时新增编辑全回滚",
+        "数据健康检查可发现并一键修复重复账户 / 分类、异常预算、超长备注、未来 schema 等问题",
+        "导出诊断日志自动脱敏邮箱 / 手机号 / 卡号 / 金额；支持粗体文字、高对比度与系统减弱动效",
+        "CI 全绿并产出 v7.3.0 未签名 IPA（含 Watch 伴侣 App 与 Watch Widgets 扩展），String Catalog 536 条含英文翻译"
     ]
 
     static func gates(data: LedgerData, backupsCount: Int, settings: LedgerSettings, privacyEnabled: Bool = false,
@@ -96,6 +100,11 @@ enum ReleaseQualityV7 {
     }
 
     static let changelog: [String] = [
+        "v7.3.0 · 工程收官 · 数据健壮性与生态质量",
+        "数据模型自定义 Codable：旧版备份缺字段 / Watch 快照旧载荷均可安全回落默认值，升级幂等",
+        "数据健康检查与一键修复：重复账户 / 分类、异常预算、超长备注、未来 schema、损坏备份与写入失败回滚",
+        "性能中心新增 10 万笔极限压测、诊断日志脱敏导出、粗体文字与高对比度无障碍增强",
+        "26 条按钮级 XCUITest 覆盖 13 个业务中心、数据健康、极限压测、粗体开关与英文页签；CI 增加静态门禁与覆盖率报告",
         "v7.2.0 · 生态补全 · Watch 小组件与无障碍",
         "新增 LedgerWatchWidgets 表盘小组件扩展：预算环与今日可花两种 complication，随 Watch App 自动嵌入",
         "重写 10 条按钮级 XCUITest：覆盖记一笔、编辑删除、重置/清空、快速记账、搜索、预算、分类、备份导入校验与降低透明度",

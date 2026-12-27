@@ -6,9 +6,14 @@ struct PerformanceCenterV5View: View {
     @Environment(LedgerStore.self) private var store
     @AppStorage("xm.a11y.reduceMotion") private var reduceMotion = false
     @AppStorage("xm.a11y.largeText") private var largeText = false
+    @AppStorage("xm.a11y.boldText") private var boldText = false
     @AppStorage("xm.a11y.reduceTransparency") private var reduceTransparency = false
+    @Environment(\.colorSchemeContrast) private var systemContrast
     @State private var currentBench: PerformanceBenchmarkV5?
     @State private var stressBench: PerformanceBenchmarkV5?
+    @State private var stress100Result: PerformanceBudgetResultV73?
+    @State private var healthReport: DataHealthReportV73?
+    @State private var healthMessage: String?
     @State private var events: [DiagnosticEventV5] = []
     @State private var running = false
 
@@ -27,6 +32,7 @@ struct PerformanceCenterV5View: View {
                     HubHeader("性能与体验")
                     overviewCard
                     benchCard
+                    dataHealthCard
                     stressCard
                     a11yCard
                     diagnosticsCard
@@ -39,6 +45,9 @@ struct PerformanceCenterV5View: View {
         .onAppear {
             if currentBench == nil {
                 currentBench = LedgerFastAggregate.benchmark(data: store.data, label: "当前账本")
+            }
+            if healthReport == nil {
+                healthReport = store.dataHealthReportV73()
             }
             events = DiagnosticsV5.events()
         }
@@ -84,14 +93,62 @@ struct PerformanceCenterV5View: View {
         .padding(14).frame(maxWidth: .infinity, alignment: .leading).glassCard(radius: 24)
     }
 
+    private var dataHealthCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionHeader(title: "数据健康检查", trailingText: healthReport.map { "\($0.score) 分" } ?? "待检查")
+            if let report = healthReport {
+                HStack(spacing: 8) {
+                    statBox("健康分", "\(report.score)", report.score >= 85 ? XMColor.green : XMColor.orange)
+                    statBox("可修复", "\(report.fixableCount)", XMColor.blue)
+                    statBox("问题类", "\(report.allFindingCount)", XMColor.purple)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("perf.health.summary")
+                Text(report.summary)
+                    .font(.system(size: 12.5, weight: .medium)).foregroundStyle(XMColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                Text("数据指纹 \(DataHealthV73.fingerprint(store.data))")
+                    .font(.system(size: 11, weight: .semibold, design: .monospaced)).foregroundStyle(XMColor.textTertiary)
+                    .accessibilityIdentifier("perf.health.fingerprint")
+                if let msg = healthMessage {
+                    Text(msg).font(.system(size: 12, weight: .semibold)).foregroundStyle(XMColor.blue)
+                        .accessibilityIdentifier("perf.health.message")
+                }
+            }
+            GlassPrimaryButton("一键体检并修复", systemImage: "cross.case.fill", accessibilityID: "perf.health.repair") {
+                let msg = store.repairDataHealthV73()
+                healthMessage = msg
+                healthReport = store.dataHealthReportV73()
+                currentBench = LedgerFastAggregate.benchmark(data: store.data, label: "当前账本")
+                events = DiagnosticsV5.events()
+                Haptics.success()
+            }
+        }
+        .padding(14).frame(maxWidth: .infinity, alignment: .leading).glassCard(radius: 24)
+    }
+
     private var stressCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             SectionHeader(title: "10,000 笔压力测试", trailingText: stressBench == nil ? "未运行" : "已完成")
             Text("在内存中生成 10,000 笔跨 365 天的交易（不会写入你的账本），验证单遍聚合、分类统计与月度汇总的流畅度。")
                 .font(.system(size: 12.5, weight: .medium)).foregroundStyle(XMColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             if let b = stressBench { benchmarkRow(b) }
-            GlassPrimaryButton(running ? "压力测试中…" : "运行 10,000 笔压力测试", systemImage: "bolt.fill", isEnabled: !running) {
+            GlassPrimaryButton(running ? "压力测试中…" : "运行 10,000 笔压力测试", systemImage: "bolt.fill", accessibilityID: "perf.stress.run", isEnabled: !running) {
                 runStress()
+            }
+            Button {
+                stress100Result = store.runStress100kV73()
+                events = DiagnosticsV5.events()
+            } label: {
+                Label("运行 100,000 笔极限压测", systemImage: "flame.fill")
+                    .font(.system(size: 13, weight: .bold)).foregroundStyle(XMColor.orange)
+                    .frame(maxWidth: .infinity).padding(.vertical, 10)
+                    .background(Color.white.opacity(0.6), in: Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("perf.stress100k")
+            if let r = stress100Result {
+                Text(r.summary).font(.system(size: 12.5, weight: .bold)).foregroundStyle(r.passed ? XMColor.green : XMColor.orange)
+                    .accessibilityIdentifier("perf.stress100k.result")
             }
         }
         .padding(14).frame(maxWidth: .infinity, alignment: .leading).glassCard(radius: 24)
@@ -143,10 +200,19 @@ struct PerformanceCenterV5View: View {
             }
             .tint(XMColor.blue)
             .accessibilityIdentifier("perf.a11y.reduceTransparency")
+            Toggle(isOn: $boldText) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("粗体文字").font(XMFont.rounded(14, weight: .semibold)).foregroundStyle(XMColor.textPrimary)
+                    Text("全局加粗文字笔画，低视力用户更容易辨认").font(.system(size: 11.5, weight: .medium)).foregroundStyle(XMColor.textSecondary)
+                }
+            }
+            .tint(XMColor.blue)
+            .accessibilityIdentifier("perf.a11y.boldText")
             HStack(spacing: 8) {
                 tag("深色模式已适配", "moon.fill", XMColor.indigo)
                 tag("动态字体 1.28x", "textformat.size", XMColor.teal)
                 tag("VoiceOver 标签", "accessibility", XMColor.purple)
+                tag(systemContrast == .increased ? "已开启高对比度描边" : "高对比度跟随系统", "circle.lefthalf.filled", XMColor.blue)
             }
         }
         .padding(14).frame(maxWidth: .infinity, alignment: .leading).glassCard(radius: 24)
@@ -200,7 +266,11 @@ struct PerformanceCenterV5View: View {
                         .frame(width: 42, height: 40).background(Color.white.opacity(0.65), in: Circle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("导出脱敏日志")
+                .accessibilityIdentifier("perf.diagnostics.export")
             }
+            Label("诊断导出会自动脱敏金额、手机号、邮箱与卡号；未发现敏感信息时保持原样。", systemImage: "checkmark.shield.fill")
+                .font(.system(size: 11.5, weight: .medium)).foregroundStyle(XMColor.textSecondary)
             Label("已内置 PrivacyInfo.xcprivacy 隐私清单：声明不追踪、仅使用 UserDefaults（CA92.1）。", systemImage: "checkmark.seal.fill")
                 .font(.system(size: 11.5, weight: .medium)).foregroundStyle(XMColor.textSecondary)
         }
