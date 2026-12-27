@@ -185,15 +185,16 @@ final class InsightsV33Tests: XCTestCase {
         XCTAssertEqual(PrivacyTools.maskKey, "xm.privacy.mask")
 
         let now = fixedNow()
+        let day = DateKey.key(from: now)
         let ym = DateKey.currentYM(now: now)
         let cats = [
             LedgerCategory(id: "food", name: "餐饮", icon: "🍜", colorHex: "#FF9F0A", type: .expense, budget: 1000),
             LedgerCategory(id: "drink", name: "饮品", icon: "🧋", colorHex: "#FF8FBF", type: .expense, budget: 0)
         ]
         let txs = [
-            Tx(id: "a", type: .expense, amount: 123.45, categoryId: "food", accountId: "wx", toAccountId: nil, date: now, note: "秘密备注火锅", goalId: nil, recurringId: nil, createdAt: now),
-            Tx(id: "b", type: .expense, amount: 18.5, categoryId: "drink", accountId: "wx", toAccountId: nil, date: now, note: "奶茶", goalId: nil, recurringId: nil, createdAt: now),
-            Tx(id: "c", type: .income, amount: 3000, categoryId: "salary", accountId: "bank", toAccountId: nil, date: now, note: "工资", goalId: nil, recurringId: nil, createdAt: now)
+            Tx(id: "a", type: .expense, amount: 123.45, categoryId: "food", accountId: "wx", toAccountId: nil, date: day, note: "秘密备注火锅", goalId: nil, recurringId: nil, createdAt: now),
+            Tx(id: "b", type: .expense, amount: 18.5, categoryId: "drink", accountId: "wx", toAccountId: nil, date: day, note: "奶茶", goalId: nil, recurringId: nil, createdAt: now),
+            Tx(id: "c", type: .income, amount: 3000, categoryId: "salary", accountId: "bank", toAccountId: nil, date: day, note: "工资", goalId: nil, recurringId: nil, createdAt: now)
         ]
         let data = LedgerData(transactions: txs, accounts: [], categories: cats)
         let summary = PrivacyTools.redactedSummary(data: data, now: now)
@@ -222,10 +223,11 @@ final class InsightsV33Tests: XCTestCase {
         XCTAssertNil(ReimburseEngine.parse(""))
 
         let now = fixedNow()
+        let day = DateKey.key(from: now)
         let txs = [
-            Tx(id: "t1", type: .expense, amount: 200, categoryId: "food", accountId: "wx", toAccountId: nil, date: now, note: "差旅", goalId: nil, recurringId: nil, createdAt: now),
-            Tx(id: "t2", type: .expense, amount: 80, categoryId: "food", accountId: "wx", toAccountId: nil, date: now, note: "退款", goalId: nil, recurringId: nil, createdAt: now),
-            Tx(id: "t3", type: .expense, amount: 50, categoryId: "food", accountId: "wx", toAccountId: nil, date: now, note: "已报", goalId: nil, recurringId: nil, createdAt: now)
+            Tx(id: "t1", type: .expense, amount: 200, categoryId: "food", accountId: "wx", toAccountId: nil, date: day, note: "差旅", goalId: nil, recurringId: nil, createdAt: now),
+            Tx(id: "t2", type: .expense, amount: 80, categoryId: "food", accountId: "wx", toAccountId: nil, date: day, note: "退款", goalId: nil, recurringId: nil, createdAt: now),
+            Tx(id: "t3", type: .expense, amount: 50, categoryId: "food", accountId: "wx", toAccountId: nil, date: day, note: "已报", goalId: nil, recurringId: nil, createdAt: now)
         ]
         let map: [String: ReimburseStatus] = ["t1": .pending, "t2": .refunding, "t3": .done]
         XCTAssertEqual(ReimburseEngine.total(map, statuses: [.pending], txs: txs), 200)
