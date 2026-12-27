@@ -33,7 +33,7 @@ struct ForecastSummaryV7Intent: AppIntent {
         let reply: String = await MainActor.run {
             let repository = JSONFileLedgerRepository()
             let store = LedgerStore(repository: repository)
-            let investments = store.investments.reduce(0) { $0 + $1.marketValue }
+            let investments = store.investments.reduce(0) { $0 + InvestmentEngine.marketValue($1) }
             let debts = store.debts.filter { $0.direction == .borrow && !$0.settled }.reduce(0) { $0 + $1.remaining }
             let report = ForecastV7.makeReport(data: store.data, investmentsValue: investments, debtsRemaining: debts)
             return "未来 12 个月预计年末余额 \(Money.symbol(report.months.last?.endingBalance ?? 0))，最低 \(Money.symbol(report.months.map { $0.endingBalance }.min() ?? 0))。财务健康 \(report.health.score) 分（\(report.health.grade) 级），\(report.fire.title)。"

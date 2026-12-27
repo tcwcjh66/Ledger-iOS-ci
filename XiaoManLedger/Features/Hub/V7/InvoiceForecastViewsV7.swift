@@ -523,7 +523,7 @@ struct ForecastV7View: View {
     @State private var selectedScenarioId = "base"
 
     private var investmentsValue: Double {
-        store.investments.reduce(0) { $0 + $1.marketValue }
+        store.investments.reduce(0) { $0 + InvestmentEngine.marketValue($1) }
     }
 
     private var debtsRemaining: Double {
