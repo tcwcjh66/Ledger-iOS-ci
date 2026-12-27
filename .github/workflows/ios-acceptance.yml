@@ -29,12 +29,16 @@ jobs:
             echo "No iPhone simulator available"; xcrun simctl list devices available; exit 1
           fi
           echo "Using simulator: $SIM_NAME"
+          xcrun simctl boot "$SIM_NAME" 2>/dev/null || true
+          xcrun simctl bootstatus "$SIM_NAME" -b
           xcodebuild test \
             -project XiaoManLedger.xcodeproj \
             -scheme XiaoManLedger \
             -destination "platform=iOS Simulator,name=$SIM_NAME" \
             -derivedDataPath build/TestDerivedData \
             -only-testing:XiaoManTests \
+            -parallel-testing-enabled NO \
+            -maximum-concurrent-test-simulator-destinations 1 \
             -enableCodeCoverage YES \
             -resultBundlePath build/TestResults.xcresult \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/test.log
@@ -45,12 +49,16 @@ jobs:
           SIM_NAME=$(xcrun simctl list devices available | awk -F '(' '/^[[:space:]]+iPhone/ {gsub(/^[ \t]+|[ \t]+$/, "", $1); print $1; exit}')
           test -n "$SIM_NAME"
           rm -rf build/UITestResults.xcresult
+          xcrun simctl boot "$SIM_NAME" 2>/dev/null || true
+          xcrun simctl bootstatus "$SIM_NAME" -b
           xcodebuild test \
             -project XiaoManLedger.xcodeproj \
             -scheme XiaoManLedger \
             -destination "platform=iOS Simulator,name=$SIM_NAME" \
             -derivedDataPath build/TestDerivedData \
             -only-testing:XiaoManUITests \
+            -parallel-testing-enabled NO \
+            -maximum-concurrent-test-simulator-destinations 1 \
             -enableCodeCoverage YES \
             -resultBundlePath build/UITestResults.xcresult \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/uitest.log
