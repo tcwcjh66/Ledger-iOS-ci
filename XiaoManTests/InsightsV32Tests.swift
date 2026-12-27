@@ -175,8 +175,9 @@ final class InsightsV32Tests: XCTestCase {
     // MARK: 主题皮肤
 
     func testThemeCatalog() {
-        XCTAssertEqual(ThemeCatalog.packs.count, 8)
-        XCTAssertEqual(Set(ThemeCatalog.packs.map { $0.id }).count, 8)
+        // v4+ 扩展到 12 套主题（含 v6 冰川透蓝 / 奶油海盐 / 落日汽水 / 极光薄荷）
+        XCTAssertEqual(ThemeCatalog.packs.count, 12)
+        XCTAssertEqual(Set(ThemeCatalog.packs.map { $0.id }).count, 12)
         XCTAssertEqual(ThemeCatalog.pack("candy").id, "candy")
         XCTAssertNotEqual(ThemeCatalog.pack("not-exist").id, "not-exist")
         XCTAssertNotEqual(ThemeCatalog.pack("candy").palette.blue, ThemeCatalog.pack("matcha").palette.blue)

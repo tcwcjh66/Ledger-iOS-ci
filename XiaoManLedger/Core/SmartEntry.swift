@@ -57,6 +57,19 @@ enum SmartEntryEngine {
     /// 把文本里的中文数字金额换成阿拉伯数字（仅处理“数字 + 块/元”或独立的十以内数字，避免误伤“一下/一起”）
     static func normalizeChineseAmounts(_ text: String) -> String {
         var out = text
+        // 口语小数：三十五块五 / 五块五毛 → 35.5块 / 5.5块（先于整数规则处理，避免把小数位丢掉）
+        let spokenDecimal = "([一二两三四五六七八九十百零〇]{1,8})\\s*(?:块|元)\\s*([一二两三四五六七八九])(?:毛|角)?(?![一二两三四五六七八九十百千万零〇])"
+        if let re = try? NSRegularExpression(pattern: spokenDecimal) {
+            let ns = out as NSString
+            let matches = re.matches(in: out, range: NSRange(location: 0, length: ns.length)).reversed()
+            for m in matches {
+                guard m.numberOfRanges >= 3,
+                      let whole = chineseNumber(ns.substring(with: m.range(at: 1))),
+                      let digit = digitMap[Character(ns.substring(with: m.range(at: 2)))] else { continue }
+                let replacement = "\(TxDraft.text(from: whole + Double(digit) / 10))块"
+                if let fr = Range(m.range, in: out) { out.replaceSubrange(fr, with: replacement) }
+            }
+        }
         let patterns: [String] = [
             "([一二两三四五六七八九十百点零〇]{1,8})\\s*(?:块|元)",
             "(?:块|元)\\s*([一二两三四五六七八九十百点零〇]{1,8})"

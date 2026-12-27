@@ -199,7 +199,8 @@ final class InsightsV36Tests: XCTestCase {
         let bundle = SyncBundle(exportedAt: now, deviceName: "iPhone-36", ledger: LedgerData(transactions: [], accounts: [], categories: []),
                                 investments: [fund(now)], investmentTrades: [buy], family: fam)
         let round = try SyncBundleCodec.decode(try SyncBundleCodec.encode(bundle))
-        XCTAssertEqual(round.schemaVersion, 2)
+        XCTAssertEqual(round.schemaVersion, SyncBundle.currentSchemaVersion)
+        XCTAssertEqual(round.debts.count, 0)
         XCTAssertEqual(round.investmentTrades.count, 1)
         XCTAssertEqual(round.family.members.count, 2)
 

@@ -19,8 +19,9 @@ enum AutoLockPolicy {
     /// 进入后台的时间为 backgroundedAt；回到前台 now；超时（或 0 秒立即）返回 true
     static func shouldLock(backgroundedAt: Date?, now: Date, timeoutSeconds: Int) -> Bool {
         let timeout = max(0, timeoutSeconds)
-        if timeout == 0 { return true }
+        // 只有真正进入过后台才谈得上自动锁定；冷启动 / 前台刷新时 backgroundedAt 为空
         guard let start = backgroundedAt else { return false }
+        if timeout == 0 { return true }
         return now.timeIntervalSince(start) >= Double(timeout)
     }
 }

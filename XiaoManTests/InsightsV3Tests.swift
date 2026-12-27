@@ -182,7 +182,7 @@ final class InsightsV3Tests: XCTestCase {
         XCTAssertFalse(st.reminderEnabled)
         XCTAssertEqual(st.reminderHour, 20)
         XCTAssertFalse(st.liveActivityEnabled)
-        XCTAssertNil(st.lastBudgetAlertYM)
+        XCTAssertEqual(st.lastBudgetAlertYM, "")
 
         var st2 = st
         st2.faceIDLock = true

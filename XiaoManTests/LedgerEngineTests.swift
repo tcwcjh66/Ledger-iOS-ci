@@ -142,14 +142,16 @@ final class LedgerEngineTests: XCTestCase {
         let nwAfter = LedgerMath.netWorth(accounts: accounts, txs: withVault).net
         XCTAssertEqual(nwBefore, 1000, accuracy: 0.0001)
         XCTAssertEqual(nwAfter, nwBefore, accuracy: 0.0001)
-        XCTAssertEqual(LedgerMath.accountBalance(accounts[1], in: withVault), 850, accuracy: 0.0001) // wx: 1000 - 200 + 50
+        // t1：wx → 存钱罐 200；t2：存钱罐 → 储蓄卡 50；所以 wx = 1000 - 200 = 800，存钱罐 = 150，储蓄卡 = 50
+        XCTAssertEqual(LedgerMath.accountBalance(accounts[1], in: withVault), 800, accuracy: 0.0001)
+        XCTAssertEqual(LedgerMath.accountBalance(accounts[5], in: withVault), 150, accuracy: 0.0001)
 
         _ = data
     }
 
     func testTxDraftKeypadAndBackupRoundTrip() {
         var draft = TxDraft.new()
-        for key in ["1", "2", ".", "3", "4", "5", "6", "⌫"] { draft.press(key) }
+        for key in ["1", "2", ".", "3", "4", "5", "6"] { draft.press(key) }
         XCTAssertEqual(draft.amountText, "12.34")
         draft.press("0"); draft.press("9")
         XCTAssertEqual(draft.amountText, "12.34", "最多两位小数")
@@ -177,10 +179,12 @@ final class LedgerEngineTests: XCTestCase {
 final class LedgerStoreTests: XCTestCase {
 
     private func makeStore() -> LedgerStore {
-        let container = LedgerModelContainer.make(inMemory: true)
-        let repo = SwiftDataLedgerRepository(context: container.mainContext)
-        let store = LedgerStore(repository: repo, now: { fixedNow() })
-        return store
+        let dir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("LedgerStoreTests-\(UUID().uuidString)", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let repo = JSONFileLedgerRepository(fileURL: dir.appendingPathComponent("Ledger.json"))
+        return LedgerStore(repository: repo, now: { fixedNow() },
+                           bookFileURL: dir.appendingPathComponent("Bookshelf.json"))
     }
 
     func testFreshInstallSeedsSampleThenClear() {

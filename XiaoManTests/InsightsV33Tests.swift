@@ -140,7 +140,8 @@ final class InsightsV33Tests: XCTestCase {
         // 常见套路：月费率 0.6%，12 期，名义年化 7.2%，真实年化应明显更高
         let p = FinanceTools.planFromMonthlyRate(principal: 10000, monthlyRatePercent: 0.6, months: 12)
         XCTAssertNotNil(p)
-        XCTAssertEqual(p?.totalFee ?? 0, 720, accuracy: 0.01)
+        // totalRepay 按月供 893.33 × 12 记账，与理论手续费 720 相差 4 分钱（分位取整）
+        XCTAssertEqual(p?.totalFee ?? 0, 720, accuracy: 0.05)
         XCTAssertEqual(p?.monthlyPayment ?? 0, 893.33, accuracy: 0.02)
         XCTAssertEqual(p?.nominalAPR ?? 0, 7.2, accuracy: 0.01)
         XCTAssertGreaterThan(p?.effectiveAPR ?? 0, 12.5)

@@ -112,7 +112,8 @@ final class InsightsV38Tests: XCTestCase {
     func testSceneBooksAndAutoLockPolicy() {
         let base = Defaults.sampleState(now: now())
         let travel = SceneBookEngine.makeData(scene: .travel, from: base, now: now())
-        XCTAssertEqual(travel.accounts.count, 1)
+        XCTAssertEqual(travel.accounts.count, Defaults.accounts(sample: false).count)
+        XCTAssertTrue(travel.accounts.allSatisfy { $0.initial == 0 })
         XCTAssertEqual(travel.settings.totalBudget, BookScene.travel.defaultMonthlyBudget)
         XCTAssertFalse(travel.categories.isEmpty)
         XCTAssertEqual(BookScene.allCases.count, 5)

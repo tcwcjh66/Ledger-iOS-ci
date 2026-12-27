@@ -94,12 +94,15 @@ enum LedgerMergeEngine {
     }
 
     /// 解析对方传来的 JSON 备份（明文，或已解密的明文 Data）
+    /// 合并/同步场景允许最小账本（账户、分类为空），因此这里直接按 LedgerData 解码，不走导入页的非空校验。
     static func decodeIncoming(_ raw: Data) throws -> LedgerData {
-        do {
-            return try BackupCodec.decodeJSON(raw)
-        } catch {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        guard let data = try? decoder.decode(LedgerData.self, from: raw),
+              data.schemaVersion <= BackupCodec.currentVersion else {
             throw LedgerMergeError.invalidPayload
         }
+        return data
     }
 
     /// 判断两份账本是否完全一样（快速短路）
