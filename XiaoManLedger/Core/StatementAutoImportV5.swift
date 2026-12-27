@@ -70,7 +70,7 @@ enum StatementAutoImportV5 {
         if isTSV {
             headerCells = headerLine.components(separatedBy: "\t").map { normalizeHeader($0) }
         } else {
-            headerCells = MigrationCenter.parseCSV(headerLine).first?.map { normalizeHeader($0) } ?? []
+            headerCells = MigrationEngine.parseCSV(headerLine).first?.map { normalizeHeader($0) } ?? []
         }
         let headerLower = headerCells.joined(separator: "|").lowercased()
         let formatLabel: String
@@ -115,7 +115,7 @@ enum StatementAutoImportV5 {
             if isTSV {
                 cells = line.components(separatedBy: "\t").map { $0.trimmingCharacters(in: .whitespaces) }
             } else {
-                let parsed = MigrationCenter.parseCSV(line).first ?? []
+                let parsed = MigrationEngine.parseCSV(line).first ?? []
                 cells = parsed.isEmpty ? line.components(separatedBy: ",").map { $0.trimmingCharacters(in: .whitespaces) } : parsed
             }
             guard cells.count >= 2 else { skipped += 1; continue }
@@ -169,7 +169,7 @@ enum StatementAutoImportV5 {
             if seen.contains(dedupeKey) { skipped += 1; continue }
             seen.insert(dedupeKey)
 
-            let catId = QuickParser.guessCategoryId(text: merchant + " " + product, type: type, categories: categories)
+            let catId = QuickParser.guessCategoryId(merchant + " " + product, type: type, categories: categories)
             rows.append(StatementImportRow(id: UUID().uuidString, dateKey: dateKey, amount: Money.round2(amount), type: type,
                                            merchant: merchant, note: note, categoryId: catId, rawLine: line))
         }
@@ -205,11 +205,11 @@ enum StatementAutoImportV5 {
             let key = "\(dateKey)|\(String(format: "%.2f", amount))|\(merchant)"
             if seen.contains(key) { skipped += 1; continue }
             seen.insert(key)
-            let catId = QuickParser.guessCategoryId(text: merchant, type: type, categories: categories)
+            let catId = QuickParser.guessCategoryId(merchant, type: type, categories: categories)
             rows.append(StatementImportRow(id: UUID().uuidString, dateKey: dateKey, amount: Money.round2(amount), type: type,
                                            merchant: merchant, note: merchant, categoryId: catId, rawLine: line))
         }
-        let warning = rows.isEmpty ? "没有识别到表头，也没有找到「日期 + 金额」格式的流水。请使用带表头的 CSV 文本。" : ["未检测到表头，已按「日期 + 金额」通用格式解析。"]
+        let warning: [String] = rows.isEmpty ? ["没有识别到表头，也没有找到「日期 + 金额」格式的流水。请使用带表头的 CSV 文本。"] : ["未检测到表头，已按「日期 + 金额」通用格式解析。"]
         return StatementParseResult(rows: rows, skipped: skipped, formatLabel: "通用文本（无表头）", warnings: warning)
     }
 
