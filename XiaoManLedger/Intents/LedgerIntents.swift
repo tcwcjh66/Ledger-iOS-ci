@@ -331,10 +331,10 @@ struct XiaoManShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: AddExpenseIntent(),
             phrases: [
-                "用 Ledger 记一笔",
-                "用 Ledger 记 \(\.$amount) 元",
-                "Ledger 记一笔账",
-                "用 Ledger 记早餐"
+                "用 \(.applicationName) 记一笔",
+                "用 \(.applicationName) 记 \(\.$amount) 元",
+                "\(.applicationName) 记一笔账",
+                "用 \(.applicationName) 记早餐"
             ],
             shortTitle: "记一笔",
             systemImageName: "plus.circle.fill"
@@ -342,8 +342,8 @@ struct XiaoManShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: TodaySpentIntent(),
             phrases: [
-                "用 Ledger 今天花了多少",
-                "Ledger 今天花了多少钱"
+                "用 \(.applicationName) 今天花了多少",
+                "\(.applicationName) 今天花了多少钱"
             ],
             shortTitle: "今天花了多少",
             systemImageName: "yensign.circle.fill"
@@ -351,8 +351,8 @@ struct XiaoManShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: OpenMascotIntent(),
             phrases: [
-                "用 Ledger 打开小鲸鱼",
-                "Ledger 小鲸鱼"
+                "用 \(.applicationName) 打开小鲸鱼",
+                "\(.applicationName) 小鲸鱼"
             ],
             shortTitle: "打开小鲸鱼",
             systemImageName: "fish.fill"
@@ -360,8 +360,8 @@ struct XiaoManShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: BudgetRemainingIntent(),
             phrases: [
-                "用 Ledger 本月还剩多少预算",
-                "Ledger 预算还剩多少"
+                "用 \(.applicationName) 本月还剩多少预算",
+                "\(.applicationName) 预算还剩多少"
             ],
             shortTitle: "本月预算",
             systemImageName: "target"
@@ -369,8 +369,8 @@ struct XiaoManShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: OpenCashflowIntent(),
             phrases: [
-                "用 Ledger 打开现金流日历",
-                "Ledger 未来账单"
+                "用 \(.applicationName) 打开现金流日历",
+                "\(.applicationName) 未来账单"
             ],
             shortTitle: "现金流日历",
             systemImageName: "calendar.badge.clock"
@@ -378,34 +378,34 @@ struct XiaoManShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: OpenScanImportIntent(),
             phrases: [
-                "用 Ledger 记截图",
-                "Ledger 截图记账",
-                "用 Ledger 识别支付截图"
+                "用 \(.applicationName) 记截图",
+                "\(.applicationName) 截图记账",
+                "用 \(.applicationName) 识别支付截图"
             ],
             shortTitle: "截图记账",
             systemImageName: "doc.text.viewfinder"
         )
         AppShortcut(
             intent: OpenReportStudioIntent(),
-            phrases: ["用 Ledger 打开月报", "Ledger 报告工作室"],
+            phrases: ["用 \(.applicationName) 打开月报", "\(.applicationName) 报告工作室"],
             shortTitle: "报告工作室",
             systemImageName: "doc.richtext.fill"
         )
         AppShortcut(
             intent: OpenRulesCenterIntent(),
-            phrases: ["用 Ledger 打开自动规则", "Ledger 自动分类规则"],
+            phrases: ["用 \(.applicationName) 打开自动规则", "\(.applicationName) 自动分类规则"],
             shortTitle: "自动规则",
             systemImageName: "wand.and.stars"
         )
         AppShortcut(
             intent: OpenNetWorthIntent(),
-            phrases: ["用 Ledger 看净资产", "Ledger 净资产走势"],
+            phrases: ["用 \(.applicationName) 看净资产", "\(.applicationName) 净资产走势"],
             shortTitle: "净资产",
             systemImageName: "chart.line.uptrend.xyaxis"
         )
         AppShortcut(
             intent: OpenBudgetPlanIntent(),
-            phrases: ["用 Ledger 看年度预算", "Ledger 年度预算"],
+            phrases: ["用 \(.applicationName) 看年度预算", "\(.applicationName) 年度预算"],
             shortTitle: "年度预算",
             systemImageName: "calendar.badge.clock"
         )
