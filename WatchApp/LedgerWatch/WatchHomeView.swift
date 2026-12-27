@@ -1,17 +1,23 @@
 import SwiftUI
 
-// Ledger · Watch 首页：本月支出 / 预算进度环 / 净资产 / 目标 + 快捷记账入口
+// Ledger · Watch 首页 2.0：本月预算环 / 今日支出 / 近 7 日支出柱 / 旅行模式卡片 / 快捷记账
 
 struct WatchHomeView: View {
     @EnvironmentObject private var model: WatchModel
     @State private var showQuickAdd = false
-    @State private var showCategoryPicker = false
 
     var body: some View {
         ScrollView {
             VStack(spacing: 10) {
                 budgetRing
                 whaleStrip
+                todayStrip
+                if let days = model.snapshot.recent7Days, !days.isEmpty {
+                    weekStrip(days)
+                }
+                if let trip = model.snapshot.travelName, !trip.isEmpty {
+                    travelStrip(name: trip)
+                }
                 statsRow
                 Button {
                     showQuickAdd = true
@@ -68,6 +74,71 @@ struct WatchHomeView: View {
         }
         .padding(.horizontal, 10).padding(.vertical, 6)
         .background(Color.white.opacity(0.10), in: Capsule())
+    }
+
+    private var todayStrip: some View {
+        let s = model.snapshot
+        return HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 1) {
+                Text("今日支出").font(.system(size: 10, weight: .semibold)).foregroundStyle(.secondary)
+                Text(MoneyText.short(s.todayExpense ?? 0)).font(.system(size: 17, weight: .heavy, design: .rounded))
+            }
+            Spacer(minLength: 2)
+            Text(s.isSample ? "示例账本" : "实时同步")
+                .font(.system(size: 9, weight: .bold, design: .rounded))
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 6).padding(.vertical, 3)
+                .background(Color.white.opacity(0.10), in: Capsule())
+        }
+        .padding(.horizontal, 10).padding(.vertical, 7)
+        .background(Color.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+
+    private func weekStrip(_ days: [Double]) -> some View {
+        let peak = max(days.max() ?? 0, 1)
+        let labels = ["6天前", "5天前", "4天前", "3天前", "前天", "昨天", "今天"]
+        return VStack(alignment: .leading, spacing: 5) {
+            HStack {
+                Text("近 7 日支出").font(.system(size: 10, weight: .bold)).foregroundStyle(.secondary)
+                Spacer()
+                Text("合计 \(MoneyText.short(days.reduce(0, +)))").font(.system(size: 10, weight: .bold, design: .rounded)).foregroundStyle(.secondary)
+            }
+            HStack(alignment: .bottom, spacing: 5) {
+                ForEach(Array(days.enumerated()), id: \.offset) { idx, value in
+                    VStack(spacing: 3) {
+                        Capsule()
+                            .fill(idx == days.count - 1 ? Color(red: 0.24, green: 0.65, blue: 1.0) : Color.white.opacity(0.35))
+                            .frame(height: max(3, CGFloat(value / peak) * 30))
+                        Text(labels[min(idx, labels.count - 1)])
+                            .font(.system(size: 7.5, weight: .semibold))
+                            .foregroundStyle(idx == days.count - 1 ? .primary : .secondary)
+                            .lineLimit(1)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+            }
+            .frame(height: 44, alignment: .bottom)
+        }
+        .padding(.horizontal, 10).padding(.vertical, 7)
+        .background(Color.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+
+    private func travelStrip(name: String) -> some View {
+        let s = model.snapshot
+        let p = s.travelBudgetProgress ?? 0
+        return VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text("✈️ \(name)").font(.system(size: 11, weight: .heavy, design: .rounded)).lineLimit(1)
+                Spacer()
+                Text(s.travelCurrency ?? "").font(.system(size: 9.5, weight: .bold)).foregroundStyle(.secondary)
+            }
+            ProgressView(value: min(1, max(0, p)))
+                .tint(p > 1 ? .orange : Color(red: 0.24, green: 0.65, blue: 1.0))
+            Text(p > 1 ? "已超旅行预算" : "旅行预算已用 \(Int(p * 100))%")
+                .font(.system(size: 9.5, weight: .semibold)).foregroundStyle(.secondary)
+        }
+        .padding(.horizontal, 10).padding(.vertical, 7)
+        .background(Color.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
     private var statsRow: some View {

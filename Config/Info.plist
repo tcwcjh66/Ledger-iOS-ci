@@ -78,6 +78,8 @@
 	<array>
 		<string>_ledger-merge._tcp</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>使用「离线家庭共享 → 扫描二维码」时，需要调用相机读取家人屏幕上的 Ledger 分享二维码；二维码只在本机解析，不会上传。</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>开启应用锁后，用面容 ID 验证身份才能查看你的 Ledger 账本。</string>
 	<key>NSLocalNetworkUsageDescription</key>
@@ -90,6 +92,49 @@
 	<string>使用语音记账时，用系统语音识别把你说的话转成文字；默认优先使用设备端离线识别，不上传音频。</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
+	<key>UIApplicationShortcutItems</key>
+	<array>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>com.xiaoman.ledger.shortcut.add</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>记一笔</string>
+			<key>UIApplicationShortcutItemSubtitle</key>
+			<string>快速记下刚刚花的钱</string>
+			<key>UIApplicationShortcutItemIconType</key>
+			<string>UIApplicationShortcutIconTypeCompose</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>com.xiaoman.ledger.shortcut.autobook</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>截图记账</string>
+			<key>UIApplicationShortcutItemSubtitle</key>
+			<string>读取剪贴板支付截图并自动识别</string>
+			<key>UIApplicationShortcutItemIconType</key>
+			<string>UIApplicationShortcutIconTypeCapturePhoto</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>com.xiaoman.ledger.shortcut.travel</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>旅行模式</string>
+			<key>UIApplicationShortcutItemSubtitle</key>
+			<string>当地货币 · 旅行预算</string>
+			<key>UIApplicationShortcutItemIconType</key>
+			<string>UIApplicationShortcutIconTypeLocation</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>com.xiaoman.ledger.shortcut.story</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>年度大片</string>
+			<key>UIApplicationShortcutItemSubtitle</key>
+			<string>看看今年的消费脉搏</string>
+			<key>UIApplicationShortcutItemIconType</key>
+			<string>UIApplicationShortcutIconTypeBookmark</string>
+		</dict>
+	</array>
 	<key>UIDesignRequiresCompatibility</key>
 	<false/>
 	<key>UILaunchScreen</key>

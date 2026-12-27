@@ -1,6 +1,6 @@
 import SwiftUI
 
-// Ledger · Watch 快速记账：金额数字键盘 + 常用分类（餐饮 / 交通 / 购物 / 日用 / 娱乐 / 其他）
+// Ledger · Watch 快速记账 2.0：支出 / 收入切换 + 金额键盘 + 分类 + 备注 + 快捷标签
 
 struct WatchQuickAddView: View {
     @EnvironmentObject private var model: WatchModel
@@ -9,20 +9,48 @@ struct WatchQuickAddView: View {
     @State private var amountText = ""
     @State private var categoryId = "food"
     @State private var note = ""
+    @State private var isIncome = false
 
-    private let cats: [(String, String, String)] = [
+    private let expenseCats: [(String, String, String)] = [
         ("food", "🍜", "餐饮"), ("transport", "🚌", "交通"), ("shopping", "🛍️", "购物"),
         ("daily", "🧴", "日用"), ("fun", "🎮", "娱乐"), ("other", "✨", "其他")
     ]
+    private let incomeCats: [(String, String, String)] = [
+        ("salary", "💼", "工资"), ("bonus", "🎁", "奖金"), ("other", "✨", "其他")
+    ]
+    private var cats: [(String, String, String)] { isIncome ? incomeCats : expenseCats }
     private var amount: Double { Double(amountText) ?? 0 }
 
     var body: some View {
         ScrollView {
             VStack(spacing: 8) {
-                Text(amountText.isEmpty ? "¥ 0" : "¥ \(amountText)")
-                    .font(.system(size: 30, weight: .heavy, design: .rounded))
-                    .foregroundStyle(amount > 0 ? .primary : .secondary)
+                Picker("类型", selection: $isIncome) {
+                    Text("支出").tag(false)
+                    Text("收入").tag(true)
+                }
+                .pickerStyle(.segmented)
+                .onChange(of: isIncome) { _, _ in
+                    categoryId = isIncome ? "salary" : "food"
+                }
+
+                Text("\(isIncome ? "+" : "-") ¥ \(amountText.isEmpty ? "0" : amountText)")
+                    .font(.system(size: 28, weight: .heavy, design: .rounded))
+                    .foregroundStyle(amount > 0 ? (isIncome ? .green : .primary) : .secondary)
                     .minimumScaleFactor(0.6).lineLimit(1)
+
+                TextField("备注（可选）", text: $note)
+                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .multilineTextAlignment(.center)
+
+                HStack(spacing: 4) {
+                    ForEach(isIncome ? ["工资", "红包", "兼职"] : ["午饭", "奶茶", "打车"], id: \.self) { tag in
+                        Button(tag) { note = tag }
+                            .font(.system(size: 10.5, weight: .bold, design: .rounded))
+                            .buttonStyle(.bordered)
+                            .controlSize(.mini)
+                    }
+                }
+
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 5), count: 3), spacing: 5) {
                     ForEach(0..<cats.count, id: \.self) { i in
                         let c = cats[i]
@@ -54,7 +82,7 @@ struct WatchQuickAddView: View {
                     }
                 }
                 Button {
-                    model.quickAdd(amount: amount, categoryId: categoryId, note: note)
+                    model.quickAdd(amount: amount, categoryId: categoryId, note: note, kind: isIncome ? "income" : "expense")
                     dismiss()
                 } label: {
                     Label("记好了", systemImage: "checkmark.circle.fill")

@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 // MARK: - v3.7 自然语言查账：离线解析中文问题，直接回答金额 / 分类 / 预算 / 净资产
 
@@ -19,6 +20,7 @@ struct QueryCenterView: View {
                     HubHeader("问问小账")
                     heroCard
                     askCard
+                    aiReviewCard(AIFinanceCopilot.review(store: store))
                     if let a = answer { answerCard(a, latest: true) }
                     if aiLoading { aiThinkingCard }
                     if let aiText, !aiText.isEmpty { aiCard(aiText) }
@@ -43,7 +45,7 @@ struct QueryCenterView: View {
         HStack(spacing: 12) {
             MascotOrb(emoji: "🔎", size: 48, gradientIndex: 3)
             VStack(alignment: .leading, spacing: 2) {
-                Text("用大白话查账").font(XMFont.rounded(18, weight: .heavy)).foregroundStyle(.white)
+                Text("用大白话查账 · AI 3.0 离线复盘").font(XMFont.rounded(18, weight: .heavy)).foregroundStyle(.white)
                 Text("完全离线解析，不联网、不上传你的账单 ✨")
                     .font(.system(size: 12, weight: .medium)).foregroundStyle(.white.opacity(0.92))
                 Text(LocalFinancialAI.badgeText)
@@ -172,6 +174,94 @@ struct QueryCenterView: View {
         }
         .padding(15).frame(maxWidth: .infinity, alignment: .leading)
         .glassCard(radius: 24)
+    }
+
+    // MARK: - AI 财务复盘 3.0
+
+    private func aiReviewCard(_ r: AIReview) -> some View {
+        VStack(alignment: .leading, spacing: 11) {
+            HStack(spacing: 10) {
+                ZStack {
+                    Circle().stroke(XMColor.blue.opacity(0.14), lineWidth: 7)
+                    Circle().trim(from: 0, to: CGFloat(max(0.04, Double(r.score) / 100)))
+                        .stroke(
+                            AngularGradient(colors: r.score >= 80 ? [Color(hex: 0x4FA8FF), Color(hex: 0x67E0C2)] : [Color(hex: 0x6CB6FF), Color(hex: 0xFFC777)],
+                                            center: .center),
+                            style: StrokeStyle(lineWidth: 7, lineCap: .round)
+                        )
+                        .rotationEffect(.degrees(-90))
+                    VStack(spacing: 0) {
+                        Text("\(r.score)").font(XMFont.rounded(20, weight: .heavy)).foregroundStyle(XMColor.textPrimary)
+                        Text("分").font(.system(size: 9, weight: .bold)).foregroundStyle(XMColor.textTertiary)
+                    }
+                }
+                .frame(width: 62, height: 62)
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(spacing: 6) {
+                        Text("AI 财务复盘 3.0").font(XMFont.rounded(16, weight: .heavy)).foregroundStyle(XMColor.textPrimary)
+                        Text("离线").font(.system(size: 10, weight: .heavy)).foregroundStyle(XMColor.blue)
+                            .padding(.horizontal, 6).padding(.vertical, 2).background(XMColor.blue.opacity(0.12), in: Capsule())
+                    }
+                    Text(r.grade).font(.system(size: 12.5, weight: .bold)).foregroundStyle(XMColor.blue)
+                    Text(r.headline).font(.system(size: 12.5, weight: .semibold)).foregroundStyle(XMColor.textPrimary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+            }
+            Text(r.summary).font(.system(size: 12, weight: .medium)).foregroundStyle(XMColor.textSecondary).lineSpacing(2)
+                .fixedSize(horizontal: false, vertical: true)
+            if !r.warnings.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(r.warnings.prefix(2)) { w in
+                        HStack(alignment: .top, spacing: 7) {
+                            Text(w.icon).font(.system(size: 14))
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(w.title).font(.system(size: 12.5, weight: .bold)).foregroundStyle(XMColor.textPrimary)
+                                Text(w.detail).font(.system(size: 11.5, weight: .medium)).foregroundStyle(XMColor.textSecondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                    }
+                }
+                .padding(10)
+                .background(XMColor.orange.opacity(0.08), in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+            }
+            if !r.suggestions.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(r.suggestions.prefix(2)) { s in
+                        HStack(alignment: .top, spacing: 7) {
+                            Text(s.icon).font(.system(size: 14))
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(s.title).font(.system(size: 12.5, weight: .bold)).foregroundStyle(XMColor.textPrimary)
+                                Text(s.detail).font(.system(size: 11.5, weight: .medium)).foregroundStyle(XMColor.textSecondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                    }
+                }
+                .padding(10)
+                .background(XMColor.teal.opacity(0.08), in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+            }
+            HStack(spacing: 10) {
+                Button {
+                    UIPasteboard.general.string = AIFinanceCopilot.plainText(r)
+                    store.showToast("AI 复盘已复制", style: .success)
+                } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: "doc.on.doc")
+                        Text("复制复盘")
+                    }
+                    .font(.system(size: 12.5, weight: .bold)).foregroundStyle(XMColor.blue)
+                    .padding(.horizontal, 12).padding(.vertical, 8)
+                    .background(XMColor.blue.opacity(0.10), in: Capsule())
+                }
+                .buttonStyle(.plain)
+                Spacer(minLength: 0)
+                Text("本地规则引擎 · 可解释 · 不上传")
+                    .font(.system(size: 10.5, weight: .semibold)).foregroundStyle(XMColor.textTertiary)
+            }
+        }
+        .padding(15).frame(maxWidth: .infinity, alignment: .leading).glassCard(radius: 26)
     }
 
     private var tipsCard: some View {

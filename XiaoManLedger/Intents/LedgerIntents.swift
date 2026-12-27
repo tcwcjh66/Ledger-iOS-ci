@@ -320,6 +320,166 @@ struct OpenAskCenterIntent: AppIntent {
     }
 }
 
+// MARK: - v4.0 系统级快捷闭环（独立 AppIntent，不占用 AppShortcuts 10 个名额）
+
+struct AddTravelExpenseIntent: AppIntent {
+    static var title: LocalizedStringResource = "记一笔旅行账"
+    static var description: IntentDescription = IntentDescription("按当前旅行模式的目的地货币记一笔账，自动折算人民币并打上旅行标签。")
+    static var openAppWhenRun: Bool = false
+
+    @Parameter(title: "当地货币金额", description: "比如：1200 日元")
+    var amount: Double
+
+    @Parameter(title: "备注", description: "比如：拉面、药妆")
+    var note: String?
+
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let reply: String = await MainActor.run {
+            guard amount > 0 else { return "金额要大于 0" }
+            let repository = JSONFileLedgerRepository()
+            let store = LedgerStore(repository: repository)
+            let text = note ?? "旅行消费"
+            guard let raw = UserDefaults.standard.data(forKey: TravelModeStoreKeys.active),
+                  let trip = try? JSONDecoder().decode(TravelTrip.self, from: raw), trip.isActive else {
+                // 没开旅行模式时降级为普通支出，不让用户卡住
+                let cat = QuickParser.guessCategoryId(text, type: .expense, categories: store.categories)
+                let acc = store.spendableAccounts.first(where: { $0.id == store.settings.lastAccountId }) ?? store.spendableAccounts.first
+                let draft = TxDraft(id: nil, type: .expense, amountText: TxDraft.text(from: amount),
+                                    categoryId: cat, accountId: acc?.id ?? "", toAccountId: "", date: Date(), note: text)
+                if store.saveTransaction(draft) == nil { return "未开启旅行模式，已按普通支出记下 \(Money.symbol(Money.round2(amount)))" }
+                return "记账失败，请打开 Ledger 检查账户"
+            }
+            let cat = QuickParser.guessCategoryId(text, type: .expense, categories: store.categories)
+            let acc = store.spendableAccounts.first(where: { $0.id == store.settings.lastAccountId }) ?? store.spendableAccounts.first
+            guard let acc else { return "请先在 Ledger 添加可用账户" }
+            if let err = store.saveForeignExpense(
+                originalAmount: amount, currencyCode: trip.currencyCode, categoryId: cat,
+                accountId: acc.id, date: Date(), note: "\(text) \(trip.tag)"
+            ) { return "记账失败：\(err)" }
+            let cny = CurrencyBook.toCNY(amount, code: trip.currencyCode, overrides: store.fxOverrides)
+            return "已记 \(trip.destination) 旅行账：\(CurrencyBook.format(amount, code: trip.currencyCode)) ≈ \(Money.symbol(cny))"
+        }
+        return .result(dialog: IntentDialog(stringLiteral: reply))
+    }
+}
+
+struct TravelBudgetIntent: AppIntent {
+    static var title: LocalizedStringResource = "旅行预算还剩多少"
+    static var description: IntentDescription = IntentDescription("查询当前旅行模式的目的地、已花金额、预算剩余与剩余日均可用。")
+    static var openAppWhenRun: Bool = false
+
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let reply: String = await MainActor.run {
+            guard let raw = UserDefaults.standard.data(forKey: TravelModeStoreKeys.active),
+                  let trip = try? JSONDecoder().decode(TravelTrip.self, from: raw), trip.isActive else {
+                return "当前没有开启旅行模式。打开 Ledger「旅行 · 外币模式」开启一趟吧。"
+            }
+            let repository = JSONFileLedgerRepository()
+            let store = LedgerStore(repository: repository)
+            let st = TravelMath.stats(trip: trip, all: store.data.transactions, overrides: store.fxOverrides)
+            if st.remainingCNY < 0 {
+                return "\(trip.destination) 之旅预算已超 \(Money.symbol(-st.remainingCNY))，已花 \(Money.symbol(st.spentCNY))。"
+            }
+            let daily = st.daysLeft > 0 ? "，剩余日均可用 \(Money.symbol(st.dailyAllowanceCNY))" : ""
+            return "\(trip.destination) 之旅已花 \(Money.symbol(st.spentCNY))，预算 \(Money.symbol(st.budgetCNY))，还剩 \(Money.symbol(st.remainingCNY))\(daily)。"
+        }
+        return .result(dialog: IntentDialog(stringLiteral: reply))
+    }
+}
+
+struct AIReviewIntent: AppIntent {
+    static var title: LocalizedStringResource = "AI 财务复盘"
+    static var description: IntentDescription = IntentDescription("在本机生成本月 AI 财务复盘：评分、预算体检、异常分类增长与省钱建议，完全离线。")
+    static var openAppWhenRun: Bool = false
+
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let reply: String = await MainActor.run {
+            let repository = JSONFileLedgerRepository()
+            let store = LedgerStore(repository: repository)
+            return AIFinanceCopilot.plainText(AIFinanceCopilot.review(store: store))
+        }
+        return .result(dialog: IntentDialog(stringLiteral: reply))
+    }
+}
+
+private struct DeepLinkOpenIntent {
+    static func open(_ path: String) async {
+        await MainActor.run {
+            if let url = URL(string: "\(LedgerShared.deepLinkScheme)://\(path)") { UIApplication.shared.open(url) }
+        }
+    }
+}
+
+struct OpenAutoBookkeepingIntent: AppIntent {
+    static var title: LocalizedStringResource = "打开自动记账 2.0"
+    static var description: IntentDescription = IntentDescription("打开 Ledger 自动记账页，用支付截图 / 剪贴板 / 银行短信一次识别多笔。")
+    static var openAppWhenRun: Bool = true
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        await DeepLinkOpenIntent.open("autobook")
+        return .result(dialog: "自动记账已打开 🧾")
+    }
+}
+
+struct OpenTravelModeIntent: AppIntent {
+    static var title: LocalizedStringResource = "打开旅行模式"
+    static var description: IntentDescription = IntentDescription("打开 Ledger 旅行 / 外币模式，查看预算环、日均可用或开启新旅程。")
+    static var openAppWhenRun: Bool = true
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        await DeepLinkOpenIntent.open("travel")
+        return .result(dialog: "旅行模式已打开 ✈️")
+    }
+}
+
+struct OpenWebDAVSyncIntent: AppIntent {
+    static var title: LocalizedStringResource = "打开加密同步"
+    static var description: IntentDescription = IntentDescription("打开 Ledger 加密多端同步，配置 WebDAV 或通过文件 App 离线交换账本。")
+    static var openAppWhenRun: Bool = true
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        await DeepLinkOpenIntent.open("webdav")
+        return .result(dialog: "加密同步已打开 🔐")
+    }
+}
+
+struct OpenFamilyShareIntent: AppIntent {
+    static var title: LocalizedStringResource = "打开离线家庭共享"
+    static var description: IntentDescription = IntentDescription("打开 Ledger 离线家庭共享，用二维码 / AirDrop 面对面交换账本。")
+    static var openAppWhenRun: Bool = true
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        await DeepLinkOpenIntent.open("familyshare")
+        return .result(dialog: "离线家庭共享已打开 👨‍👩‍👧")
+    }
+}
+
+struct OpenAnnualStoryIntent: AppIntent {
+    static var title: LocalizedStringResource = "打开年度大片"
+    static var description: IntentDescription = IntentDescription("打开 Ledger 年度可视化大片 4.0，查看动态图表并生成分享海报。")
+    static var openAppWhenRun: Bool = true
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        await DeepLinkOpenIntent.open("annualstory")
+        return .result(dialog: "年度大片已打开 🎬")
+    }
+}
+
+struct OpenSecurityCenterIntent: AppIntent {
+    static var title: LocalizedStringResource = "打开数据安全中心"
+    static var description: IntentDescription = IntentDescription("打开 Ledger 数据安全 3.0，做账本体检、自动修复或恢复本机加密保险箱。")
+    static var openAppWhenRun: Bool = true
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        await DeepLinkOpenIntent.open("security")
+        return .result(dialog: "数据安全中心已打开 🛡️")
+    }
+}
+
+struct OpenUpdateCenterIntent: AppIntent {
+    static var title: LocalizedStringResource = "打开版本与更新"
+    static var description: IntentDescription = IntentDescription("打开 Ledger 发布与验收页，查看版本号、更新日志与检查更新。")
+    static var openAppWhenRun: Bool = true
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        await DeepLinkOpenIntent.open("update")
+        return .result(dialog: "发布与验收页已打开 🚀")
+    }
+}
+
 struct XiaoManShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(

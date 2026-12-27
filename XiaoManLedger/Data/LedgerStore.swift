@@ -754,6 +754,23 @@ final class LedgerStore {
         showToast("示例数据已重置", style: .success)
     }
 
+    // MARK: - v4.0 数据安全 3.0：账本体检 + 一键修复（在类内调用私有 commit）
+
+    @discardableResult
+    func runDataSafetyRepair(now: Date = Date()) -> (before: DataAuditReport, fixed: Int) {
+        let before = DataSafetyGuard.audit(data, now: now)
+        var copy = data
+        let fixed = DataSafetyGuard.repair(&copy, now: now)
+        if fixed > 0 {
+            data = copy
+            let ok = commit()
+            showToast(ok ? "已修复 \(fixed) 处账本异常" : "已修复但写入本地失败，请检查存储空间", style: ok ? .success : .warning)
+        } else {
+            showToast("账本很健康，没有需要修复的问题", style: .info)
+        }
+        return (before, fixed)
+    }
+
     // MARK: 备份
 
     func exportJSON() -> Data? {

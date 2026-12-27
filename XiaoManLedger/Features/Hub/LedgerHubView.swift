@@ -10,6 +10,14 @@ struct LedgerHubView: View {
     private func T(_ key: String) -> String { L10n.t(key, lang) }
 
     private let features: [(emoji: String, title: String, subtitle: String, dest: HubDestination)] = [
+        ("🧾", "自动记账 2.0", "支付截图 OCR + 多笔识别 + 去重入账", .autoBookkeeping),
+        ("🔐", "加密 WebDAV 同步", "坚果云 / NAS 双向同步 + 文件 App", .webdavSync),
+        ("✈️", "旅行 · 外币模式", "当地货币 / 旅行预算环 / 日均可用", .travelMode),
+        ("👨‍👩‍👧‍👦", "离线家庭共享", "二维码 / AirDrop / 分享码交换账本", .offlineFamilyShare),
+        ("🎬", "年度大片 4.0", "动态图表 + 分类流向 + 分享海报", .annualStoryV4),
+        ("🛡️", "数据安全 3.0", "体检修复 + 加密保险箱 + 自恢复", .securityV4),
+        ("🚀", "发布与验收", "版本信息 / 更新日志 / 更新检查", .updateCenterV4),
+        ("💬", "问问小账 · AI 3.0", "离线复盘评分 + 异常提醒 + 自然语言查账", .queryCenter),
         ("🪄", "一句话记账 2.0", "中文数字 / 多笔批量 / 入账可撤销", .smartEntryV38),
         ("🔔", "提醒中心", "7 天待办 + 账单雷达自动识别周期", .reminderCenterV38),
         ("🏆", "报告 3.0", "商户榜 / 环比同比 / 年度亮点", .reportV38),
@@ -237,6 +245,14 @@ struct HubDestinationView: View {
             case .reportV38: ReportV38View()
             case .backupCenterV38: BackupCenterV38View()
             case .recycleBin: RecycleBinView()
+            case .autoBookkeeping: AutoBookkeepingView()
+            case .statementImport: StatementImportView()
+            case .webdavSync: WebDAVSyncView()
+            case .travelMode: TravelModeView()
+            case .offlineFamilyShare: OfflineFamilyShareView()
+            case .annualStoryV4: AnnualStoryV4View()
+            case .securityV4: SecurityCenterV4View()
+            case .updateCenterV4: UpdateCenterV4View()
                 }
     }
 }
@@ -259,6 +275,8 @@ enum HubDestination: Hashable {
     case investment, syncCenter
     case netWorth, investmentTrades, rulesCenter, familyCenter, dataMigration, budgetPlan, reportStudio, whaleShop, queryCenter
     case smartEntryV38, reminderCenterV38, reportV38, backupCenterV38, recycleBin
+    case autoBookkeeping, statementImport, webdavSync, travelMode, offlineFamilyShare
+    case annualStoryV4, securityV4, updateCenterV4
 }
 
 /// 二级页面通用页头（返回 + 标题 + 右侧按钮）

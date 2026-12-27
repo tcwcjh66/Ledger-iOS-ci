@@ -18,6 +18,12 @@ struct WatchSnapshot: Codable, Equatable {
     var mascotLevel: Int? = nil
     var streakDays: Int? = nil
     var fishCount: Int? = nil
+    // v4.0 Watch 独立端 2.0（可选，旧快照解码自动为 nil）
+    var todayExpense: Double? = nil
+    var recent7Days: [Double]? = nil
+    var travelName: String? = nil
+    var travelCurrency: String? = nil
+    var travelBudgetProgress: Double? = nil
 
     var budgetProgress: Double { totalBudget > 0 ? min(1.5, max(0, monthExpense / totalBudget)) : 0 }
     var budgetRemaining: Double { totalBudget - monthExpense }
@@ -40,6 +46,8 @@ struct WatchQuickExpense: Codable, Identifiable, Equatable {
     var note: String
     var dateKey: String
     var createdAt: Date = Date()
+    /// v4.0："expense"（默认）或 "income"
+    var kind: String = "expense"
 }
 
 enum WatchStore {
@@ -100,14 +108,15 @@ final class WatchModel: NSObject, ObservableObject, WCSessionDelegate {
     }
 
     /// 手表端快速记一笔：先存本地队列，iPhone 可达时立刻发，否则用 transferUserInfo 离线排队
-    func quickAdd(amount: Double, categoryId: String, note: String) {
+    func quickAdd(amount: Double, categoryId: String, note: String, kind: String = "expense") {
         let key = Self.dayFormatter.string(from: Date())
-        let expense = WatchQuickExpense(amount: amount, categoryId: categoryId, note: note, dateKey: key)
+        let expense = WatchQuickExpense(amount: amount, categoryId: categoryId, note: note, dateKey: key, kind: kind)
         _ = WatchStore.enqueue(expense)
         pendingCount = WatchStore.loadPending().count
         guard let session, session.activationState == .activated else { return }
         let payload: [String: Any] = ["type": "quickExpense", "id": expense.id, "amount": expense.amount,
-                                       "categoryId": expense.categoryId, "note": expense.note, "date": expense.dateKey]
+                                       "categoryId": expense.categoryId, "note": expense.note,
+                                       "date": expense.dateKey, "kind": expense.kind]
         if session.isReachable {
             session.sendMessage(payload, replyHandler: nil, errorHandler: nil)
         } else {

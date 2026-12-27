@@ -23,6 +23,14 @@ struct RootView: View {
     @State private var showAskSheet = false
     @State private var showSmartEntrySheet = false
     @State private var showReminderSheet = false
+    @State private var showAutoBookSheet = false
+    @State private var autoBookClipboard = false
+    @State private var showTravelSheet = false
+    @State private var showWebDAVSheet = false
+    @State private var showFamilyShareSheet = false
+    @State private var showAnnualStorySheet = false
+    @State private var showSecuritySheet = false
+    @State private var showUpdateSheet = false
     @State private var backgroundedAt: Date?
     @State private var tab: AppTab = .home
     @State private var lastTab: AppTab = .home
@@ -157,6 +165,35 @@ struct RootView: View {
             NavigationStack { ReminderCenterV38View() }.environment(store).environment(fun).environment(router).environment(appLock)
                 .modifier(RouteDestinations()).hubRouteDestinations()
         }
+        .sheet(isPresented: $showAutoBookSheet) {
+            NavigationStack { AutoBookkeepingView(autoClipboard: autoBookClipboard) }
+                .environment(store).environment(fun).environment(router).environment(appLock)
+                .modifier(RouteDestinations()).hubRouteDestinations()
+        }
+        .sheet(isPresented: $showTravelSheet) {
+            NavigationStack { TravelModeView() }.environment(store).environment(fun).environment(router).environment(appLock)
+                .modifier(RouteDestinations()).hubRouteDestinations()
+        }
+        .sheet(isPresented: $showWebDAVSheet) {
+            NavigationStack { WebDAVSyncView() }.environment(store).environment(fun).environment(router).environment(appLock)
+                .modifier(RouteDestinations()).hubRouteDestinations()
+        }
+        .sheet(isPresented: $showFamilyShareSheet) {
+            NavigationStack { OfflineFamilyShareView() }.environment(store).environment(fun).environment(router).environment(appLock)
+                .modifier(RouteDestinations()).hubRouteDestinations()
+        }
+        .sheet(isPresented: $showAnnualStorySheet) {
+            NavigationStack { AnnualStoryV4View() }.environment(store).environment(fun).environment(router).environment(appLock)
+                .modifier(RouteDestinations()).hubRouteDestinations()
+        }
+        .sheet(isPresented: $showSecuritySheet) {
+            NavigationStack { SecurityCenterV4View() }.environment(store).environment(fun).environment(router).environment(appLock)
+                .modifier(RouteDestinations()).hubRouteDestinations()
+        }
+        .sheet(isPresented: $showUpdateSheet) {
+            NavigationStack { UpdateCenterV4View() }.environment(store).environment(fun).environment(router).environment(appLock)
+                .modifier(RouteDestinations()).hubRouteDestinations()
+        }
         .onChange(of: privacyMask) { _, on in
             if !on { showCurtain = false }
         }
@@ -173,11 +210,27 @@ struct RootView: View {
             SpotlightIndexer.schedule(store: store, delay: 800_000_000)
             router.consumeQuickAddRequest()
             syncSystemIfNeeded()
+            if let pending = UserDefaults.standard.string(forKey: SystemEntryDelegate.pendingKey), !pending.isEmpty {
+                UserDefaults.standard.removeObject(forKey: SystemEntryDelegate.pendingKey)
+                if let url = URL(string: "\(LedgerShared.deepLinkScheme)://\(pending)") {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { handle(url) }
+                }
+            }
             _ = fun.sync(store: store)
             alertFxTargetsIfNeeded()
             WatchSyncManager.shared.start(store: store)
             WatchSyncManager.shared.push(store: store)
             Task { await CloudSyncManager.shared.syncOnForeground(store: store) }
+            autoSyncWebDAVIfNeeded()
+            let unclean = LaunchCrashGuard.beginLaunch()
+            if unclean {
+                let report = DataSafetyGuard.audit(store.data)
+                if report.fixableCount > 0 {
+                    store.showToast("上次可能异常退出，体检发现 \(report.fixableCount) 处异常，可到「数据安全 3.0」一键修复", style: .warning)
+                } else {
+                    store.showToast("上次可能异常退出，账本体检正常 🛡️", style: .info)
+                }
+            }
             if store.settings.faceIDLock {
                 appLock.lockIfNeeded(enabled: true)
                 Task { await appLock.unlock() }
@@ -199,6 +252,7 @@ struct RootView: View {
                 alertFxTargetsIfNeeded()
                 WatchSyncManager.shared.push(store: store)
                 Task { await CloudSyncManager.shared.syncOnForeground(store: store) }
+                autoSyncWebDAVIfNeeded()
                 if store.settings.faceIDLock, appLock.isLocked, !appLock.isAuthenticating {
                     Task { await appLock.unlock() }
                 }
@@ -206,6 +260,7 @@ struct RootView: View {
                 if privacyMask { showCurtain = true }
             case .background:
                 if privacyMask { showCurtain = true }
+                LaunchCrashGuard.markClean()
                 backgroundedAt = backgroundedAt ?? Date()
                 if store.settings.faceIDLock, store.settings.autoLockSeconds <= 0 { appLock.lockIfNeeded(enabled: true) }
                 if store.settings.liveActivityEnabled {
@@ -273,8 +328,24 @@ struct RootView: View {
         case "reminders": showReminderSheet = true
         case "report3": showReportStudio = true
         case "backup": tab = .me
+        case "autobook":
+            autoBookClipboard = url.query?.contains("clipboard=1") == true
+            showAutoBookSheet = true
+        case "travel": showTravelSheet = true
+        case "webdav": showWebDAVSheet = true
+        case "familyshare": showFamilyShareSheet = true
+        case "annualstory": showAnnualStorySheet = true
+        case "security": showSecuritySheet = true
+        case "update": showUpdateSheet = true
         default: tab = .home
         }
+    }
+
+    /// WebDAV 开启「自动同步」时，每次打开 / 回前台静默双向同步一次
+    private func autoSyncWebDAVIfNeeded() {
+        let manager = WebDAVSyncManager.shared
+        guard manager.config.autoSync, manager.isReady else { return }
+        Task { await manager.sync(store: store, mode: .twoWay) }
     }
 
     /// 打开 App / 回前台时检查汇率目标是否达标，每天最多提醒一次

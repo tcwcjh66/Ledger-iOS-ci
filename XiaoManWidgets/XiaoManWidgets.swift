@@ -68,7 +68,7 @@ struct XiaoManLedgerWidget: Widget {
         }
         .configurationDisplayName("Ledger")
         .description("不用打开 App，也能看到本月支出、预算进度、净资产与存钱目标。")
-        .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryCircular])
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryCircular, .accessoryInline])
     }
 }
 
@@ -110,6 +110,8 @@ struct XiaoManWidgetEntryView: View {
             AccessoryRectangularView(snapshot: entry.snapshot)
         case .accessoryCircular:
             AccessoryCircularView(snapshot: entry.snapshot)
+        case .accessoryInline:
+            AccessoryInlineView(snapshot: entry.snapshot)
         default:
             SmallWidgetView(snapshot: entry.snapshot)
         }
@@ -118,7 +120,7 @@ struct XiaoManWidgetEntryView: View {
     @ViewBuilder
     private var background: some View {
         switch family {
-        case .accessoryRectangular, .accessoryCircular:
+        case .accessoryRectangular, .accessoryCircular, .accessoryInline:
             Color.clear
         default:
             ZStack {
@@ -283,6 +285,21 @@ struct AccessoryRectangularView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+// MARK: - 锁屏单行：本月支出 + 预算状态（v4.0）
+
+struct AccessoryInlineView: View {
+    let snapshot: LedgerSnapshot
+
+    var body: some View {
+        if snapshot.totalBudget > 0 {
+            Label("\(snapshot.monthTitle) \(WFormat.symbol(snapshot.monthExpense)) · \(snapshot.budgetRemaining >= 0 ? "剩" : "超")\(WFormat.symbol(abs(snapshot.budgetRemaining)))",
+                  systemImage: snapshot.budgetProgress > 1 ? "exclamationmark.triangle.fill" : "yensign.circle.fill")
+        } else {
+            Label("\(snapshot.monthTitle)支出 \(WFormat.symbol(snapshot.monthExpense))", systemImage: "yensign.circle.fill")
+        }
     }
 }
 

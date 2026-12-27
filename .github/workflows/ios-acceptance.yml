@@ -19,7 +19,7 @@ jobs:
           xcodebuild -version
           swift --version
 
-      - name: Run v3.9 regression tests (simulator)
+      - name: Run v3.9 + v4.0 regression tests (simulator)
         run: |
           set -o pipefail
           mkdir -p build
@@ -34,9 +34,10 @@ jobs:
             -destination "platform=iOS Simulator,name=$SIM_NAME" \
             -derivedDataPath build/TestDerivedData \
             -only-testing:XiaoManTests/V39RegressionTests \
+            -only-testing:XiaoManTests/V40RegressionTests \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/test.log
 
-      - name: Build unsigned IPA (v3.8)
+      - name: Build unsigned IPA (v4.0)
         run: |
           set -o pipefail
           bash Scripts/build_unsigned_ipa.sh
@@ -52,7 +53,7 @@ jobs:
       - name: Upload unsigned IPA
         uses: actions/upload-artifact@v4
         with:
-          name: Ledger-iOS-v3.8-unsigned-ipa
+          name: Ledger-iOS-v4.0-unsigned-ipa
           path: build/Ledger-iOS-v*-unsigned.ipa
           if-no-files-found: error
           retention-days: 14

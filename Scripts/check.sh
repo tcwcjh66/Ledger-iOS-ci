@@ -62,7 +62,8 @@ else:
     print('  ok  targets =', names, ' objects =', len(p.objects))
     raw = open('XiaoManLedger.xcodeproj/project.pbxproj', encoding='utf-8').read()
     assert raw.count('LedgerActivity.swift in Sources') == 4, 'LedgerActivity.swift 需同时加入 App / Widget 两个 target'
-    assert 'MARKETING_VERSION = 3.8.0;' in raw and 'CURRENT_PROJECT_VERSION = 380;' in raw, '版本号应为 3.8.0 (380)'
+    assert 'MARKETING_VERSION = 4.0.0;' in raw and 'CURRENT_PROJECT_VERSION = 400;' in raw, '版本号应为 4.0.0 (400)'
+    assert 'MARKETING_VERSION = 3.8.0;' not in raw and 'CURRENT_PROJECT_VERSION = 380;' not in raw, '仍有旧版本号 3.8.0 (380) 未替换'
     assert 'MARKETING_VERSION = 3.7.0;' not in raw and 'CURRENT_PROJECT_VERSION = 370;' not in raw, '仍有旧版本号 3.7.0 (370) 未替换'
     assert 'MARKETING_VERSION = 3.6.0;' not in raw and 'CURRENT_PROJECT_VERSION = 360;' not in raw, '仍有旧版本号 3.6.0 (360) 未替换'
     assert 'XiaoManShare.appex' in raw and 'com.xiaoman.ledger.share' in raw, 'Share Extension 未嵌入 App target'

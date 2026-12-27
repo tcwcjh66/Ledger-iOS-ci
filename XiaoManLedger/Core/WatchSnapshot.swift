@@ -17,4 +17,12 @@ struct WatchSnapshot: Codable, Equatable {
     var mascotLevel: Int? = nil
     var streakDays: Int? = nil
     var fishCount: Int? = nil
+    // v4.0 Watch 独立端 2.0
+    var todayExpense: Double? = nil
+    /// 近 7 日每日支出（旧 → 新，最后一个是今天）
+    var recent7Days: [Double]? = nil
+    var travelName: String? = nil
+    var travelCurrency: String? = nil
+    /// 0...1.5，>1 表示超出旅行预算
+    var travelBudgetProgress: Double? = nil
 }

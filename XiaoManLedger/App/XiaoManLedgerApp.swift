@@ -3,6 +3,7 @@ import SwiftUI
 @main
 @MainActor
 struct XiaoManLedgerApp: App {
+    @UIApplicationDelegateAdaptor(SystemEntryDelegate.self) private var appDelegate
     @State private var store: LedgerStore
     @AppStorage("xm.appearance") private var appearanceRaw: String = XMAppearance.system.rawValue
 
