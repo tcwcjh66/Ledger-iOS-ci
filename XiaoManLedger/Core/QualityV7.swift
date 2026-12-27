@@ -76,7 +76,7 @@ enum QualityV7Engine {
         let invalidAmounts = data.transactions.filter { $0.amount <= 0 || !$0.amount.isFinite }.count
         let badDates = data.transactions.filter { !DateKey.isValidKey($0.date) }.count
         let orphanAccounts = data.transactions.filter { !validAccountIds.contains($0.accountId) }.count
-        let orphanCategories = data.transactions.filter { !validCategoryIds.contains($0.categoryId) }.count
+        let orphanCategories = data.transactions.filter { !validCategoryIds.contains($0.categoryId ?? "") }.count
         let invalidTotal = invalidAmounts + badDates + orphanAccounts + orphanCategories
         let payloadBytes = (try? JSONEncoder().encode(data).count) ?? 0
         let negativeBudgets = (data.categories.filter { $0.budget < 0 }.count) + (data.settings.totalBudget < 0 ? 1 : 0)

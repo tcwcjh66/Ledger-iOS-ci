@@ -76,7 +76,7 @@ enum PrivacyVaultV7 {
         var copy = data
         copy.transactions = data.transactions.map { t in
             var tx = t
-            if config.sensitiveCategoryIds.contains(tx.categoryId) {
+            if let cid = tx.categoryId, config.sensitiveCategoryIds.contains(cid) {
                 tx.note = tx.note.isEmpty ? "" : "敏感记录"
             }
             return tx
