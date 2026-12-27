@@ -21,7 +21,7 @@ final class V39RegressionTests: XCTestCase {
                date: "2026-12-27", note: "兼职工资", goalId: nil, recurringId: nil, createdAt: now)
         ]
         return LedgerData(transactions: txs, accounts: accounts, categories: cats, goals: [], recurring: [],
-                          settings: LedgerSettings(totalBudget: 2000))
+                          settings: LedgerSettings(isSample: false, totalBudget: 2000))
     }
 
     private func makeTempDir() -> URL {
