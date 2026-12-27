@@ -33,27 +33,7 @@ struct PersonalityView: View {
     }
 
     private func heroCard(_ p: SpendingPersona) -> some View {
-        let g = XMColor.funGradients[p.gradientIndex % XMColor.funGradients.count]
-        return VStack(spacing: 10) {
-            Text("我的消费人格是").font(XMFont.rounded(13, weight: .bold)).foregroundStyle(XMColor.textSecondary)
-            Text(p.emoji).font(.system(size: 74))
-                .frame(width: 120, height: 120)
-                .background(Color.white.opacity(0.55), in: Circle())
-                .overlay(Circle().strokeBorder(.white, lineWidth: 2))
-                .shadow(color: XMColor.blue.opacity(0.18), radius: 14, y: 6)
-            Text(p.title).font(XMFont.rounded(30, weight: .heavy)).foregroundStyle(XMColor.textPrimary)
-            Text(p.subtitle).font(XMFont.rounded(14.5, weight: .semibold)).foregroundStyle(XMColor.textSecondary).multilineTextAlignment(.center)
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
-                ForEach(Array(p.traits.enumerated()), id: \.offset) { pair in
-                    traitChip(pair.element, index: pair.offset, base: p.gradientIndex)
-                }
-            }
-            .padding(.top, 4)
-        }
-        .padding(18).frame(maxWidth: .infinity)
-        .background(LinearGradient(colors: [Color.white.opacity(0.88), g.opacity(0.28)], startPoint: .top, endPoint: .bottom), in: RoundedRectangle(cornerRadius: 30, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 30, style: .continuous).strokeBorder(.white.opacity(0.9), lineWidth: 1.2))
-        .shadow(color: XMColor.blue.opacity(0.16), radius: 16, y: 8)
+        PersonaHeroCard(p: p)
     }
 
     private func traitChip(_ text: String, index: Int, base: Int) -> some View {
@@ -236,5 +216,59 @@ struct PersonalityPoster: View {
             }
             .padding(26)
         }
+    }
+}
+
+private struct PersonaHeroCard: View {
+    let p: SpendingPersona
+
+    private var gradient: Color {
+        XMColor.funGradients[p.gradientIndex % XMColor.funGradients.count]
+    }
+
+    private var backgroundGradient: LinearGradient {
+        LinearGradient(colors: [Color.white.opacity(0.88), gradient.opacity(0.28)], startPoint: .top, endPoint: .bottom)
+    }
+
+    var body: some View {
+        VStack(spacing: 8) {
+            Text("我的消费人格是")
+                .font(XMFont.rounded(13, weight: .bold))
+                .foregroundStyle(XMColor.textSecondary)
+            Text(p.emoji)
+                .font(.system(size: 74))
+                .frame(width: 120, height: 120)
+                .background(Color.white.opacity(0.55), in: Circle())
+                .overlay(Circle().strokeBorder(.white, lineWidth: 2))
+            Text(p.title)
+                .font(XMFont.rounded(30, weight: .heavy))
+                .foregroundStyle(XMColor.textPrimary)
+            Text(p.subtitle)
+                .font(XMFont.rounded(14.5, weight: .semibold))
+                .foregroundStyle(XMColor.textSecondary)
+                .multilineTextAlignment(.center)
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
+                ForEach(Array(p.traits.enumerated()), id: \.offset) { pair in
+                    traitChip(text: pair.element, index: pair.offset)
+                }
+            }
+            .padding(.top, 4)
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity)
+        .background(backgroundGradient, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 30, style: .continuous).strokeBorder(.white.opacity(0.9), lineWidth: 1.2))
+        .shadow(color: XMColor.blue.opacity(0.16), radius: 16, y: 8)
+    }
+
+    private func traitChip(text: String, index: Int) -> some View {
+        let chipGradient: Color = XMColor.funGradients[(p.gradientIndex + index + 1) % XMColor.funGradients.count]
+        return Text(text)
+            .font(.system(size: 12, weight: .bold))
+            .foregroundStyle(XMColor.textPrimary.opacity(0.88))
+            .padding(.horizontal, 10)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity)
+            .background(chipGradient.opacity(0.42), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 }
