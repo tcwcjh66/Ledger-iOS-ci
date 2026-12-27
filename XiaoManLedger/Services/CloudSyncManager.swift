@@ -2,6 +2,7 @@ import Foundation
 import Combine
 import CloudKit
 import UIKit
+import Security
 
 // MARK: - v3.5 CloudKit 云同步 + 家庭共享账本
 //
@@ -36,13 +37,27 @@ final class CloudSyncManager: ObservableObject {
     @Published var familyCode: String
     @Published var familyStatus = "还没有加入共享账本"
 
-    private let container: CKContainer
-    private var privateDB: CKDatabase { container.privateCloudDatabase }
-    private var publicDB: CKDatabase { container.publicCloudDatabase }
+    private let container: CKContainer?
     private var autoTask: Task<Void, Never>?
 
+    /// 免费 Apple ID 侧载的签名不含 iCloud 容器 entitlement；
+    /// 直接创建 CKContainer 会触发 CloudKit 内部 SIGTRAP，必须在初始化前检查。
+    private static var hasCloudKitEntitlement: Bool {
+        guard let task = SecTaskCreateFromSelf(nil) else { return false }
+        let key = "com.apple.developer.icloud-container-identifiers" as CFString
+        guard let value = SecTaskCopyValueForEntitlement(task, key, nil) else { return false }
+        if let ids = value as? [String] {
+            return ids.contains(containerIdentifier)
+        }
+        return false
+    }
+
     private init() {
-        self.container = CKContainer(identifier: CloudSyncManager.containerIdentifier)
+        if CloudSyncManager.hasCloudKitEntitlement {
+            self.container = CKContainer(identifier: CloudSyncManager.containerIdentifier)
+        } else {
+            self.container = nil
+        }
         self.familyCode = UserDefaults.standard.string(forKey: CloudSyncManager.familyCodeKey) ?? ""
     }
 
@@ -50,6 +65,11 @@ final class CloudSyncManager: ObservableObject {
 
     @discardableResult
     func refreshAvailability() async -> Bool {
+        guard let container = container else {
+            iCloudAvailable = false
+            availabilityHint = "当前签名未启用 iCloud 能力（免费 Apple ID 侧载）。可继续用「附近设备合并 / 加密传输 / 自动备份」；开启 CloudKit 见 Docs/iCloud同步.md"
+            return false
+        }
         do {
             let status = try await container.accountStatus()
             switch status {
@@ -87,10 +107,11 @@ final class CloudSyncManager: ObservableObject {
     @discardableResult
     func syncNow(store: LedgerStore) async -> String {
         guard !isSyncing else { return statusText }
-        guard await refreshAvailability() else {
+        guard await refreshAvailability(), let container = container else {
             statusText = availabilityHint
             return statusText
         }
+        let privateDB = container.privateCloudDatabase
         isSyncing = true
         defer { isSyncing = false }
         do {
@@ -110,7 +131,7 @@ final class CloudSyncManager: ObservableObject {
             statusText = "同步完成\(mergeNote) · \(timeLabel(now))"
             if UserDefaults.standard.bool(forKey: Self.autoFamilyKey),
                let code = FamilyLedgerCode.normalize(familyCode) {
-                _ = await syncFamilyInternal(code: code, store: store)
+                _ = await syncFamilyInternal(code: code, store: store, container: container)
             }
             return statusText
         } catch {
@@ -123,10 +144,11 @@ final class CloudSyncManager: ObservableObject {
     @discardableResult
     func pushNow(store: LedgerStore) async -> String {
         guard !isSyncing else { return statusText }
-        guard await refreshAvailability() else {
+        guard await refreshAvailability(), let container = container else {
             statusText = availabilityHint
             return statusText
         }
+        let privateDB = container.privateCloudDatabase
         isSyncing = true
         defer { isSyncing = false }
         do {
@@ -193,7 +215,7 @@ final class CloudSyncManager: ObservableObject {
             familyStatus = "共享码格式不对：需要 6 位大写字母/数字（不含 0 O 1 I）"
             return familyStatus
         }
-        guard await refreshAvailability() else {
+        guard await refreshAvailability(), let container = container else {
             familyStatus = "云同步不可用：\(availabilityHint)"
             return familyStatus
         }
@@ -201,10 +223,11 @@ final class CloudSyncManager: ObservableObject {
         defer { isSyncing = false }
         familyCode = code
         UserDefaults.standard.set(code, forKey: Self.familyCodeKey)
-        return await syncFamilyInternal(code: code, store: store)
+        return await syncFamilyInternal(code: code, store: store, container: container)
     }
 
-    private func syncFamilyInternal(code: String, store: LedgerStore) async -> String {
+    private func syncFamilyInternal(code: String, store: LedgerStore, container: CKContainer) async -> String {
+        let publicDB = container.publicCloudDatabase
         do {
             let recID = CKRecord.ID(recordName: FamilyLedgerCode.recordName(for: code))
             var mergeNote = ""
