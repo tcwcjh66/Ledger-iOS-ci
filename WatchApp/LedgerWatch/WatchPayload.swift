@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 import WatchConnectivity
 
 // MARK: - iPhone → Watch 的轻量快照与 Watch → iPhone 的待入账队列（WatchConnectivity）
@@ -72,7 +73,7 @@ enum WatchStore {
     }
 
     static func savePending(_ items: [WatchQuickExpense]) {
-        let enc = JSONEncoder(); enc.dateDecodingStrategy = .iso8601
+        let enc = JSONEncoder(); enc.dateEncodingStrategy = .iso8601
         if let raw = try? enc.encode(items) { UserDefaults.standard.set(raw, forKey: pendingKey) }
     }
 
