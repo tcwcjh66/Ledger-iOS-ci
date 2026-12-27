@@ -177,9 +177,9 @@ enum SceneBooksV7 {
         let expenses = data.transactions.filter { $0.type == .expense && $0.goalId == nil }
         let spent = Money.round2(expenses.reduce(0) { $0 + $1.amount })
         let remaining = Money.round2(project.budget - spent)
-        let byCat = Dictionary(grouping: expenses, by: { $0.categoryId }).mapValues { $0.reduce(0) { $0 + $1.amount } }
+        let byCat = Dictionary(grouping: expenses, by: { $0.categoryId ?? "" }).mapValues { $0.reduce(0) { $0 + $1.amount } }
         let lines = byCat.map { id, amount -> SceneCategoryLineV7 in
-            SceneCategoryLineV7(id: id, name: data.categoryName(id), amount: Money.round2(amount),
+            SceneCategoryLineV7(id: id, name: id.isEmpty ? "未分类" : data.categoryName(id), amount: Money.round2(amount),
                                 ratio: spent > 0 ? amount / spent : 0)
         }.sorted { $0.amount > $1.amount }
         let top = lines.first?.name ?? "暂无支出"

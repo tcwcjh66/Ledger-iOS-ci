@@ -165,7 +165,7 @@ enum SubscriptionRadarV7 {
         let trialTxs = data.transactions.filter { tx in
             let note = tx.note
             let hasKey = note.contains("试用") || note.contains("体验") || note.contains("免费试") || note.contains("首月")
-            let days = abs(DateKey.calendar.dateComponents([.day], from: DateKey.calendar.startOfDay(for: tx.date),
+            let days = abs(DateKey.calendar.dateComponents([.day], from: DateKey.calendar.startOfDay(for: DateKey.date(from: tx.date)),
                                                            to: DateKey.calendar.startOfDay(for: now)).day ?? 99)
             return tx.type == .expense && hasKey && days <= 14
         }
@@ -173,7 +173,7 @@ enum SubscriptionRadarV7 {
             let title = tx.note.isEmpty ? "试用订阅" : tx.note
             guard !knownTitles.contains(SubscriptionDetector.normalize(title)) else { continue }
             knownTitles.insert(SubscriptionDetector.normalize(title))
-            let daysSince = DateKey.calendar.dateComponents([.day], from: DateKey.calendar.startOfDay(for: tx.date),
+            let daysSince = DateKey.calendar.dateComponents([.day], from: DateKey.calendar.startOfDay(for: DateKey.date(from: tx.date)),
                                                             to: DateKey.calendar.startOfDay(for: now)).day ?? 0
             items.append(SubscriptionRadarItemV7(id: "radar-trial-\(tx.id)", title: title, emoji: "🎁",
                                                   monthlyCost: tx.amount, annualCost: Money.round2(tx.amount * 12),
