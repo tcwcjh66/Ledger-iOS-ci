@@ -42,7 +42,16 @@ final class XiaoManUITests: XCTestCase {
     }
 
     private func tapTab(_ title: String, file: StaticString = #filePath, line: UInt = #line) {
-        let button = tabButton(title)
+        // iOS 26 的 Liquid Glass Tab Bar 会在向下滚动时自动收起（悬浮成当前页签小胶囊）。
+        // 若目标页签暂不可见，先向上滑回顶部，把 Tab Bar 展开后再点击。
+        var button = tabButton(title)
+        if !button.waitForExistence(timeout: 3) {
+            for _ in 0..<5 {
+                app.swipeDown()
+                button = tabButton(title)
+                if button.exists { break }
+            }
+        }
         XCTAssertTrue(button.waitForExistence(timeout: 10), "找不到底部页签：\(title)", file: file, line: line)
         button.tap()
     }
