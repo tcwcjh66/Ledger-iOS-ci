@@ -1,8 +1,24 @@
-# Ledger · 原生 iOS 记账 App（Xcode 工程：XiaoManLedger）· v3.8.0
+# Ledger · 原生 iOS 记账 App（Xcode 工程：XiaoManLedger）· v7.2.0
 
 「小得盈满」——原生 iPhone 记账 App。SwiftUI + SwiftData 全量重写，液态玻璃（Liquid Glass）设计语言，白 → 冰蓝渐变底板，只做 iPhone 竖屏，兼容 **iOS 18 → iOS 27**（iOS 26 / 27 自动启用系统原生 Liquid Glass 材质）。
 
-> 网页版（单文件 HTML）为同目录上一级的 `Ledger.html`（已更名换标，线上地址由交付消息提供）；本工程是它的原生继任者，业务规则、示例账本与文案 1:1 对齐。
+> 历史版本说明保留在下方；最新工程状态以本节 v7.2.0 与 `Docs/上架与TestFlight合规审计-v7.2.md` 为准。
+
+---
+
+### v7.2 新增：生态补全（Watch 表盘小组件 · 10 条按钮级 UI 自动化 · 17 项工程回归 + 1 万笔压测 · 无障碍增强）
+
+| 工程 | 落地内容 | 主要文件 |
+| --- | --- | --- |
+| Watch 表盘小组件扩展 | 新增 `LedgerWatchWidgets` watchOS App Extension target（`com.xiaoman.ledger.watchkitapp.widget`），预算环 + 今日可花两种 complication；由 `LedgerWatch` 通过 Embed Watch Extensions 嵌入，扩展使用无 WatchConnectivity 依赖的最小 `WatchSnapshot` 读取器（App Group 优先、标准 UserDefaults 回退） | `XiaoManLedger.xcodeproj/project.pbxproj`、`Config/WatchWidgetInfo.plist`、`WatchApp/LedgerWatchWidgets/`、`WatchApp/LedgerWatch/WatchPayload.swift` |
+| 按钮级 UI 自动化 10 条 | XCUITest 由 3 条扩至 10 条：记一笔并重启持久化、编辑+删除后重启、重置示例数据+一键清空、标签页切换、快速记账示例、搜索新建流水、修改月度预算、新增分类、非法备份导入校验、降低透明度开关持久化 | `XiaoManUITests/XiaoManUITests.swift` 及各 View 新增 `accessibilityIdentifier` |
+| 工程回归 + 压测 | 新增 `V72RegressionTests` 17 项：标签/搜索筛选、单遍聚合、10,000 笔压测（≤3000ms 门槛）、诊断日志封顶、债务雪球/雪崩、存钱挑战、订阅历史与年度账单、家庭 2.0、旅行外币、离线分享防篡改、AES-256-GCM 备份、自动备份轮转、本地化、Watch 快照兼容、迁移预览、报销与发布门禁 | `XiaoManTests/V72RegressionTests.swift` |
+| 无障碍与体验 | `GlassBackground` 联动系统 Reduce Transparency 与 App 内开关（降透明度时切实色白底+浅蓝描边）；按钮风格读取 Reduce Motion 取消缩放动画；图标按钮 44pt 最小热区 + 本地化 VoiceOver 标签；体验中心新增「降低透明度」开关 | `DesignSystem/Glass.swift`、`App/XiaoManLedgerApp.swift`、`Core/PerformanceV5.swift`、`Features/Hub/V5/PerformanceCenterV5View.swift` |
+| 深链与入口 | 新增 `xiaoman://search`、`xiaoman://budgetview`、`xiaoman://performance5` 三个直达深链并接入全量冒烟 | `App/RootView.swift`、`.github/workflows/ios-acceptance.yml` |
+| 续期管家增强 | `LedgerRenewal.ps1` 新增 `-VerifyOnly` 一键校验 IPA（主 App / Share / Widgets / Watch / Watch 表盘小组件）、SHA256 + UUID/版本/日期记录到 `%LOCALAPPDATA%\LedgerRenewal\history.jsonl`、安装前强校验、到期前 48 小时 Windows 通知提醒、默认下载 v7.2.0 artifact | `Tools/LedgerRenewal.ps1` |
+| 上架 / TestFlight 合规审计 | 新增可选路线审计：账号硬门槛、隐私清单/权限、App Review 规则、中国区 App 备案、TestFlight 步骤与当前阻塞项 | `Docs/上架与TestFlight合规审计-v7.2.md` |
+
+> 版本：`7.2.0 (720)`。边界：iOS 27 仅有条件化代码兼容与 iOS 26.x 模拟器回归，真机 Watch 小组件签名与展示待连接 iPhone 后实测；免费 Apple ID 不支持 TestFlight / App Store 上传，审计文档已给出切换付费账号后的完整路线。
 
 ---
 

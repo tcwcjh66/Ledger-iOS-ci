@@ -44,6 +44,7 @@ struct BudgetView: View {
                         .buttonStyle(.plain)
                         .glassCard(radius: 19, interactive: true)
                         .accessibilityLabel("编辑总预算")
+                        .accessibilityIdentifier("budget.editTotal")
                     }
 
                     MonthSwitcher(ym: $ym)

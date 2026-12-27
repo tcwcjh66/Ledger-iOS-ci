@@ -362,7 +362,7 @@ struct ProfileView: View {
                     divider
                     linkRow(icon: "chart.pie.fill", color: "#FF9F0A", title: "预算", subtitle: "月度总预算与分类预算", route: .budget)
                     divider
-                    linkRow(icon: "square.grid.2x2.fill", color: "#30B0C7", title: "分类管理", subtitle: "自定义图标、颜色与分类预算", route: .categories)
+                    linkRow(icon: "square.grid.2x2.fill", color: "#30B0C7", title: "分类管理", subtitle: "自定义图标、颜色与分类预算", route: .categories, a11yID: "profile.categories")
                     divider
                     linkRow(icon: "arrow.triangle.2.circlepath", color: "#0A7CFF", title: "周期记账", subtitle: "生活费、话费、会员自动入账", route: .recurring)
                     divider
@@ -444,6 +444,7 @@ struct ProfileView: View {
                         rowContent(icon: "square.and.arrow.down.fill", color: "#FF9F0A", title: "导入备份", subtitle: "粘贴备份文本或从文件读取", chevron: true)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("profile.importBackup")
                     divider
                     NavigationLink(value: HubDestination.backupCenterV38) {
                         rowContent(icon: "shield.checkered", color: "#30B0C7", title: "备份体检 2.0", subtitle: "审计修复 · 归档校验 · 恢复演练 · CSV 2.0", chevron: true)
@@ -537,11 +538,12 @@ struct ProfileView: View {
         Divider().overlay(XMColor.separator).padding(.leading, 52)
     }
 
-    private func linkRow(icon: String, color: String, title: String, subtitle: String, route: AppRoute) -> some View {
+    private func linkRow(icon: String, color: String, title: String, subtitle: String, route: AppRoute, a11yID: String? = nil) -> some View {
         NavigationLink(value: route) {
             rowContent(icon: icon, color: color, title: title, subtitle: subtitle, chevron: true)
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier(a11yID ?? "profile.link.\(title)")
     }
 
     private func rowContent(icon: String, color: String, title: String, subtitle: String, chevron: Bool = false, tint: Color? = nil) -> some View {
@@ -623,14 +625,16 @@ struct ImportBackupSheet: View {
                         .frame(minHeight: 200)
                         .padding(10)
                         .glassCard(radius: 20)
+                        .accessibilityIdentifier("backup.import.text")
 
                     if let errorText {
                         Text(errorText)
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(XMColor.red)
+                            .accessibilityIdentifier("backup.import.error")
                     }
 
-                    GlassPrimaryButton("从粘贴内容导入", systemImage: "square.and.arrow.down", isEnabled: !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) {
+                    GlassPrimaryButton("从粘贴内容导入", systemImage: "square.and.arrow.down", isEnabled: !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, accessibilityID: "backup.import.submit") {
                         importText()
                     }
 

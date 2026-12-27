@@ -49,6 +49,8 @@ struct LedgerSearchView: View {
             Image(systemName: "magnifyingglass").font(.system(size: 16, weight: .bold)).foregroundStyle(XMColor.blue)
             TextField("搜备注、分类、账户、金额、日期…", text: $query)
                 .font(.system(size: 15.5, weight: .medium)).foregroundStyle(XMColor.textPrimary)
+                .autocorrectionDisabled()
+                .accessibilityIdentifier("search.field")
             if !query.isEmpty {
                 Button { query = "" } label: {
                     Image(systemName: "xmark.circle.fill").foregroundStyle(XMColor.textTertiary)
@@ -144,6 +146,7 @@ struct LedgerSearchView: View {
                 Spacer()
                 if !filter.isEmpty {
                     FunPill(text: "\(list.count) 笔 · 净支出 \(Money.symbol(sum))", emoji: "🔎", index: 1)
+                        .accessibilityIdentifier("search.summary")
                 }
             }
             if !filter.isEmpty && list.isEmpty {

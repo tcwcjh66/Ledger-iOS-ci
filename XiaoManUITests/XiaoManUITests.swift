@@ -1,7 +1,7 @@
 import XCTest
 
-/// Ledger v7.1 · 按钮级真实 UI 交互测试
-/// 覆盖用户最关心的两条链路：记一笔保存 + 重启持久化；示例数据重置 + 一键清空 + 重启保持空白。
+/// Ledger v7.2 · 按钮级真实 UI 交互测试
+/// 覆盖：记一笔/编辑删除/重置清空/页签切换/一句话记账/搜索/预算/分类/备份校验/无障碍开关。
 final class XiaoManUITests: XCTestCase {
 
     private var app: XCUIApplication!
@@ -17,7 +17,7 @@ final class XiaoManUITests: XCTestCase {
 
     // MARK: - Helpers
 
-    private func launch(reset: Bool) -> XCUIApplication {
+    private func launch(reset: Bool, route: String? = nil) -> XCUIApplication {
         let application = XCUIApplication()
         application.launchArguments = [
             "-xm.didOnboarding", "YES",
@@ -27,12 +27,20 @@ final class XiaoManUITests: XCTestCase {
         if reset {
             application.launchEnvironment["LEDGER_UI_TEST_RESET"] = "1"
         }
+        if let route {
+            // Debug 专用深链环境变量：Route 延迟 0.8s 打开，用于直达二级页面做交互验证
+            application.launchEnvironment["LEDGER_SMOKE_ROUTE"] = "xiaoman://\(route)"
+        }
         application.launch()
         return application
     }
 
     private func element(_ identifier: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: identifier).firstMatch
+    }
+
+    private func element(prefix: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", prefix)).firstMatch
     }
 
     private func tabButton(_ title: String) -> XCUIElement {
@@ -80,8 +88,38 @@ final class XiaoManUITests: XCTestCase {
         return label
     }
 
+    private func waitForLabel(_ target: XCUIElement, contains text: String, timeout: TimeInterval = 15, file: StaticString = #filePath, line: UInt = #line) {
+        let deadline = Date().addingTimeInterval(timeout)
+        var last = "<不存在>"
+        while Date() < deadline {
+            if target.exists {
+                last = target.label
+                if target.label.contains(text) { return }
+            }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.4))
+        }
+        XCTFail("元素文案应包含「\(text)」，实际：\(last)", file: file, line: line)
+    }
+
+    private func labelContaining(_ text: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
+    }
+
+    private func waitForToggleValue(_ target: XCUIElement, equals expected: String, timeout: TimeInterval = 8, file: StaticString = #filePath, line: UInt = #line) {
+        let deadline = Date().addingTimeInterval(timeout)
+        var last = "<不存在>"
+        while Date() < deadline {
+            if target.exists {
+                last = (target.value as? String) ?? ""
+                if last == expected { return }
+            }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.3))
+        }
+        XCTFail("开关状态应为 \(expected)，实际：\(last)", file: file, line: line)
+    }
+
     private func scrollToHittable(_ target: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        let maxSwipes = 12
+        let maxSwipes = 14
         for _ in 0..<maxSwipes {
             if target.exists {
                 let frame = target.frame
@@ -101,7 +139,20 @@ final class XiaoManUITests: XCTestCase {
         add(attachment)
     }
 
-    // MARK: - 记一笔 → 首页金额变化 → 杀掉重启仍保留
+    private func addExpense(keys: [String], expected: String, file: StaticString = #filePath, line: UInt = #line) {
+        tapTab("记一笔")
+        for key in keys {
+            let keyButton = element("add.key.\(key)")
+            XCTAssertTrue(keyButton.waitForExistence(timeout: 8), "找不到数字键 \(key)", file: file, line: line)
+            keyButton.tap()
+        }
+        let saveButton = element("add.save")
+        XCTAssertTrue(saveButton.waitForExistence(timeout: 5), "找不到保存按钮", file: file, line: line)
+        saveButton.tap()
+        waitForExpenseLabel(expected, file: file, line: line)
+    }
+
+    // MARK: 1. 记一笔 → 首页金额变化 → 杀掉重启仍保留
 
     func testAddExpenseThenPersistsAcrossRelaunch() {
         app = launch(reset: true)
@@ -136,7 +187,38 @@ final class XiaoManUITests: XCTestCase {
         attachScreenshot("重启后-仍为125")
     }
 
-    // MARK: - 重置示例数据 → 首页金额非 0 → 一键清空 → 首页归零 → 重启仍为空白
+    // MARK: 2. 编辑账单 → 删除 → 重启仍归零
+
+    func testEditAndDeleteExpenseThenPersists() {
+        app = launch(reset: true)
+        waitForExpenseLabel("本月支出 ¥0.00")
+        addExpense(keys: ["6", "6"], expected: "本月支出 ¥66.00")
+
+        tapTab("账单")
+        let row = element(prefix: "bill.tx.")
+        XCTAssertTrue(row.waitForExistence(timeout: 10), "账单页没有可点击的流水行")
+        row.tap()
+
+        let deleteButton = element("add.delete")
+        XCTAssertTrue(deleteButton.waitForExistence(timeout: 8), "点击账单后未进入编辑面板")
+        attachScreenshot("编辑账单-删除前")
+        deleteButton.tap()
+
+        let confirmDelete = app.buttons["删除"]
+        XCTAssertTrue(confirmDelete.waitForExistence(timeout: 6), "未弹出删除确认")
+        confirmDelete.tap()
+        XCTAssertFalse(deleteButton.waitForExistence(timeout: 5), "删除后编辑面板未关闭")
+
+        tapTab("首页")
+        waitForExpenseLabel("本月支出 ¥0.00")
+        attachScreenshot("删除账单后-首页归零")
+
+        app.terminate()
+        app = launch(reset: false)
+        waitForExpenseLabel("本月支出 ¥0.00")
+    }
+
+    // MARK: 3. 重置示例数据 → 首页金额非 0 → 一键清空 → 首页归零 → 重启仍为空白
 
     func testResetSampleThenClearAllPersists() {
         app = launch(reset: true)
@@ -191,7 +273,7 @@ final class XiaoManUITests: XCTestCase {
         attachScreenshot("重启后-仍为空白账本")
     }
 
-    // MARK: - 四个主页面真实点击切换，不闪退
+    // MARK: 4. 四个主页面真实点击切换，不闪退
 
     func testMainTabsSwitchWithoutCrash() {
         app = launch(reset: true)
@@ -202,5 +284,177 @@ final class XiaoManUITests: XCTestCase {
             XCTAssertTrue(app.state == .runningForeground, "切换到 \(title) 后 App 不在前台")
         }
         XCTAssertTrue(element("home.monthExpense").waitForExistence(timeout: 5), "回到首页失败")
+    }
+
+    // MARK: 5. 一句话记账：点示例 → 确认入账 → 重启仍保留
+
+    func testQuickAddWithExampleThenPersists() {
+        app = launch(reset: true, route: "quick")
+
+        let field = element("quick.field")
+        XCTAssertTrue(field.waitForExistence(timeout: 20), "一句话记账面板没有打开")
+        let example = element("quick.example.0")
+        XCTAssertTrue(example.waitForExistence(timeout: 5), "找不到示例短句")
+        example.tap()
+
+        let previewAmount = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "25.00")).firstMatch
+        XCTAssertTrue(previewAmount.waitForExistence(timeout: 8), "一句话记账未解析出 25.00 预览")
+        attachScreenshot("一句话记账-解析预览")
+
+        let confirm = element("quick.confirm")
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5), "找不到确认记账按钮")
+        if !confirm.isHittable { scrollToHittable(confirm) }
+        confirm.tap()
+
+        waitForExpenseLabel("本月支出 ¥25.00")
+        attachScreenshot("一句话记账-入账后")
+
+        app.terminate()
+        app = launch(reset: false)
+        waitForExpenseLabel("本月支出 ¥25.00")
+    }
+
+    // MARK: 6. 记一笔 777.77 → 全局搜索金额 → 唯一结果
+
+    func testSearchCreatedExpenseByAmount() {
+        app = launch(reset: true)
+        waitForExpenseLabel("本月支出 ¥0.00")
+        addExpense(keys: ["7", "7", "7", ".", "7", "7"], expected: "本月支出 ¥777.77")
+
+        app.terminate()
+        app = launch(reset: false, route: "search")
+
+        let field = element("search.field")
+        XCTAssertTrue(field.waitForExistence(timeout: 20), "标签与搜索面板没有打开")
+        field.tap()
+        field.typeText("777.77")
+
+        let summary = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "净支出 ¥777.77")).firstMatch
+        XCTAssertTrue(summary.waitForExistence(timeout: 10), "搜索结果没有显示净支出 ¥777.77")
+        XCTAssertTrue(summary.label.contains("1 笔"), "搜索结果应只有 1 笔，实际：\(summary.label)")
+        attachScreenshot("搜索777.77-唯一结果")
+    }
+
+    // MARK: 7. 预算：编辑总预算 → 保存 → 重启仍保留
+
+    func testEditTotalBudgetThenPersists() {
+        app = launch(reset: true, route: "budgetview")
+
+        let edit = element("budget.editTotal")
+        XCTAssertTrue(edit.waitForExistence(timeout: 20), "预算页面没有打开")
+        edit.tap()
+
+        let alert = app.alerts["月度总预算"]
+        XCTAssertTrue(alert.waitForExistence(timeout: 6), "未弹出总预算编辑框")
+        let field = alert.textFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 4), "预算输入框不存在")
+        field.tap()
+        let existing = (field.value as? String) ?? ""
+        if existing == "金额（元）" || existing.isEmpty {
+            field.typeText("2500")
+        } else {
+            // 默认预算为 2000，先清空旧值再输入 2500，避免拼成 20002500
+            let deletes = String(repeating: XCUIKeyboardKey.delete.rawValue, count: existing.count + 2)
+            field.typeText(deletes + "2500")
+        }
+        alert.buttons["保存"].tap()
+
+        let budgetText = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@ OR label CONTAINS %@", "2,500", "2500")).firstMatch
+        XCTAssertTrue(budgetText.waitForExistence(timeout: 8), "保存后页面未显示 2500 预算")
+        attachScreenshot("预算-设为2500")
+
+        app.terminate()
+        app = launch(reset: false, route: "budgetview")
+        XCTAssertTrue(element("budget.editTotal").waitForExistence(timeout: 20), "重启后预算页面没有打开")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@ OR label CONTAINS %@", "2,500", "2500")).firstMatch.waitForExistence(timeout: 8),
+                      "重启后预算 2500 没有保留")
+    }
+
+    // MARK: 8. 分类管理：新增自定义分类 → 重启仍保留
+
+    func testAddCategoryThenPersists() {
+        app = launch(reset: true)
+        waitForExpenseLabel("本月支出 ¥0.00")
+
+        tapTab("我的")
+        let categoriesLink = element("profile.categories")
+        scrollToHittable(categoriesLink)
+        categoriesLink.tap()
+
+        let addButton = element("categories.add")
+        XCTAssertTrue(addButton.waitForExistence(timeout: 10), "分类管理页没有打开")
+        addButton.tap()
+
+        let nameField = element("category.name")
+        XCTAssertTrue(nameField.waitForExistence(timeout: 8), "添加分类面板没有打开")
+        nameField.tap()
+        nameField.typeText("CoffeeTest\n")
+
+        let save = element("category.save")
+        XCTAssertTrue(save.waitForExistence(timeout: 5), "找不到保存分类按钮")
+        if !save.isHittable { scrollToHittable(save) }
+        save.tap()
+
+        XCTAssertTrue(labelContaining("CoffeeTest").waitForExistence(timeout: 10), "新增分类 CoffeeTest 未出现在列表")
+        attachScreenshot("新增分类-CoffeeTest")
+
+        app.terminate()
+        app = launch(reset: false)
+        waitForExpenseLabel("本月支出 ¥0.00")
+        tapTab("我的")
+        let categoriesLink2 = element("profile.categories")
+        scrollToHittable(categoriesLink2)
+        categoriesLink2.tap()
+        XCTAssertTrue(labelContaining("CoffeeTest").waitForExistence(timeout: 10), "重启后新增分类丢失")
+    }
+
+    // MARK: 9. 导入备份：非法内容被拒绝且不崩溃、不破坏现有账本
+
+    func testImportBackupRejectsInvalidContent() {
+        app = launch(reset: true)
+        waitForExpenseLabel("本月支出 ¥0.00")
+
+        tapTab("我的")
+        let importButton = element("profile.importBackup")
+        scrollToHittable(importButton)
+        importButton.tap()
+
+        let editor = element("backup.import.text")
+        XCTAssertTrue(editor.waitForExistence(timeout: 10), "导入备份面板没有打开")
+        editor.tap()
+        editor.typeText("not-a-valid-backup")
+
+        let submit = element("backup.import.submit")
+        XCTAssertTrue(submit.waitForExistence(timeout: 5), "找不到从粘贴内容导入按钮")
+        if !submit.isHittable { scrollToHittable(submit) }
+        submit.tap()
+
+        XCTAssertTrue(element("backup.import.error").waitForExistence(timeout: 10), "非法备份没有显示错误提示")
+        XCTAssertTrue(editor.exists, "非法备份不应关闭导入面板")
+        XCTAssertTrue(app.state == .runningForeground, "导入非法备份后 App 不在前台")
+        attachScreenshot("导入备份-非法内容被拒绝")
+    }
+
+    // MARK: 10. 无障碍：降低透明度开关真实切换并持久化
+
+    func testReduceTransparencyTogglePersists() {
+        app = launch(reset: true, route: "performance5")
+
+        let toggle = element("perf.a11y.reduceTransparency")
+        XCTAssertTrue(toggle.waitForExistence(timeout: 20), "性能与体验页面没有打开")
+        if !toggle.isHittable { scrollToHittable(toggle) }
+        let before = (toggle.value as? String) ?? ""
+        XCTAssertEqual(before, "0", "降低透明度默认应关闭，实际：\(before)")
+
+        toggle.tap()
+        waitForToggleValue(toggle, equals: "1", timeout: 6)
+        attachScreenshot("无障碍-降低透明度已开启")
+
+        app.terminate()
+        app = launch(reset: false, route: "performance5")
+        let toggle2 = element("perf.a11y.reduceTransparency")
+        XCTAssertTrue(toggle2.waitForExistence(timeout: 20), "重启后性能与体验页面没有打开")
+        if !toggle2.isHittable { scrollToHittable(toggle2) }
+        XCTAssertEqual((toggle2.value as? String) ?? "", "1", "重启后降低透明度开关状态丢失")
     }
 }

@@ -24,11 +24,11 @@ enum AppUpdateChecker {
     static let actionsURLString = "https://github.com/tcwcjh66/Ledger-iOS/actions"
 
     static var currentVersion: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "7.1.0"
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "7.2.0"
     }
 
     static var currentBuild: Int {
-        Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "710") ?? 710
+        Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "720") ?? 720
     }
 
     static var currentBuildText: String { "\(currentBuild)" }
@@ -64,6 +64,13 @@ enum AppUpdateChecker {
     }
 
     static let changelog: [ChangelogEntry] = [
+        ChangelogEntry(version: "7.2.0", title: "生态补全 · Watch 小组件与无障碍", date: "2026-12-28", items: [
+            "新增 Apple Watch 表盘小组件扩展（LedgerWatchWidgets）：预算环与今日可花 complication，随 Watch 自动安装",
+            "按钮级 XCUITest 从 3 条扩到 10 条：记一笔/重启持久化、编辑删除、重置示例、一键清空、快速记账、搜索、预算、分类、导入校验、降低透明度",
+            "新增 17 项 v7.2 工程回归测试与 10,000 笔聚合压测，覆盖标签搜索、债务策略、存钱挑战、订阅智库、家庭 2.0、旅行外币、离线分享、AES 备份、迁移预览与发布门禁",
+            "无障碍增强：降低透明度开关联动系统 Reduce Transparency、Reduce Motion 关闭缩放动画、44pt 最小点击热区、图标按钮本地化读屏标签",
+            "新深链 search / budgetview / performance5；版本升级至 7.2.0 (720)，继续兼容 iOS 18–27 与 Liquid Glass"
+        ]),
         ChangelogEntry(version: "7.1.0", title: "质量完善 · UI 自动化与 Watch 合体", date: "2026-12-27", items: [
             "新增 XCUITest 按钮级真实交互：数字键盘记一笔、保存后首页金额更新、杀进程重启仍保留",
             "重置示例数据 / 清空全部数据全链路 UI 自动化，清空后重启仍为空白账本",

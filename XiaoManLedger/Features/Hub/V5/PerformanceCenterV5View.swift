@@ -6,6 +6,7 @@ struct PerformanceCenterV5View: View {
     @Environment(LedgerStore.self) private var store
     @AppStorage("xm.a11y.reduceMotion") private var reduceMotion = false
     @AppStorage("xm.a11y.largeText") private var largeText = false
+    @AppStorage("xm.a11y.reduceTransparency") private var reduceTransparency = false
     @State private var currentBench: PerformanceBenchmarkV5?
     @State private var stressBench: PerformanceBenchmarkV5?
     @State private var events: [DiagnosticEventV5] = []
@@ -125,6 +126,7 @@ struct PerformanceCenterV5View: View {
                 }
             }
             .tint(XMColor.blue)
+            .accessibilityIdentifier("perf.a11y.reduceMotion")
             Toggle(isOn: $largeText) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("大字模式").font(XMFont.rounded(14, weight: .semibold)).foregroundStyle(XMColor.textPrimary)
@@ -132,6 +134,15 @@ struct PerformanceCenterV5View: View {
                 }
             }
             .tint(XMColor.blue)
+            .accessibilityIdentifier("perf.a11y.largeText")
+            Toggle(isOn: $reduceTransparency) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("降低透明度").font(XMFont.rounded(14, weight: .semibold)).foregroundStyle(XMColor.textPrimary)
+                    Text("液态玻璃卡片改用实色白底，文字对比更清晰").font(.system(size: 11.5, weight: .medium)).foregroundStyle(XMColor.textSecondary)
+                }
+            }
+            .tint(XMColor.blue)
+            .accessibilityIdentifier("perf.a11y.reduceTransparency")
             HStack(spacing: 8) {
                 tag("深色模式已适配", "moon.fill", XMColor.indigo)
                 tag("动态字体 1.28x", "textformat.size", XMColor.teal)

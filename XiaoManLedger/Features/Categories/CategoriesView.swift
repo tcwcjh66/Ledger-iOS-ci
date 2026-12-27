@@ -28,6 +28,7 @@ struct CategoriesView: View {
                         .buttonStyle(.plain)
                         .glassCard(radius: 19, interactive: true)
                         .accessibilityLabel("添加分类")
+                        .accessibilityIdentifier("categories.add")
                     }
 
                     GlassSegmented(options: [(CategoryKind.expense, "支出分类"), (CategoryKind.income, "收入分类")], selection: $kind)
@@ -120,6 +121,7 @@ struct CategoryEditorSheet: View {
     @State private var budgetText = ""
     @State private var showDeleteConfirm = false
     @State private var loaded = false
+    @FocusState private var nameFocused: Bool
 
     private let emojis = ["🍜", "🍔", "🧋", "☕", "🍎", "🍰", "🛒", "🛍️", "👕", "👟", "💄", "🚌", "🚗", "⛽", "🚲",
                           "🏠", "💡", "🛋️", "🧴", "🧹", "💊", "📚", "✏️", "🎮", "🎬", "🎤", "🎧", "📱", "💻", "🎁",
@@ -146,6 +148,10 @@ struct CategoryEditorSheet: View {
                         TextField("分类名称，如：夜宵", text: $name)
                             .font(XMFont.rounded(17, weight: .semibold))
                             .foregroundStyle(XMColor.textPrimary)
+                            .focused($nameFocused)
+                            .submitLabel(.done)
+                            .onSubmit { nameFocused = false }
+                            .accessibilityIdentifier("category.name")
                     }
                     .padding(14)
                     .glassCard(radius: 22)
@@ -224,7 +230,8 @@ struct CategoryEditorSheet: View {
                     }
 
                     GlassPrimaryButton(editing == nil ? "添加分类" : "保存修改", systemImage: "checkmark",
-                                       isEnabled: !name.trimmingCharacters(in: .whitespaces).isEmpty) {
+                                       isEnabled: !name.trimmingCharacters(in: .whitespaces).isEmpty,
+                                       accessibilityID: "category.save") {
                         save()
                     }
 

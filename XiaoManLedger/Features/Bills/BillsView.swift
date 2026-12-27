@@ -177,6 +177,7 @@ struct BillsView: View {
                                 }
                                 .buttonStyle(.plain)
                                 .disabled(tx.goalId != nil)
+                                .accessibilityIdentifier("bill.tx.\(tx.id)")
                                 if index < group.txs.count - 1 {
                                     Divider().overlay(XMColor.separator)
                                 }

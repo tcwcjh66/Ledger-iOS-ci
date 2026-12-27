@@ -115,7 +115,7 @@ jobs:
             "family3:family3" "system4:system4" "themes2:themes2" "security4:security4" "release3:release3"
             "reconcile7:reconcile7" "ai4:ai4" "invoice7:invoice7" "forecast7:forecast7" "radar7:radar7"
             "scenes7:scenes7" "freedom7:freedom7" "watch7:watch7" "quality7:quality7" "vault7:vault7"
-            "story7:story7" "class7:class7"
+            "story7:story7" "class7:class7" "search:search" "budgetview:budgetview" "performance5:performance5"
           )
           passed=0
           for item in "${routes[@]}"; do
@@ -151,7 +151,7 @@ jobs:
             -derivedDataPath build/WatchDerivedData \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/watch.log
 
-      - name: Build unsigned IPA (v7.1)
+      - name: Build unsigned IPA (v7.2)
         run: |
           set -o pipefail
           bash Scripts/build_unsigned_ipa.sh
@@ -169,6 +169,18 @@ jobs:
           unzip -l "$IPA" | grep -q "Watch/LedgerWatch.app/LedgerWatch"
           unzip -l "$IPA" | grep -q "Watch/LedgerWatch.app/Info.plist"
           echo "Watch companion app embedded OK"
+          unzip -l "$IPA" | grep -q "Watch/LedgerWatch.app/PlugIns/LedgerWatchWidgets.appex/LedgerWatchWidgets"
+          echo "Watch Widgets extension embedded OK"
+          unzip -p "$IPA" "Payload/XiaoManLedger.app/Watch/LedgerWatch.app/PlugIns/LedgerWatchWidgets.appex/Info.plist" > build/watch_widget_info.plist
+          python3 - <<'PY'
+          import plistlib
+          ww = plistlib.load(open('build/watch_widget_info.plist', 'rb'))
+          assert ww.get('CFBundleIdentifier') == 'com.xiaoman.ledger.watchkitapp.widget', ww.get('CFBundleIdentifier')
+          assert ww.get('CFBundleShortVersionString') == '7.2.0', ww.get('CFBundleShortVersionString')
+          ext = ww.get('NSExtension') or {}
+          assert ext.get('NSExtensionPointIdentifier') == 'com.apple.widgetkit-extension', ext
+          print('Watch Widget Info.plist OK:', ww.get('CFBundleIdentifier'), ext.get('NSExtensionPointIdentifier'))
+          PY
           unzip -p "$IPA" "Payload/XiaoManLedger.app/Watch/LedgerWatch.app/Info.plist" > build/watch_info.plist
           python3 - <<'PY'
           import plistlib
@@ -182,8 +194,8 @@ jobs:
           python3 - <<'PY'
           import plistlib
           p = plistlib.load(open('build/app_info.plist', 'rb'))
-          assert p.get('CFBundleShortVersionString') == '7.1.0', p.get('CFBundleShortVersionString')
-          assert str(p.get('CFBundleVersion')) == '710', p.get('CFBundleVersion')
+          assert p.get('CFBundleShortVersionString') == '7.2.0', p.get('CFBundleShortVersionString')
+          assert str(p.get('CFBundleVersion')) == '720', p.get('CFBundleVersion')
           print('App version OK:', p.get('CFBundleShortVersionString'), p.get('CFBundleVersion'))
           PY
           shasum -a 256 "$IPA"
@@ -191,7 +203,7 @@ jobs:
       - name: Upload unsigned IPA
         uses: actions/upload-artifact@v4
         with:
-          name: Ledger-iOS-v7.1-unsigned-ipa
+          name: Ledger-iOS-v7.2-unsigned-ipa
           path: build/Ledger-iOS-v*-unsigned.ipa
           if-no-files-found: error
           retention-days: 14
@@ -200,7 +212,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Ledger-v7.1-full-test-evidence
+          name: Ledger-v7.2-full-test-evidence
           path: |
             build/test.log
             build/uitest.log

@@ -27,7 +27,7 @@ struct QuickAddSheet: View {
                     voiceBar
                     examplesRow
                     if !trimmed.isEmpty { previewCard }
-                    GlassPrimaryButton("确认记账", systemImage: "checkmark", isEnabled: parsed.isValid) {
+                    GlassPrimaryButton("确认记账", systemImage: "checkmark", isEnabled: parsed.isValid, accessibilityID: "quick.confirm") {
                         confirm()
                     }
                     .padding(.top, 2)
@@ -104,17 +104,18 @@ struct QuickAddSheet: View {
             .focused($focused)
             .padding(16)
             .glassCard(radius: 22)
+            .accessibilityIdentifier("quick.field")
             .onSubmit(confirm)
     }
 
     private var examplesRow: some View {
         ScrollView(.horizontal) {
             HStack(spacing: 8) {
-                ForEach(examples, id: \.self) { ex in
+                ForEach(Array(examples.enumerated()), id: \.offset) { pair in
                     Button {
-                        text = ex
+                        text = pair.element
                     } label: {
-                        Text(ex)
+                        Text(pair.element)
                             .font(XMFont.rounded(13, weight: .medium))
                             .foregroundStyle(XMColor.blue)
                             .padding(.horizontal, 12)
@@ -122,6 +123,7 @@ struct QuickAddSheet: View {
                             .glassCard(radius: 16, interactive: true)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("quick.example.\(pair.offset)")
                 }
             }
             .padding(.vertical, 2)

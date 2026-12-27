@@ -508,14 +508,14 @@ final class V70RegressionTests: XCTestCase {
     // MARK: 12. 发布与质量 7.0 门禁
 
     func testV70ReleaseGateAndCoverage() {
-        XCTAssertEqual(ReleaseQualityV7.version, "7.1.0")
-        XCTAssertEqual(ReleaseQualityV7.build, 710)
+        XCTAssertEqual(ReleaseQualityV7.version, "7.2.0")
+        XCTAssertEqual(ReleaseQualityV7.build, 720)
         XCTAssertEqual(ReleaseQualityV7.features.count, 12)
-        XCTAssertEqual(ReleaseQualityV7.testCoverage.reduce(0) { $0 + $1.count }, 113)
-        XCTAssertEqual(ReleaseQualityV7.testCoverage.last?.name, "v7.1 UI 交互")
-        XCTAssertEqual(ReleaseQualityV7.testCoverage.last?.count, 3)
-        XCTAssertEqual(ReleaseQualityV7.qaChecklist.count, 12)
-        XCTAssertTrue(ReleaseQualityV7.changelog.first?.contains("7.1.0") ?? false)
+        XCTAssertEqual(ReleaseQualityV7.testCoverage.reduce(0) { $0 + $1.count }, 140)
+        XCTAssertEqual(ReleaseQualityV7.testCoverage.last?.name, "v7.2 UI 交互")
+        XCTAssertEqual(ReleaseQualityV7.testCoverage.last?.count, 10)
+        XCTAssertEqual(ReleaseQualityV7.qaChecklist.count, 15)
+        XCTAssertTrue(ReleaseQualityV7.changelog.first?.contains("7.2.0") ?? false)
 
         let data = makeData(txs: [tx("t1", 18, DateKey.todayKey(now: fixedNow), note: "咖啡")])
         let gates = ReleaseQualityV7.gates(data: data, backupsCount: 1, settings: data.settings, privacyEnabled: true, stabilityPassed: true, now: fixedNow)

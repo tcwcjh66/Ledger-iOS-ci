@@ -6,6 +6,7 @@ enum PerformanceSettingsKeys {
     static let reduceMotion = "xm.a11y.reduceMotion"
     static let largeText = "xm.a11y.largeText"
     static let boldText = "xm.a11y.boldText"
+    static let reduceTransparency = "xm.a11y.reduceTransparency"
 }
 
 struct LedgerAggregateV5: Equatable, Sendable {

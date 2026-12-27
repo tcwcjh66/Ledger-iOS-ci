@@ -6,26 +6,42 @@ import SwiftUI
 // 自动获得系统级折射、高光、按压形变与新特 Multitasking 适配；
 // iOS 18–25：自动回退到 ultraThinMaterial + 白色高光描边 + 蓝色柔影，视觉语言保持一致。
 
+// MARK: - 无障碍环境：App 内「降低透明度」开关（同时尊重系统设置）
+
+private struct XMReduceTransparencyKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    var xmReduceTransparency: Bool {
+        get { self[XMReduceTransparencyKey.self] }
+        set { self[XMReduceTransparencyKey.self] = newValue }
+    }
+}
+
 struct GlassBackground: ViewModifier {
+    @Environment(\.xmReduceTransparency) private var appReduceTransparency
+    @Environment(\.accessibilityReduceTransparency) private var systemReduceTransparency
     var radius: CGFloat = 26
     var tint: Color?
     var interactive: Bool = false
 
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
-        if #available(iOS 26.0, *) {
+        let solid = appReduceTransparency || systemReduceTransparency
+        if #available(iOS 26.0, *), !solid {
             content.glassEffect(glass, in: shape)
         } else {
             content.background {
                 shape
-                    .fill(.ultraThinMaterial)
+                    .fill(solid ? AnyShapeStyle(Color(hex: 0xFFFFFF).opacity(0.96)) : AnyShapeStyle(.ultraThinMaterial))
                     .overlay {
                         shape.fill(LinearGradient(
-                            colors: [Color.white.opacity(0.55), Color.white.opacity(0.10)],
+                            colors: [Color.white.opacity(solid ? 0.35 : 0.55), Color.white.opacity(solid ? 0.0 : 0.10)],
                             startPoint: .topLeading, endPoint: .bottomTrailing))
                     }
-                    .overlay { shape.strokeBorder(Color.white.opacity(0.62), lineWidth: 0.8) }
-                    .shadow(color: Color(hex: 0x3EA5FF).opacity(0.10), radius: 18, x: 0, y: 8)
+                    .overlay { shape.strokeBorder(solid ? Color(hex: 0xC9E2FF).opacity(0.9) : Color.white.opacity(0.62), lineWidth: 0.8) }
+                    .shadow(color: Color(hex: 0x3EA5FF).opacity(solid ? 0.05 : 0.10), radius: solid ? 4 : 18, x: 0, y: solid ? 2 : 8)
             }
         }
     }
@@ -159,6 +175,8 @@ struct GlassPrimaryButton: View {
 
 struct FallbackProminentButtonStyle: ButtonStyle {
     var tint: Color
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .foregroundStyle(.white)
@@ -169,7 +187,7 @@ struct FallbackProminentButtonStyle: ButtonStyle {
             .overlay { Capsule().strokeBorder(Color.white.opacity(0.35), lineWidth: 0.8) }
             .shadow(color: tint.opacity(0.35), radius: 12, x: 0, y: 6)
             .opacity(configuration.isPressed ? 0.85 : 1)
-            .scaleEffect(configuration.isPressed ? 0.98 : 1)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.98 : 1)
     }
 }
 
@@ -212,12 +230,15 @@ struct GlassSecondaryButton: View {
 
 struct FallbackGlassButtonStyle: ButtonStyle {
     var tint: Color
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .foregroundStyle(tint)
             .background(.ultraThinMaterial, in: Capsule())
             .overlay { Capsule().strokeBorder(Color.white.opacity(0.6), lineWidth: 0.8) }
             .opacity(configuration.isPressed ? 0.75 : 1)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.97 : 1)
     }
 }
 
@@ -226,29 +247,46 @@ struct GlassIconButton: View {
     let systemImage: String
     var size: CGFloat = 40
     var tint: Color = XMColor.textPrimary
+    var a11yLabel: String? = nil
     let action: () -> Void
+
+    private var localizedLabel: String {
+        if let a11yLabel, !a11yLabel.isEmpty { return a11yLabel }
+        switch systemImage {
+        case "xmark": return "关闭"
+        case "chevron.left", "arrow.left": return "返回"
+        case "plus": return "添加"
+        case "checkmark": return "确认"
+        case "pencil": return "编辑"
+        case "trash": return "删除"
+        case "magnifyingglass": return "搜索"
+        default: return "按钮"
+        }
+    }
 
     var body: some View {
         Button(action: action) {
             Image(systemName: systemImage)
                 .font(.system(size: size * 0.42, weight: .semibold))
                 .foregroundStyle(tint)
-                .frame(width: size, height: size)
+                .frame(width: max(44, size), height: max(44, size))
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)
-        .glassCard(radius: size / 2, interactive: true)
-        .accessibilityLabel(Text(systemImage))
+        .glassCard(radius: max(44, size) / 2, interactive: true)
+        .accessibilityLabel(Text(localizedLabel))
     }
 }
 
-/// 可点击的玻璃卡片（带按压缩放）
+/// 可点击的玻璃卡片（带按压缩放；减弱动态效果时取消缩放）
 struct PressableGlassStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var radius: CGFloat = 26
+
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.975 : 1)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.975 : 1)
             .opacity(configuration.isPressed ? 0.92 : 1)
-            .animation(.snappy(duration: 0.2), value: configuration.isPressed)
+            .animation(reduceMotion ? nil : .snappy(duration: 0.2), value: configuration.isPressed)
     }
 }

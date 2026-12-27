@@ -429,6 +429,7 @@ struct AddTransactionSheet: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("删除这笔账单")
+                .accessibilityIdentifier("add.delete")
             }
             GlassPrimaryButton(isEditing ? "保存修改" : "保存", systemImage: "checkmark",
                                tint: draft.type == .income ? XMColor.green : XMColor.blue,

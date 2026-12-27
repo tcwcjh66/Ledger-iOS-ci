@@ -19,10 +19,10 @@ struct ReleaseGateV7: Identifiable, Equatable, Sendable {
 }
 
 enum ReleaseQualityV7 {
-    static let version = "7.1.0"
-    static let build = 710
-    static let releaseTitle = "AI 原生 · 长期可用"
-    static let releaseDate = "2026-12-27"
+    static let version = "7.2.0"
+    static let build = 720
+    static let releaseTitle = "生态补全 · Watch 小组件与无障碍"
+    static let releaseDate = "2026-12-28"
 
     static let features: [ReleaseFeatureV7] = [
         ReleaseFeatureV7(id: "reconcile", index: 1, emoji: "🔍", title: "对账中心 2.0", subtitle: "微信 / 支付宝 / 银行卡账单解析、自动去重、退款冲销、转账识别、缺失补录"),
@@ -45,7 +45,9 @@ enum ReleaseQualityV7 {
         ("v5.0 回归", 20),
         ("v6.0 回归", 24),
         ("v7.0 回归", 24),
-        ("v7.1 UI 交互", 3)
+        ("v7.1 UI 交互", 3),
+        ("v7.2 工程回归", 17),
+        ("v7.2 UI 交互", 10)
     ]
 
     static var totalAutomationTests: Int { testCoverage.reduce(0) { $0 + $1.count } }
@@ -62,7 +64,10 @@ enum ReleaseQualityV7 {
         "v7 十二个中心可从趣味中心与深链进入，无白屏",
         "隐私保险箱开启后敏感备注自动脱敏，导出带水印",
         "财务小课堂每日一题答对后进度与连续打卡增长",
-        "CI 全绿并产出 v7.1.0 未签名 IPA（含 Watch 伴侣 App）"
+        "Apple Watch 表盘小组件（预算环 + 今日可花）随 Watch App 嵌入安装包",
+        "10 条按钮级 XCUITest（记一笔 / 编辑删除 / 重置清空 / 标签页 / 快速记账 / 搜索 / 预算 / 分类 / 导入校验 / 降低透明度）全绿",
+        "10,000 笔压力测试聚合耗时低于 3000ms，降低透明度开启后玻璃卡片退化为实色不遮挡内容",
+        "CI 全绿并产出 v7.2.0 未签名 IPA（含 Watch 伴侣 App 与 Watch Widgets 扩展）"
     ]
 
     static func gates(data: LedgerData, backupsCount: Int, settings: LedgerSettings, privacyEnabled: Bool = false,
@@ -91,6 +96,12 @@ enum ReleaseQualityV7 {
     }
 
     static let changelog: [String] = [
+        "v7.2.0 · 生态补全 · Watch 小组件与无障碍",
+        "新增 LedgerWatchWidgets 表盘小组件扩展：预算环与今日可花两种 complication，随 Watch App 自动嵌入",
+        "重写 10 条按钮级 XCUITest：覆盖记一笔、编辑删除、重置/清空、快速记账、搜索、预算、分类、备份导入校验与降低透明度",
+        "新增 17 项 v7.2 工程回归测试与 10,000 笔数据压测（TagEngine / Search / 债务 / 存钱 / 订阅 / 旅行 / 分享 / 备份 / 迁移 / 门禁）",
+        "无障碍增强：降低透明度开关 + 系统 Reduce Transparency 联动、减弱动效、44pt 最小点击区、图标按钮读屏标签",
+        "深链新增 search / budgetview / performance5，Profile / Categories / Budget / Bills / Add 等关键控件补齐 accessibilityIdentifier",
         "v7.1.0 · 质量完善 · 真机级 UI 自动化",
         "新增 XCUITest：真实点击数字键盘保存账单、重启持久化、重置示例、一键清空并验证空白保留",
         "Apple Watch 伴侣 App 正式嵌入 iOS 包（Watch/LedgerWatch.app），主界面 + 手表端同步链路补齐",

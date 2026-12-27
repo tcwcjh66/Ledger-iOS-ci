@@ -54,16 +54,22 @@ struct WatchQuickExpense: Codable, Identifiable, Equatable {
 enum WatchStore {
     private static let snapshotKey = "ledger.watch.snapshot"
     private static let pendingKey = "ledger.watch.pendingExpenses"
+    private static let appGroupSuite = "group.com.xiaoman.ledger"
 
     static func loadSnapshot() -> WatchSnapshot? {
-        guard let raw = UserDefaults.standard.data(forKey: snapshotKey) else { return nil }
+        let raw = UserDefaults(suiteName: appGroupSuite)?.data(forKey: snapshotKey)
+            ?? UserDefaults.standard.data(forKey: snapshotKey)
+        guard let raw else { return nil }
         let dec = JSONDecoder(); dec.dateDecodingStrategy = .iso8601
         return try? dec.decode(WatchSnapshot.self, from: raw)
     }
 
     static func saveSnapshot(_ snapshot: WatchSnapshot) {
         let enc = JSONEncoder(); enc.dateEncodingStrategy = .iso8601
-        if let raw = try? enc.encode(snapshot) { UserDefaults.standard.set(raw, forKey: snapshotKey) }
+        guard let raw = try? enc.encode(snapshot) else { return }
+        UserDefaults.standard.set(raw, forKey: snapshotKey)
+        // 表盘小组件扩展通过 App Group 读取快照；免费签名未开通 App Group 时自动回退到标准存储
+        UserDefaults(suiteName: appGroupSuite)?.set(raw, forKey: snapshotKey)
     }
 
     static func loadPending() -> [WatchQuickExpense] {

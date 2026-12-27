@@ -32,6 +32,9 @@ struct RootView: View {
     @State private var showSecuritySheet = false
     @State private var showUpdateSheet = false
     @State private var showButlerSheet = false
+    @State private var showSearchSheet = false
+    @State private var showBudgetDetailSheet = false
+    @State private var showPerformanceSheet = false
     @State private var v6Sheet: HubDestination?
     @State private var backgroundedAt: Date?
     @State private var tab: AppTab = .home
@@ -200,6 +203,18 @@ struct RootView: View {
             NavigationStack { AIFinanceButlerV5View() }.environment(store).environment(fun).environment(router).environment(appLock)
                 .modifier(RouteDestinations()).hubRouteDestinations()
         }
+        .sheet(isPresented: $showSearchSheet) {
+            NavigationStack { LedgerSearchView() }.environment(store).environment(fun).environment(router).environment(appLock)
+                .modifier(RouteDestinations()).hubRouteDestinations()
+        }
+        .sheet(isPresented: $showBudgetDetailSheet) {
+            NavigationStack { BudgetView() }.environment(store).environment(fun).environment(router).environment(appLock)
+                .modifier(RouteDestinations()).hubRouteDestinations()
+        }
+        .sheet(isPresented: $showPerformanceSheet) {
+            NavigationStack { PerformanceCenterV5View() }.environment(store).environment(fun).environment(router).environment(appLock)
+                .modifier(RouteDestinations()).hubRouteDestinations()
+        }
         .sheet(item: $v6Sheet) { dest in
             NavigationStack { HubDestinationView(dest: dest) }
                 .environment(store).environment(fun).environment(router).environment(appLock)
@@ -337,6 +352,9 @@ struct RootView: View {
             showMascotSheet = true
         case "cashflow": showCashflowSheet = true
         case "budget": tab = .home
+        case "budgetview": showBudgetDetailSheet = true
+        case "search": showSearchSheet = true
+        case "performance5": showPerformanceSheet = true
         case "scan": showScanImport = true
         case "report": showReportStudio = true
         case "rules": showRulesCenter = true

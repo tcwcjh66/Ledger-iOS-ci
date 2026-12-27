@@ -37,17 +37,20 @@ struct XiaoManLedgerApp: App {
     }
 }
 
-/// v5.0：统一接入「减弱动态效果 / 大字模式」无障碍开关（同时尊重系统设置）
+/// v5.0：统一接入「减弱动态效果 / 大字模式 / 降低透明度」无障碍开关（同时尊重系统设置）
 struct A11yRootView: View {
     @AppStorage("xm.a11y.reduceMotion") private var reduceMotion = false
     @AppStorage("xm.a11y.largeText") private var largeText = false
+    @AppStorage("xm.a11y.reduceTransparency") private var reduceTransparency = false
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.accessibilityReduceTransparency) private var systemReduceTransparency
 
     var body: some View {
         RootView()
             .transaction { transaction in
                 if reduceMotion || systemReduceMotion { transaction.disablesAnimations = true }
             }
+            .environment(\.xmReduceTransparency, reduceTransparency || systemReduceTransparency)
             .modifier(LargeTextRootModifier(enabled: largeText))
     }
 }

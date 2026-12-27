@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 echo "== 1/4 检查 Info.plist 与 xcscheme =="
-for f in Config/Info.plist Config/WidgetInfo.plist Config/ShareInfo.plist Config/XiaoManLedger.icloud.entitlements XiaoManLedger/Resources/PrivacyInfo.xcprivacy; do
+for f in Config/Info.plist Config/WidgetInfo.plist Config/ShareInfo.plist Config/WatchWidgetInfo.plist Config/XiaoManLedger.icloud.entitlements XiaoManLedger/Resources/PrivacyInfo.xcprivacy; do
   if python3 -c "import plistlib,sys; plistlib.load(open(sys.argv[1],'rb'))" "$f" 2>/dev/null; then
     echo "  ok  $f"
   else
@@ -58,17 +58,20 @@ except ImportError:
 else:
     p = XcodeProject.load('XiaoManLedger.xcodeproj/project.pbxproj')
     names = [t.name for t in p.objects.get_targets()]
-    assert set(names) == {'XiaoManLedger', 'XiaoManWidgets', 'XiaoManTests', 'XiaoManShare', 'LedgerWatch', 'XiaoManUITests'}, names
+    assert set(names) == {'XiaoManLedger', 'XiaoManWidgets', 'XiaoManTests', 'XiaoManShare', 'LedgerWatch', 'LedgerWatchWidgets', 'XiaoManUITests'}, names
     print('  ok  targets =', names, ' objects =', len(p.objects))
     raw = open('XiaoManLedger.xcodeproj/project.pbxproj', encoding='utf-8').read()
     assert raw.count('LedgerActivity.swift in Sources') == 4, 'LedgerActivity.swift 需同时加入 App / Widget 两个 target'
-    assert 'MARKETING_VERSION = 7.1.0;' in raw and 'CURRENT_PROJECT_VERSION = 710;' in raw, '版本号应为 7.1.0 (710)'
+    assert 'MARKETING_VERSION = 7.2.0;' in raw and 'CURRENT_PROJECT_VERSION = 720;' in raw, '版本号应为 7.2.0 (720)'
+    assert 'MARKETING_VERSION = 7.1.0;' not in raw and 'CURRENT_PROJECT_VERSION = 710;' not in raw, '仍有旧版本号 7.1.0 (710) 未替换'
     assert 'MARKETING_VERSION = 7.0.0;' not in raw and 'CURRENT_PROJECT_VERSION = 700;' not in raw, '仍有旧版本号 7.0.0 (700) 未替换'
     assert 'MARKETING_VERSION = 6.0.0;' not in raw and 'CURRENT_PROJECT_VERSION = 600;' not in raw, '仍有旧版本号 6.0.0 (600) 未替换'
     assert 'MARKETING_VERSION = 5.0.0;' not in raw and 'CURRENT_PROJECT_VERSION = 500;' not in raw, '仍有旧版本号 5.0.0 (500) 未替换'
     assert 'MARKETING_VERSION = 4.0.0;' not in raw and 'CURRENT_PROJECT_VERSION = 400;' not in raw, '仍有旧版本号 4.0.0 (400) 未替换'
     assert 'LedgerWatch' in raw and 'WatchApp/LedgerWatch' in raw, 'Apple Watch watchOS target 未接入 Xcode 工程'
     assert 'Embed Watch Content' in raw and 'dstSubfolderSpec = 16;' in raw, 'Watch App 未通过 Embed Watch Content 嵌入主 App'
+    assert 'Embed Watch Extensions' in raw and 'dstSubfolderSpec = 13;' in raw, 'Watch Widgets 未通过 Embed Watch Extensions 嵌入 LedgerWatch'
+    assert 'LedgerWatchWidgets.appex' in raw and 'com.xiaoman.ledger.watchkitapp.widget' in raw and 'com.apple.product-type.app-extension' in raw, 'LedgerWatchWidgets 扩展 target 未接入'
     assert 'XiaoManUITests' in raw and 'com.apple.product-type.bundle.ui-testing' in raw, 'XCUITest UI 测试 target 未接入'
     assert 'MARKETING_VERSION = 3.8.0;' not in raw and 'CURRENT_PROJECT_VERSION = 380;' not in raw, '仍有旧版本号 3.8.0 (380) 未替换'
     assert 'MARKETING_VERSION = 3.7.0;' not in raw and 'CURRENT_PROJECT_VERSION = 370;' not in raw, '仍有旧版本号 3.7.0 (370) 未替换'
@@ -76,7 +79,7 @@ else:
     assert 'XiaoManShare.appex' in raw and 'com.xiaoman.ledger.share' in raw, 'Share Extension 未嵌入 App target'
     assert 'MARKETING_VERSION = 3.4.0;' not in raw and 'CURRENT_PROJECT_VERSION = 340;' not in raw, '仍有旧版本号 3.4.0 (340) 未替换'
     assert 'CODE_SIGN_ENTITLEMENTS = Config/XiaoManLedger.icloud.entitlements;' not in raw, '默认不要接入 iCloud entitlement，避免破坏免费 Apple ID 侧载签名（见 Docs/iCloud同步.md）'
-    print('  ok  v7.1.0 (710) 版本号 + Share/Widgets/Watch 已嵌入 App + LedgerWatch/XCUITest target 已接入')
+    print('  ok  v7.2.0 (720) 版本号 + Share/Widgets/Watch 已嵌入 App + LedgerWatch/Widgets/XCUITest target 已接入')
 PY
 
 echo "== 3/4 Swift 语法解析（swiftc -parse） =="
