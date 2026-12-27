@@ -10,13 +10,13 @@ struct LedgerQuickLaunchEntry: TimelineEntry {
 
 struct LedgerQuickLaunchProvider: TimelineProvider {
     func placeholder(in context: Context) -> LedgerQuickLaunchEntry {
-        LedgerQuickLaunchEntry(date: Date(), snapshot: LedgerShared.placeholder)
+        LedgerQuickLaunchEntry(date: Date(), snapshot: LedgerSnapshot.placeholder)
     }
     func getSnapshot(in context: Context, completion: @escaping (LedgerQuickLaunchEntry) -> Void) {
-        completion(LedgerQuickLaunchEntry(date: Date(), snapshot: LedgerShared.load() ?? LedgerShared.placeholder))
+        completion(LedgerQuickLaunchEntry(date: Date(), snapshot: SnapshotStore.load() ?? LedgerSnapshot.placeholder))
     }
     func getTimeline(in context: Context, completion: @escaping (Timeline<LedgerQuickLaunchEntry>) -> Void) {
-        let entry = LedgerQuickLaunchEntry(date: Date(), snapshot: LedgerShared.load() ?? LedgerShared.placeholder)
+        let entry = LedgerQuickLaunchEntry(date: Date(), snapshot: SnapshotStore.load() ?? LedgerSnapshot.placeholder)
         let next = Calendar.current.date(byAdding: .minute, value: 30, to: Date()) ?? Date().addingTimeInterval(1800)
         completion(Timeline(entries: [entry], policy: .after(next)))
     }
