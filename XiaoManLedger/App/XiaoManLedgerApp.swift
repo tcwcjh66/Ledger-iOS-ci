@@ -33,7 +33,9 @@ struct A11yRootView: View {
 
     var body: some View {
         RootView()
-            .environment(\.accessibilityReduceMotion, reduceMotion || systemReduceMotion)
+            .transaction { transaction in
+                if reduceMotion || systemReduceMotion { transaction.disablesAnimations = true }
+            }
             .modifier(LargeTextRootModifier(enabled: largeText))
     }
 }
