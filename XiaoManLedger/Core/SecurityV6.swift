@@ -99,8 +99,9 @@ enum SecurityV6Engine {
 
     static func passwordStrength(_ password: String) -> PasswordStrengthV6 {
         guard !password.isEmpty else {
-            return PasswordStrengthV6(score: 0, label: "未设置加密密码", emoji: "⚠️",
-                                     tips: ["留空将导出明文 JSON，仅适合自己保存；跨设备传输建议设置至少 10 位密码。"])
+            return PasswordStrengthV6(score: 0, label: "未设置加密密码",
+                                     tips: ["留空将导出明文 JSON，仅适合自己保存；跨设备传输建议设置至少 10 位密码。"],
+                                     emoji: "⚠️")
         }
         var score = 0
         var tips: [String] = []
