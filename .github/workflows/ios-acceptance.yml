@@ -47,6 +47,34 @@ jobs:
             -resultBundlePath build/TestResults.xcresult \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/test.log
 
+      - name: Show unit test failure details
+        if: failure()
+        continue-on-error: true
+        run: |
+          if [ -d build/TestResults.xcresult ]; then
+            xcrun xcresulttool get test-results tests --path build/TestResults.xcresult --format json > build/test_failures.json 2>/dev/null || true
+            python3 - <<'PY'
+          import json
+          try:
+              d = json.load(open('build/test_failures.json'))
+          except Exception as e:
+              print('No failure json:', e)
+              raise SystemExit(0)
+          def walk(n, parent=''):
+              if isinstance(n, dict):
+                  name = n.get('name') or n.get('nodeIdentifier') or parent
+                  for k, v in n.items():
+                      if isinstance(v, str) and ('failure' in k.lower() or 'message' in k.lower()) and v.strip():
+                          print('FAIL_DETAIL', name, k, '::', v[:600])
+                      elif isinstance(v, (dict, list)):
+                          walk(v, name)
+              elif isinstance(n, list):
+                  for v in n:
+                      walk(v, parent)
+          walk(d)
+          PY
+          fi
+
       - name: Run XCUITest button-level UI tests (simulator)
         run: |
           set -o pipefail

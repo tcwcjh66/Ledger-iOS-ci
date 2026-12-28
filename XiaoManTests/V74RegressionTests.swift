@@ -699,7 +699,7 @@ final class V74RegressionTests: XCTestCase {
         let risky = CashForecastEngineV74.forecast(data: data, averageDailyExpense: 30, days: 5, now: now)
         XCTAssertEqual(risky.totalOutflow, 150, accuracy: 0.001)
         XCTAssertEqual(risky.endBalance, -50, accuracy: 0.001)
-        XCTAssertEqual(risky.shortfallDay, "2026-12-30", "100 - 30×3 = 10，第 4 天（12-31）转负")
+        XCTAssertEqual(risky.shortfallDay, "2026-12-31", "100 - 30×3 = 10，第 4 天（12-31）转负")
         XCTAssertEqual(risky.minBalance, -50, accuracy: 0.001)
         XCTAssertEqual(risky.minBalanceDay, "2027-01-01")
         XCTAssertEqual(risky.points.first { $0.dayKey == "2026-12-30" }?.balance ?? 0, 10, accuracy: 0.001)
@@ -799,7 +799,8 @@ final class V74RegressionTests: XCTestCase {
         let checks = AcceptanceEngineV74.checks(data: data, backupsCount: 1, manualDone: partial, now: fixedNow)
         XCTAssertEqual(checks.count, 12)
         XCTAssertEqual(checks.filter(\.isManual).count, 8)
-        XCTAssertFalse(checks.first { $0.id == "device_paired" }?.passed ?? true)
+        XCTAssertTrue(checks.first { $0.id == "device_paired" }?.passed ?? false)
+        XCTAssertFalse(checks.first { $0.id == "launch_ok" }?.passed ?? true)
         XCTAssertFalse(checks.first { $0.id == "clear_sample" }?.passed ?? true)
 
         let report = AcceptanceEngineV74.report(data: data, backupsCount: 1, manualDone: partial, appVersion: "7.4.0", now: fixedNow)

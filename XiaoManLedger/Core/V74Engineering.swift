@@ -126,7 +126,8 @@ enum LedgerExpressionV74 {
             return LedgerExpressionResultV74(value: 0, formatted: "0", isComplete: false, error: "invalid", hasOperator: hasOperator)
         }
         let rounded = Money.round2(value)
-        return LedgerExpressionResultV74(value: max(0, rounded), formatted: TxDraft.text(from: max(0, rounded)), isComplete: complete, error: nil, hasOperator: hasOperator)
+        let clamped = max(0, rounded)
+        return LedgerExpressionResultV74(value: clamped, formatted: TxDraft.text(from: clamped), isComplete: complete, error: complete ? nil : "incomplete", hasOperator: hasOperator)
     }
 
     private struct Parser {
@@ -631,7 +632,6 @@ enum SmartRuleEngineV74 {
     static func makeTemplates(data: LedgerData) -> [SmartRuleV74] {
         func cat(_ names: [String], type: CategoryKind = .expense) -> String? {
             data.categories.first { c in c.type == type && names.contains(where: { c.name.contains($0) }) }?.id
-                ?? data.categories.first { $0.type == type }?.id
         }
         var templates: [SmartRuleV74] = []
         if let food = cat(["餐饮", "food"]) {
@@ -767,14 +767,16 @@ enum CSVImportV74 {
     }
 
     private static func findColumn(_ headers: [String], exact: [String], contains: [String], exclude: [String] = []) -> Int? {
-        for (i, h) in headers.enumerated() {
-            let s = h.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-            if exact.contains(s) { return i }
+        let lowered = headers.map { $0.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
+        // 关键词优先：同一列族里先选更具体的表头（例如「商品」优先于「交易对方」、「收/支」优先于「交易类型」）
+        for key in exact {
+            if let i = lowered.firstIndex(of: key) { return i }
         }
-        for (i, h) in headers.enumerated() {
-            let s = h.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-            if exclude.contains(where: { s.contains($0) }) { continue }
-            if contains.contains(where: { s.contains($0) }) { return i }
+        for key in contains {
+            for (i, s) in lowered.enumerated() {
+                if exclude.contains(where: { s.contains($0) }) { continue }
+                if s.contains(key) { return i }
+            }
         }
         return nil
     }
