@@ -501,7 +501,7 @@ struct V74ChartsView: View {
                 ForEach(txs.prefix(6)) { tx in
                     HStack(spacing: 8) {
                         Text(store.category(tx.categoryId)?.icon ?? "✨").font(.system(size: 13))
-                        Text(tx.note.isEmpty ? store.categoryName(tx.categoryId) : tx.note).font(.system(size: 12.5, weight: .medium)).foregroundStyle(XMColor.textPrimary).lineLimit(1)
+                        Text(tx.note.isEmpty ? (store.category(tx.categoryId)?.name ?? "未分类") : tx.note).font(.system(size: 12.5, weight: .medium)).foregroundStyle(XMColor.textPrimary).lineLimit(1)
                         Spacer()
                         Text(Money.symbol(tx.amount)).font(XMFont.amount(12.5)).foregroundStyle(tx.type == .income ? XMColor.green : XMColor.textPrimary)
                     }
@@ -637,7 +637,7 @@ struct V74RulesView: View {
                     }
                     HStack(spacing: 6) {
                         Text("优先级 \(rule.priority)").font(.system(size: 10.5, weight: .bold)).foregroundStyle(XMColor.textTertiary)
-                        Text("→ \(store.categoryName(rule.targetCategoryId))").font(.system(size: 10.5, weight: .bold)).foregroundStyle(XMColor.blue)
+                        Text("→ \(store.category(rule.targetCategoryId)?.name ?? "未分类")").font(.system(size: 10.5, weight: .bold)).foregroundStyle(XMColor.blue)
                     }
                     .padding(.leading, 50)
                 }
@@ -655,7 +655,7 @@ struct V74RulesView: View {
                 HStack(spacing: 8) {
                     VStack(alignment: .leading, spacing: 1) {
                         Text("\(app.date) · \(app.note.isEmpty ? "无备注" : app.note)").font(.system(size: 12.5, weight: .semibold)).foregroundStyle(XMColor.textPrimary).lineLimit(1)
-                        Text("\(store.categoryName(app.fromCategoryId)) → \(store.categoryName(app.toCategoryId)) · 规则「\(app.ruleName)」").font(.system(size: 11, weight: .medium)).foregroundStyle(XMColor.textSecondary).lineLimit(1)
+                        Text("\(store.category(app.fromCategoryId)?.name ?? "未分类") → \(store.category(app.toCategoryId)?.name ?? "未分类") · 规则「\(app.ruleName)」").font(.system(size: 11, weight: .medium)).foregroundStyle(XMColor.textSecondary).lineLimit(1)
                     }
                     Spacer()
                     Text(Money.symbol(app.amount)).font(XMFont.amount(12)).foregroundStyle(XMColor.textSecondary)
@@ -933,7 +933,7 @@ struct V74ImportView: View {
                             Text(row.iconText).font(.system(size: 14))
                             VStack(alignment: .leading, spacing: 1) {
                                 Text(row.note).font(.system(size: 12.5, weight: .semibold)).foregroundStyle(XMColor.textPrimary).lineLimit(1)
-                                Text("\(row.date) · \(store.categoryName(row.categoryId))").font(.system(size: 11, weight: .medium)).foregroundStyle(XMColor.textSecondary).lineLimit(1)
+                                Text("\(row.date) · \(store.category(row.categoryId)?.name ?? "未分类")").font(.system(size: 11, weight: .medium)).foregroundStyle(XMColor.textSecondary).lineLimit(1)
                             }
                             Spacer(minLength: 0)
                             VStack(alignment: .trailing, spacing: 1) {
