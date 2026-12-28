@@ -24,7 +24,7 @@ jobs:
 
       - name: Select iOS 27 simulator
         run: |
-          python3 - <<'PY' >> "$GITHUB_ENV"
+          SIM_UDID=$(python3 - <<'PY'
           import json, re, subprocess, sys
           data = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "--json"]))
           best = None
@@ -44,11 +44,13 @@ jobs:
               print("ERROR: no available iOS 27 iPhone simulator", file=sys.stderr)
               subprocess.run(["xcrun", "simctl", "list", "devices", "available"], check=False, stdout=sys.stderr)
               sys.exit(1)
-          print(f"SIM_UDID={best[1]}")
-          print(f"SIM_DESC={best[2]} · {best[3]} · {best[1]}", file=sys.stderr)
+          print(best[1])
+          print(f"Selected simulator: {best[2]} · {best[3]} · {best[1]}", file=sys.stderr)
           PY
-          echo "Selected simulator: $SIM_UDID"
+          )
           test -n "$SIM_UDID"
+          echo "SIM_UDID=$SIM_UDID" >> "$GITHUB_ENV"
+          echo "Selected simulator UDID: $SIM_UDID"
 
       - name: Static engineering gate (version / plist / strings / Swift syntax / Core smoke)
         run: |
