@@ -15,7 +15,7 @@ jobs:
 
       - name: Show Xcode
         run: |
-          for x in /Applications/Xcode_27.3.app /Applications/Xcode_27.2.app /Applications/Xcode_27.1.app /Applications/Xcode.app; do
+          for x in /Applications/Xcode_27.2.app /Applications/Xcode_27.1.app /Applications/Xcode.app /Applications/Xcode_27.3.app; do
             if [ -d "$x" ]; then sudo xcode-select -s "$x"; echo "Selected Xcode: $x"; break; fi
           done
           xcodebuild -version
@@ -65,6 +65,7 @@ jobs:
           set -o pipefail
           mkdir -p build
           rm -rf build/TestResults.xcresult
+          xcrun simctl shutdown all >/dev/null 2>&1 || true
           echo "Using simulator UDID: $SIM_UDID"
           xcodebuild test \
             -project XiaoManLedger.xcodeproj \
@@ -72,6 +73,7 @@ jobs:
             -destination "platform=iOS Simulator,id=$SIM_UDID" \
             -derivedDataPath build/TestDerivedData \
             -only-testing:XiaoManTests \
+            -parallel-testing-enabled NO \
             -enableCodeCoverage YES \
             -resultBundlePath build/TestResults.xcresult \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/test.log
@@ -109,12 +111,17 @@ jobs:
           set -o pipefail
           test -n "$SIM_UDID"
           rm -rf build/UITestResults.xcresult
+          # 重置模拟器服务，显式启动目标设备并关闭并行克隆，避免 XCUITest Runner 准备阶段失联
+          xcrun simctl shutdown all >/dev/null 2>&1 || true
+          xcrun simctl boot "$SIM_UDID" >/dev/null 2>&1 || true
+          xcrun simctl bootstatus "$SIM_UDID" -b
           xcodebuild test \
             -project XiaoManLedger.xcodeproj \
             -scheme XiaoManLedger \
             -destination "platform=iOS Simulator,id=$SIM_UDID" \
             -derivedDataPath build/TestDerivedData \
             -only-testing:XiaoManUITests \
+            -parallel-testing-enabled NO \
             -enableCodeCoverage YES \
             -resultBundlePath build/UITestResults.xcresult \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/uitest.log
