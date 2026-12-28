@@ -835,9 +835,13 @@ final class V74RegressionTests: XCTestCase {
         XCTAssertEqual(PerformanceGateV74.memoryBudgetMB, 300, accuracy: 0.001)
 
         var data = makeData()
-        data.transactions = (0..<80).map { i in
-            tx("p\(i)", Double((i % 50) + 1), String(format: "2026-12-%02d", (i % 27) + 1), note: "压测 \(i)",
-               category: i % 2 == 0 ? "food" : "transport", account: i % 3 == 0 ? "bank" : "wx")
+        data.transactions = (0..<80).map { i -> Tx in
+            let amount = Double((i % 50) + 1)
+            let date = String(format: "2026-12-%02d", (i % 27) + 1)
+            let note = "压测 \(i)"
+            let category = i % 2 == 0 ? "food" : "transport"
+            let account = i % 3 == 0 ? "bank" : "wx"
+            return tx("p\(i)", amount, date, note: note, category: category, account: account)
         }
         let ok = PerformanceGateV74.evaluate(data: data, launchMs: 1200, measuredMemoryMB: 120)
         XCTAssertEqual(ok.launchMs, 1200, accuracy: 0.001)
