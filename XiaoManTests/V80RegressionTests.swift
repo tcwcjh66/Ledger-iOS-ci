@@ -41,7 +41,7 @@ final class V80RegressionTests: XCTestCase {
     func testV8DoubleEntryJournalAlwaysBalanced() {
         let data = makeData(txs: [
             tx("t1", 100, "2027-01-05", account: "cash", note: "午饭"),
-            tx("t2", 50, "2027-01-06", account: "credit", note: "打车", cat: "transport"),
+            tx("t2", 50, "2027-01-06", cat: "transport", account: "credit", note: "打车"),
             tx("t3", 500, "2027-01-07", type: .income, cat: "salary", account: "cash", note: "工资"),
             tx("t4", 200, "2027-01-08", type: .transfer, cat: nil, account: "cash", to: "credit", note: "还信用卡"),
             tx("t5", 50, "2027-01-09", type: .transfer, cat: nil, account: "cash", to: Vault.id, note: "存钱")
@@ -52,7 +52,7 @@ final class V80RegressionTests: XCTestCase {
         XCTAssertEqual(report.accountingEquationGap, 0, accuracy: 0.01)
         XCTAssertEqual(report.entryCount, 7) // 2 个非零期初 + 5 笔流水
         XCTAssertGreaterThan(report.totalAssets, 0)
-        XCTAssertTrue(report.entries.allSatisfy(\.isBalanced))
+        XCTAssertTrue(report.entries.allSatisfy { $0.isBalanced })
     }
 
     func testV8DoubleEntryCreditCardExpenseCreatesLiability() {
