@@ -1,4 +1,5 @@
 import XCTest
+import CoreGraphics
 
 /// Ledger v7.3 · 按钮级真实 UI 交互测试（26 条）
 /// 覆盖：记一笔/编辑删除/重置清空/页签切换/一句话记账/搜索/预算/分类/备份校验/降低透明度 +
@@ -109,17 +110,25 @@ final class XiaoManUITests: XCTestCase {
         app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
     }
 
-    private func waitForToggleValue(_ target: XCUIElement, equals expected: String, timeout: TimeInterval = 8, file: StaticString = #filePath, line: UInt = #line) {
-        let deadline = Date().addingTimeInterval(timeout)
-        var last = "<不存在>"
-        while Date() < deadline {
-            if target.exists {
-                last = (target.value as? String) ?? ""
-                if last == expected { return }
+    /// 更稳地拨动 SwiftUI Toggle：等滚动停稳、点右侧开关区域，未生效时自动重试，避免命中文字区域或动画吞掉点击
+    private func switchToggle(_ target: XCUIElement, to expected: String, file: StaticString = #filePath, line: UInt = #line) {
+        for attempt in 0..<3 {
+            if !target.exists { RunLoop.current.run(until: Date().addingTimeInterval(0.5)) }
+            if target.exists, ((target.value as? String) ?? "") == expected { return }
+            if !target.isHittable { scrollToHittable(target, file: file, line: line) }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.6))
+            if attempt == 0 {
+                target.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+            } else {
+                target.tap()
             }
-            RunLoop.current.run(until: Date().addingTimeInterval(0.3))
+            let deadline = Date().addingTimeInterval(2.5)
+            while Date() < deadline {
+                if target.exists, ((target.value as? String) ?? "") == expected { return }
+                RunLoop.current.run(until: Date().addingTimeInterval(0.25))
+            }
         }
-        XCTFail("开关状态应为 \(expected)，实际：\(last)", file: file, line: line)
+        XCTFail("开关状态应为 \(expected)，实际：\((target.value as? String) ?? "<不存在>")", file: file, line: line)
     }
 
     private func scrollToHittable(_ target: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
@@ -206,12 +215,29 @@ final class XiaoManUITests: XCTestCase {
         let deleteButton = element("add.delete")
         XCTAssertTrue(deleteButton.waitForExistence(timeout: 8), "点击账单后未进入编辑面板")
         attachScreenshot("编辑账单-删除前")
+        RunLoop.current.run(until: Date().addingTimeInterval(0.4))
         deleteButton.tap()
 
-        let confirmDelete = app.buttons["删除"]
-        XCTAssertTrue(confirmDelete.waitForExistence(timeout: 6), "未弹出删除确认")
+        let confirmDelete = app.buttons["删除"].firstMatch
+        XCTAssertTrue(confirmDelete.waitForExistence(timeout: 8), "未弹出删除确认")
+        // 等确认弹窗完全弹出，避免动画期间点击被系统吞掉
+        RunLoop.current.run(until: Date().addingTimeInterval(0.7))
+        if !confirmDelete.isHittable { RunLoop.current.run(until: Date().addingTimeInterval(0.5)) }
         confirmDelete.tap()
-        XCTAssertFalse(deleteButton.waitForExistence(timeout: 5), "删除后编辑面板未关闭")
+
+        // 轮询等待 sheet 关闭，而不是立刻断言 exists（否则退场动画期间必现假失败）
+        let closeDeadline = Date().addingTimeInterval(10)
+        while Date() < closeDeadline && deleteButton.exists {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.25))
+        }
+        if deleteButton.exists && confirmDelete.exists {
+            confirmDelete.tap()
+            let retryDeadline = Date().addingTimeInterval(8)
+            while Date() < retryDeadline && deleteButton.exists {
+                RunLoop.current.run(until: Date().addingTimeInterval(0.25))
+            }
+        }
+        XCTAssertFalse(deleteButton.exists, "删除后编辑面板未关闭")
 
         tapTab("首页")
         waitForExpenseLabel("本月支出 ¥0.00")
@@ -446,20 +472,19 @@ final class XiaoManUITests: XCTestCase {
 
         let toggle = element("perf.a11y.reduceTransparency")
         XCTAssertTrue(toggle.waitForExistence(timeout: 20), "性能与体验页面没有打开")
-        if !toggle.isHittable { scrollToHittable(toggle) }
         let before = (toggle.value as? String) ?? ""
         XCTAssertEqual(before, "0", "降低透明度默认应关闭，实际：\(before)")
 
-        toggle.tap()
-        waitForToggleValue(toggle, equals: "1", timeout: 6)
+        switchToggle(toggle, to: "1")
         attachScreenshot("无障碍-降低透明度已开启")
 
         app.terminate()
         app = launch(reset: false, route: "performance5")
         let toggle2 = element("perf.a11y.reduceTransparency")
         XCTAssertTrue(toggle2.waitForExistence(timeout: 20), "重启后性能与体验页面没有打开")
-        if !toggle2.isHittable { scrollToHittable(toggle2) }
         XCTAssertEqual((toggle2.value as? String) ?? "", "1", "重启后降低透明度开关状态丢失")
+        // 恢复默认关闭，避免影响后续视觉与截图用例
+        switchToggle(toggle2, to: "0")
     }
 
     // MARK: - v7.3 扩面 16 条：数据健康 / 极限压测 / 粗细字体 / 13 个业务中心 / 英文切换
@@ -497,21 +522,17 @@ final class XiaoManUITests: XCTestCase {
         app = launch(reset: true, route: "performance5")
         let toggle = element("perf.a11y.boldText")
         XCTAssertTrue(toggle.waitForExistence(timeout: 20), "性能与体验页未打开")
-        if !toggle.isHittable { scrollToHittable(toggle) }
         XCTAssertEqual((toggle.value as? String) ?? "", "0", "粗体文字默认应关闭")
-        toggle.tap()
-        waitForToggleValue(toggle, equals: "1", timeout: 6)
+        switchToggle(toggle, to: "1")
         attachScreenshot("v7.3-粗体文字已开启")
 
         app.terminate()
         app = launch(reset: false, route: "performance5")
         let toggle2 = element("perf.a11y.boldText")
         XCTAssertTrue(toggle2.waitForExistence(timeout: 20), "重启后性能页未打开")
-        if !toggle2.isHittable { scrollToHittable(toggle2) }
         XCTAssertEqual((toggle2.value as? String) ?? "", "1", "重启后粗体文字开关状态丢失")
         // 清理现场，避免影响后续用例
-        toggle2.tap()
-        waitForToggleValue(toggle2, equals: "0", timeout: 6)
+        switchToggle(toggle2, to: "0")
     }
 
     // MARK: 13-25. 业务中心深链页可达性（OCR / 自然语言 / 同步 / 旅行 / 订阅 / 债务 / 家庭 / 主题 / 隐私 / 故事 / 课堂 / 备份 / 数据安全）

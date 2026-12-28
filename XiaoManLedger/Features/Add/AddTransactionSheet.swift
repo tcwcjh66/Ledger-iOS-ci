@@ -508,7 +508,8 @@ struct AddTransactionSheet: View {
             store.showToast(error, style: .warning)
             return
         }
-        dismiss()
+        // 等 confirmationDialog 完全收起后再 dismiss sheet，避免 iOS 26 上两个 dismiss 事务互相抵消导致编辑页不关闭
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { dismiss() }
     }
 }
 
