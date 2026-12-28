@@ -594,24 +594,9 @@ struct XiaoManShortcuts: AppShortcutsProvider {
             shortTitle: "报告工作室",
             systemImageName: "doc.richtext.fill"
         )
-        AppShortcut(
-            intent: OpenRulesCenterIntent(),
-            phrases: ["用 \(.applicationName) 打开自动规则", "\(.applicationName) 自动分类规则"],
-            shortTitle: "自动规则",
-            systemImageName: "wand.and.stars"
-        )
-        AppShortcut(
-            intent: OpenNetWorthIntent(),
-            phrases: ["用 \(.applicationName) 看净资产", "\(.applicationName) 净资产走势"],
-            shortTitle: "净资产",
-            systemImageName: "chart.line.uptrend.xyaxis"
-        )
-        AppShortcut(
-            intent: OpenBudgetPlanIntent(),
-            phrases: ["用 \(.applicationName) 看年度预算", "\(.applicationName) 年度预算"],
-            shortTitle: "年度预算",
-            systemImageName: "calendar.badge.clock"
-        )
+        // App Shortcuts 每个 App 上限 10 条：v7.5 为「本周周报 / 异常消费 / 工程中心」腾出 3 个名额。
+        // OpenRulesCenterIntent / OpenNetWorthIntent / OpenBudgetPlanIntent 仍是独立 AppIntent，
+        // 依然可以在「快捷指令」App 里搜索并手动添加，只是不再占用零配置 Siri 口令名额。
         AppShortcut(
             intent: WeeklyCoachVoiceIntent(),
             phrases: ["用 \(.applicationName) 本周花了多少", "\(.applicationName) 本周周报"],
