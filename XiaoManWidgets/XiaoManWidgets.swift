@@ -89,6 +89,8 @@ struct XiaoManWidgetsBundle: WidgetBundle {
         LedgerV7GlanceWidget()
         LedgerReconcileControlV7()
         LedgerV75CoachControl()
+        LedgerV8StudioControl()
+        LedgerV8DirectorControl()
     }
 }
 

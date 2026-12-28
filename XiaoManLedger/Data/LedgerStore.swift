@@ -355,6 +355,7 @@ final class LedgerStore {
         recycled.insert(DeletedTx(tx: tx, deletedAt: nowProvider()), at: 0)
         if recycled.count > 300 { recycled = Array(recycled.prefix(300)) }
         saveRecycleBin()
+        SyncStateStoreV4.recordTombstone(entity: .transaction, entityId: id, at: nowProvider())
         commit()
         showToast("已移入回收站 · 我的 → 账单回收站可恢复", style: .info)
         return nil
@@ -378,6 +379,7 @@ final class LedgerStore {
         }
         recycled.remove(at: idx)
         saveRecycleBin()
+        SyncStateStoreV4.clearTombstone(entity: .transaction, entityId: tx.id)
         commit()
         showToast("已恢复这笔账单", style: .success)
         return nil
@@ -1324,6 +1326,16 @@ extension LedgerStore {
         refreshRecurring(now: nowProvider(), silent: true)
         commit()
         return report
+    }
+
+    /// v8.0 同步 4.0：把向量时钟 + 墓碑合并后的账本落盘（仅替换账本域，不动投资/家庭等其他域）
+    @discardableResult
+    func applyMergedLedgerV8(_ merged: LedgerData) -> Bool {
+        guard !LedgerMergeEngine.isIdentical(data, merged) else { return false }
+        data = merged
+        refreshRecurring(now: nowProvider(), silent: true)
+        commit()
+        return true
     }
 
     @discardableResult

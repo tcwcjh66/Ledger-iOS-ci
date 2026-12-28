@@ -18,18 +18,18 @@ enum SpotlightIndexer {
     }
 
     static func reindex(store: LedgerStore) {
-        let txs = Array(store.sortedTransactions.prefix(300))
-        let items: [CSSearchableItem] = txs.map { tx in
+        // v8.0 系统融合 3.0：账单 + 账户 + 分类 + 存钱目标全库索引（合计上限 300 条）
+        let entries = SystemFusionV8.spotlightEntries(data: store.data)
+        let items: [CSSearchableItem] = entries.map { entry in
             let attrs = CSSearchableItemAttributeSet(itemContentType: UTType.content.identifier)
-            let cat = store.category(tx.categoryId)?.name ?? (tx.type == .transfer ? "转账" : "未分类")
-            let acc = store.account(tx.accountId)?.name ?? "账户"
-            let title = tx.note.isEmpty ? "\(cat) · \(Money.symbol(tx.amount))" : tx.note
-            let kind = tx.type == .income ? "收入" : (tx.type == .expense ? "支出" : "转账")
-            attrs.title = title
-            attrs.contentDescription = "\(tx.date) · \(kind) \(cat) · \(acc) · \(Money.symbol(tx.amount))"
-            attrs.keywords = ["Ledger", "账单", kind, cat, acc, Money.symbol(tx.amount), tx.note]
+            attrs.title = entry.title
+            attrs.contentDescription = entry.description
+            attrs.keywords = entry.keywords
             attrs.contentType = UTType.text.identifier
-            return CSSearchableItem(uniqueIdentifier: tx.id, domainIdentifier: domain, attributeSet: attrs)
+            if entry.id.hasPrefix("v8:") {
+                attrs.contentURL = URL(string: "\(LedgerShared.deepLinkScheme)://v8?focus=\(entry.route)")
+            }
+            return CSSearchableItem(uniqueIdentifier: entry.id, domainIdentifier: domain, attributeSet: attrs)
         }
         let index = CSSearchableIndex.default()
         index.deleteSearchableItems(withDomainIdentifiers: [domain]) { _ in

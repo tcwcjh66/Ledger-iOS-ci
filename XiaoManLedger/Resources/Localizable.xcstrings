@@ -8151,6 +8151,952 @@
           }
         }
       }
+    },
+    "10 万笔长稳压测": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100,000-entry stress test"
+          }
+        }
+      }
+    },
+    "12–60 个月推演、6 种情景、FIRE、雪崩/雪球债务优化、保险缺口、Monte Carlo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12–60 month projection, 6 scenarios, FIRE, avalanche/snowball debt payoff, insurance gap, Monte Carlo"
+          }
+        }
+      }
+    },
+    "7 大渠道统一流水线": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7-channel unified pipeline"
+          }
+        }
+      }
+    },
+    "AI 财务总监": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI Finance Director"
+          }
+        }
+      }
+    },
+    "Apple Foundation Models 端侧模型 + Tool Calling + 账单证据引用，老机型自动降级": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Foundation Models on-device model + Tool Calling + cited bill evidence, with automatic fallback on older devices"
+          }
+        }
+      }
+    },
+    "Apple Watch 伴随端": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch companion"
+          }
+        }
+      }
+    },
+    "Siri 与快捷指令": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri & Shortcuts"
+          }
+        }
+      }
+    },
+    "Spotlight 全库 · 控制中心 · 实时活动 · Watch · Siri": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotlight full library · Control Center · Live Activities · Watch · Siri"
+          }
+        }
+      }
+    },
+    "Spotlight 全库搜索": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotlight full-library search"
+          }
+        }
+      }
+    },
+    "Spotlight 全库搜索、两个控制中心按钮、v8 App Intents、深链路由与 Watch/实时活动状态": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotlight full-library search, two Control Center buttons, v8 App Intents, deep links, and Watch/Live Activity status"
+          }
+        }
+      }
+    },
+    "Swift 6 语言模式迁移": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swift 6 language mode migration"
+          }
+        }
+      }
+    },
+    "UI 快照与深链验收": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UI snapshot & deep-link acceptance"
+          }
+        }
+      }
+    },
+    "Watch 与小组件生态延续": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch & widget ecosystem continuity"
+          }
+        }
+      }
+    },
+    "Watch 伴随端、表盘小组件、14 个小组件组件与实时活动全部保留": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch companion, watch-face widgets, 14 widget components, and Live Activities all retained"
+          }
+        }
+      }
+    },
+    "iCloud / WebDAV 多端通道": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud / WebDAV multi-device channels"
+          }
+        }
+      }
+    },
+    "iOS 18–27 全兼容": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fully compatible with iOS 18–27"
+          }
+        }
+      }
+    },
+    "iOS 27 验收、AI 周报月报、备份轮换、双机同步自检与无障碍巡检全部保留": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 acceptance, AI weekly/monthly reports, backup rotation, two-device sync self-check, and accessibility audit all retained"
+          }
+        }
+      }
+    },
+    "v7.5 工程收官延续": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "v7.5 engineering wrap-up continuity"
+          }
+        }
+      }
+    },
+    "v8 模块化拆分": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "v8 modular split"
+          }
+        }
+      }
+    },
+    "v8.0 工程中心": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "v8.0 Engineering Hub"
+          }
+        }
+      }
+    },
+    "v8.0 工程健康": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "v8.0 Engineering Health"
+          }
+        }
+      }
+    },
+    "七大工程 · 复式内核 × 真本地 AI × 同步 4.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seven major projects · Double-entry core × true on-device AI × Sync 4.0"
+          }
+        }
+      }
+    },
+    "严格并发检查": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strict concurrency check"
+          }
+        }
+      }
+    },
+    "为最近支出建模板": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Template from latest expense"
+          }
+        }
+      }
+    },
+    "从账本重算": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recalculate from ledger"
+          }
+        }
+      }
+    },
+    "借贷平衡日记账、试算平衡、资产负债表、多币种敞口、对账、月结与审计日志": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balanced double-entry journal, trial balance, balance sheet, multi-currency exposure, reconciliation, period close, and audit log"
+          }
+        }
+      }
+    },
+    "入口": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entry"
+          }
+        }
+      }
+    },
+    "全渠道自动记账": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omnichannel auto bookkeeping"
+          }
+        }
+      }
+    },
+    "全渠道自动记账 3.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omnichannel auto bookkeeping 3.0"
+          }
+        }
+      }
+    },
+    "全系统入口 3.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System entry points 3.0"
+          }
+        }
+      }
+    },
+    "八大工程一次落地 · 白蓝液态玻璃": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eight projects in one release · white-blue Liquid Glass"
+          }
+        }
+      }
+    },
+    "删除商户模板": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete merchant template"
+          }
+        }
+      }
+    },
+    "剪贴板 / 分享 / 通知 / OCR / PDF / CSV / 银行账单统一入口，商户模板与双重去重": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unified entry for clipboard / share / notification / OCR / PDF / CSV / bank statements with merchant templates and double deduplication"
+          }
+        }
+      }
+    },
+    "可尝试选择「加薪 20%」情景，或降低最大支出分类，看看 FIRE 目标能否提前。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try the \"Raise 20%\" scenario, or lower your largest spending category to see if your FIRE goal can arrive earlier."
+          }
+        }
+      }
+    },
+    "同步 4.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync 4.0"
+          }
+        }
+      }
+    },
+    "后台压测运行中，请稍候…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stress test running in background, please wait…"
+          }
+        }
+      }
+    },
+    "回到 App 或系统唤醒时自动同步": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto-sync when returning to the app or on system wake"
+          }
+        }
+      }
+    },
+    "在后台线程生成 100,000 笔跨 12 个月流水，全量验证复式借贷平衡、流水线解析、增量快照导出与内存稳定性。不会修改真实账本。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generates 100,000 synthetic transactions over 12 months on a background thread and validates double-entry balance, pipeline parsing, delta snapshot export, and memory stability. Your real ledger is never modified."
+          }
+        }
+      }
+    },
+    "复制回答": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy answer"
+          }
+        }
+      }
+    },
+    "复制总监问题示例": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy director sample questions"
+          }
+        }
+      }
+    },
+    "复式财务内核": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double-entry finance core"
+          }
+        }
+      }
+    },
+    "复式财务内核 8.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double-entry finance core 8.0"
+          }
+        }
+      }
+    },
+    "实时活动 / 灵动岛": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live Activities / Dynamic Island"
+          }
+        }
+      }
+    },
+    "对账": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconcile"
+          }
+        }
+      }
+    },
+    "导入账本": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import ledger"
+          }
+        }
+      }
+    },
+    "导出增量包": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export delta package"
+          }
+        }
+      }
+    },
+    "小组件 + 控制中心": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widgets + Control Center"
+          }
+        }
+      }
+    },
+    "工程现代化": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engineering modernization"
+          }
+        }
+      }
+    },
+    "已月结账期：": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closed periods: "
+          }
+        }
+      }
+    },
+    "应用剪贴板增量": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply clipboard delta"
+          }
+        }
+      }
+    },
+    "当前没有负余额账户。若之后使用信用卡分期或消费贷，可在这里比较两种还款策略。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No negative-balance accounts right now. If you later use credit card installments or a consumer loan, compare both repayment strategies here."
+          }
+        }
+      }
+    },
+    "性能与耗电预算": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Performance & battery budget"
+          }
+        }
+      }
+    },
+    "所有问题都在本机计算；回答下方附带原始账单证据，可点回核对。不会把账本上传到任何服务器。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything is computed on this device; original bill evidence is attached below each answer for tap-to-verify. Your ledger is never uploaded to any server."
+          }
+        }
+      }
+    },
+    "操作日志增量同步、删除墓碑、向量时钟、冲突自动合并、15 分钟静默同步调度": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operation-log delta sync, delete tombstones, vector clocks, automatic conflict merge, and 15-minute silent sync schedule"
+          }
+        }
+      }
+    },
+    "支付凭证优先 · 账单明细兜底 · 商户模板 + 双重去重": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment slips first · statement details as fallback · merchant templates + double deduplication"
+          }
+        }
+      }
+    },
+    "数据健壮性延续": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data robustness continuity"
+          }
+        }
+      }
+    },
+    "无负债，保持即可": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No debt — keep it up"
+          }
+        }
+      }
+    },
+    "旧备份前向兼容、数据体检、回滚、回收站与时间机器全部保留": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legacy backup forward compatibility, data health check, rollback, recycle bin, and time machine all retained"
+          }
+        }
+      }
+    },
+    "暂无外币流水：在记一笔中选择外币并填写原币金额后，会自动折算人民币并计算重估差额。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No foreign-currency transactions yet: choose a foreign currency in Add Transaction and enter the original amount to auto-convert to CNY and compute revaluation difference."
+          }
+        }
+      }
+    },
+    "最小间隔 15 分钟；不会在后台偷偷上传未配置的通道": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimum interval 15 minutes; never silently uploads to unconfigured channels in the background"
+          }
+        }
+      }
+    },
+    "月还款预算必须大于 0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly repayment budget must be greater than 0"
+          }
+        }
+      }
+    },
+    "本地化棘轮门禁": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Localization ratchet gate"
+          }
+        }
+      }
+    },
+    "模块拆分健康门禁、延迟预算探针、10 万笔后台长稳压测、本地化棘轮与严格并发": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Module-split health gate, latency budget probes, 100,000-entry background stress test, localization ratchet, and strict concurrency"
+          }
+        }
+      }
+    },
+    "正在测量复式内核、本地 AI 检索、流水线、增量快照与规划仿真延迟…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring double-entry core, local AI retrieval, pipeline, delta snapshot, and planning simulation latency…"
+          }
+        }
+      }
+    },
+    "正在读取本机账本并整理证据…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading on-device ledger and assembling evidence…"
+          }
+        }
+      }
+    },
+    "添加一个可花账户后即可对账。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a spendable account to start reconciling."
+          }
+        }
+      }
+    },
+    "点击右上角运行随机仿真，查看达标概率与 P10/P50/P90 区间。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap Run Random Simulation at top right to see goal probability and P10/P50/P90 ranges."
+          }
+        }
+      }
+    },
+    "白→冰蓝 Liquid Glass、仅 iPhone 竖屏、零第三方库、免费 Apple ID 侧载不变": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White→ice-blue Liquid Glass, iPhone portrait only, zero third-party libraries, free Apple ID sideloading unchanged"
+          }
+        }
+      }
+    },
+    "真本地 AI 财务总监": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "True on-device AI Finance Director"
+          }
+        }
+      }
+    },
+    "知道了": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Got it"
+          }
+        }
+      }
+    },
+    "端侧 AI 财务总监": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device AI Finance Director"
+          }
+        }
+      }
+    },
+    "等待首次同步": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for first sync"
+          }
+        }
+      }
+    },
+    "系统入口只做只读跳转与轻量记账；所有业务数据仍保存在本机账本。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System entry points only perform read-only navigation and lightweight entry; all business data stays in the on-device ledger."
+          }
+        }
+      }
+    },
+    "系统融合 3.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System Fusion 3.0"
+          }
+        }
+      }
+    },
+    "自动把「瑞幸咖啡」「美团外卖」等商户映射到固定分类与账户，收款方名称自动规整。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatically maps merchants like Luckin Coffee and Meituan Takeout to fixed categories and accounts, and normalizes payee names."
+          }
+        }
+      }
+    },
+    "自动静默同步已关闭": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic silent sync is off"
+          }
+        }
+      }
+    },
+    "记一笔或添加账户后，这里会自动生成复式分录。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal entries are generated automatically here after you add a transaction or account."
+          }
+        }
+      }
+    },
+    "读剪贴板": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read clipboard"
+          }
+        }
+      }
+    },
+    "账单文本": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bill text"
+          }
+        }
+      }
+    },
+    "还没有模板，点击上方按钮从最近一笔支出生成。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No templates yet. Tap the button above to create one from your latest expense."
+          }
+        }
+      }
+    },
+    "重建 Spotlight": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rebuild Spotlight"
+          }
+        }
+      }
+    },
+    "重建 Spotlight 全库索引": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rebuild full Spotlight index"
+          }
+        }
+      }
+    },
+    "重新测速": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Re-measure"
+          }
+        }
+      }
+    },
+    "重新生成": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regenerate"
+          }
+        }
+      }
+    },
+    "长期财务规划": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long-term financial planning"
+          }
+        }
+      }
+    },
+    "长期财务规划与仿真": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long-term financial planning & simulation"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

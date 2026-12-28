@@ -507,9 +507,9 @@ final class V72RegressionTests: XCTestCase {
     // MARK: 18. 发布门禁与版本元数据
 
     func testV72ReleaseMetadataAndGates() {
-        XCTAssertEqual(ReleaseQualityV7.version, "7.5.0")
-        XCTAssertEqual(ReleaseQualityV7.build, 750)
-        XCTAssertTrue(ReleaseQualityV7.changelog.first?.contains("7.5.0") ?? false)
+        XCTAssertEqual(ReleaseQualityV7.version, "8.0.0")
+        XCTAssertEqual(ReleaseQualityV7.build, 800)
+        XCTAssertTrue(ReleaseQualityV7.changelog.first?.contains("8.0.0") ?? false)
         XCTAssertGreaterThanOrEqual(ReleaseQualityV7.testCoverage.last?.count ?? 0, 27, "按钮级 UI 自动化应达到 27 条")
         XCTAssertGreaterThanOrEqual(ReleaseQualityV7.totalAutomationTests, 284)
         XCTAssertTrue(ReleaseQualityV7.qaChecklist.contains { $0.contains("v7.4.0") })

@@ -10,6 +10,7 @@ struct LedgerHubView: View {
     private func T(_ key: String) -> String { L10n.t(key, lang) }
 
     private let features: [(emoji: String, title: String, subtitle: String, dest: HubDestination)] = [
+        ("🌊", "v8.0 七项大工程", "复式内核 · 全渠道 · AI 总监 · 同步 4.0 · 长期规划 · 系统融合", .v8Studio),
         ("🧩", "工程收官 7.5", "iOS 27 验收 · AI 周报 · 备份轮换 · 同步自检", .v75Studio),
         ("🧊", "体验与质量 7.4", "记一笔 2.0 · 保存筛选 · 图表 / 规则 / 导入 / 预测", .v74Studio),
         ("🔍", "对账中心 2.0", "账单去重 · 退款冲销 · 转账识别 · 缺失补录", .reconcileV7),
@@ -315,6 +316,7 @@ struct HubDestinationView: View {
             case .vaultV7: PrivacyVaultV7View()
             case .storyV7: AnnualStoryV7View()
             case .classV7: FinanceClassV7View()
+            case .v8Studio: V8StudioView()
             case .v75Studio: V75StudioView()
             case .v74Studio: V74StudioView()
                 }
@@ -344,6 +346,7 @@ enum HubDestination: Hashable {
     case aiButlerV5, statementAutoV5, familyPlusV5, annualStoryV5, debtStrategyV5, reportPackV5, performanceV5, watchLinkV5
     case receiptV6, rulesStudioV6, budgetV6, assetV6, coachV6, familyV6, systemEcoV6, themeMotionV6, dataSafetyV6, releaseV6
     case reconcileV7, ai4V7, invoiceV7, forecastV7, radarV7, scenesV7, freedomV7, watchV7, qualityV7, vaultV7, storyV7, classV7
+    case v8Studio
     case v75Studio
     case v74Studio
 }

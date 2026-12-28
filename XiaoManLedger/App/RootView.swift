@@ -226,8 +226,16 @@ struct RootView: View {
         .onOpenURL { url in handle(url) }
         .onContinueUserActivity("com.apple.corespotlightitem") { activity in
             if let id = activity.userInfo?["kCSSearchableItemActivityIdentifier"] as? String, !id.isEmpty {
-                router.spotlightTxId = id
-                tab = .bills
+                if id.hasPrefix("v8:") {
+                    let parts = id.split(separator: ":").map(String.init)
+                    let route = parts.count > 1 ? parts[1] : "hub"
+                    let focus = (route == "planning" || route == "accounting") ? route : "hub"
+                    UserDefaults.standard.set(focus, forKey: "xm.v8.focus")
+                    v6Sheet = .v8Studio
+                } else {
+                    router.spotlightTxId = id
+                    tab = .bills
+                }
             }
         }
         .onAppear {
@@ -235,6 +243,7 @@ struct RootView: View {
             store.refreshRecurring()
             SpotlightIndexer.schedule(store: store, delay: 800_000_000)
             router.consumeQuickAddRequest()
+            Task { await V8AutoSyncRunner.runIfNeeded(store: store) }
             syncSystemIfNeeded()
             if let pending = UserDefaults.standard.string(forKey: SystemEntryDelegate.pendingKey), !pending.isEmpty {
                 UserDefaults.standard.removeObject(forKey: SystemEntryDelegate.pendingKey)
@@ -282,6 +291,7 @@ struct RootView: View {
                 backgroundedAt = nil
                 store.refreshRecurring()
                 router.consumeQuickAddRequest()
+                Task { await V8AutoSyncRunner.runIfNeeded(store: store) }
                 syncSystemIfNeeded()
                 _ = fun.sync(store: store)
                 alertFxTargetsIfNeeded()
@@ -404,6 +414,20 @@ struct RootView: View {
         case "vault7": v6Sheet = .vaultV7
         case "story7": v6Sheet = .storyV7
         case "class7": v6Sheet = .classV7
+        case "v8", "v8accounting", "v8pipeline", "v8director", "v8sync", "v8planning", "v8system", "v8engineering":
+            let q = url.query ?? ""
+            let host = url.host ?? ""
+            let focus: String
+            if host == "v8accounting" || q.contains("focus=accounting") { focus = "accounting" }
+            else if host == "v8pipeline" || q.contains("focus=pipeline") { focus = "pipeline" }
+            else if host == "v8director" || q.contains("focus=director") { focus = "director" }
+            else if host == "v8sync" || q.contains("focus=sync") { focus = "sync" }
+            else if host == "v8planning" || q.contains("focus=planning") { focus = "planning" }
+            else if host == "v8system" || q.contains("focus=system") { focus = "system" }
+            else if host == "v8engineering" || q.contains("focus=engineering") { focus = "engineering" }
+            else { focus = "hub" }
+            UserDefaults.standard.set(focus, forKey: "xm.v8.focus")
+            v6Sheet = .v8Studio
         case "v75", "v75coach", "v75backup", "v75sync":
             let q = url.query ?? ""
             let host = url.host ?? ""

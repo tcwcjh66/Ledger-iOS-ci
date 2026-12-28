@@ -19,24 +19,24 @@ struct ReleaseGateV7: Identifiable, Equatable, Sendable {
 }
 
 enum ReleaseQualityV7 {
-    static let version = "7.5.0"
-    static let build = 750
-    static let releaseTitle = "iOS 27 工程收官 × 细节体验"
+    static let version = "8.0.0"
+    static let build = 800
+    static let releaseTitle = "七大工程 · 复式内核 × 真本地 AI × 同步 4.0"
     static let releaseDate = "2026-12-28"
 
     static let features: [ReleaseFeatureV7] = [
-        ReleaseFeatureV7(id: "ios27audit", index: 1, emoji: "🍎", title: "iOS 27 验收 2.0", subtitle: "真机运行时 / SDK 审计、兼容评分、真机 P0 清单与可分享报告"),
-        ReleaseFeatureV7(id: "coach2", index: 2, emoji: "🧠", title: "本地 AI 周报 / 月报 2.0", subtitle: "近 7 天与月度叙事、储蓄率、分类占比、上期对比与下一步建议"),
-        ReleaseFeatureV7(id: "anomaly2", index: 3, emoji: "🚨", title: "异常消费提醒 2.0", subtitle: "大额单笔、疑似重复、分类飙升、小额高频、预算燃烧速度 5 类检测"),
-        ReleaseFeatureV7(id: "backuprotation", index: 4, emoji: "🛡️", title: "备份加密轮换 2.0", subtitle: "保留最近 14 份 / 30 天、最新备份永不清理、90 天密码轮换提醒"),
-        ReleaseFeatureV7(id: "syncverify", index: 5, emoji: "🔄", title: "双机同步自检 2.0", subtitle: "加密信封往返、双向合并幂等、WebDAV HTTPS 与 iCloud 状态体检"),
-        ReleaseFeatureV7(id: "system2", index: 6, emoji: "🧩", title: "系统生态 2.0", subtitle: "Siri 本周花了多少 / 异常提醒、控制中心本地 AI 周报按钮"),
-        ReleaseFeatureV7(id: "a11y2", index: 7, emoji: "♿️", title: "无障碍巡检 2.0", subtitle: "超大动态字体布局、VoiceOver 标签、44pt 点击区、降低透明度 / 减弱动效"),
-        ReleaseFeatureV7(id: "engineering", index: 8, emoji: "🏗️", title: "工程健康与拆分", subtitle: "Swift 6 并发审计、大文件清单、v7.5 模块化拆分与编译提速指南"),
-        ReleaseFeatureV7(id: "l10n2", index: 9, emoji: "🌐", title: "本地化迁移 2.0", subtitle: "String Catalog 抽取 / 合并工具、新增 UI 100% 中英双语、棘轮门禁"),
-        ReleaseFeatureV7(id: "coverage2", index: 10, emoji: "🧪", title: "覆盖率提升", subtitle: "新增 30 项 v7.5 回归，自动化测试累计 284 项（257 单元/回归 + 27 XCUITest）"),
-        ReleaseFeatureV7(id: "appstore2", index: 11, emoji: "📦", title: "上架物料 2.0", subtitle: "App Store 截图脚本、隐私与更新文案、v7.5 发布说明与验收清单"),
-        ReleaseFeatureV7(id: "v74keep", index: 12, emoji: "🧊", title: "体验与质量 7.4 延续", subtitle: "记一笔 2.0、保存筛选、图表 / 规则 / 导入 / 预测全部保留")
+        ReleaseFeatureV7(id: "v8accounting", index: 1, emoji: "🧾", title: "复式财务内核 8.0", subtitle: "借贷平衡日记账、试算平衡、资产负债表、多币种敞口、对账、月结与审计日志"),
+        ReleaseFeatureV7(id: "v8pipeline", index: 2, emoji: "⚡️", title: "全渠道自动记账 3.0", subtitle: "剪贴板 / 分享 / 通知 / OCR / PDF / CSV / 银行账单统一入口，商户模板与双重去重"),
+        ReleaseFeatureV7(id: "v8director", index: 3, emoji: "🤖", title: "真本地 AI 财务总监", subtitle: "Apple Foundation Models 端侧模型 + Tool Calling + 账单证据引用，老机型自动降级"),
+        ReleaseFeatureV7(id: "v8sync", index: 4, emoji: "🔄", title: "同步 4.0", subtitle: "操作日志增量同步、删除墓碑、向量时钟、冲突自动合并、15 分钟静默同步调度"),
+        ReleaseFeatureV7(id: "v8planning", index: 5, emoji: "🧭", title: "长期财务规划与仿真", subtitle: "12–60 个月推演、6 种情景、FIRE、雪崩/雪球债务优化、保险缺口、Monte Carlo"),
+        ReleaseFeatureV7(id: "v8system", index: 6, emoji: "🧩", title: "系统融合 3.0", subtitle: "Spotlight 全库搜索、两个控制中心按钮、v8 App Intents、深链路由与 Watch/实时活动状态"),
+        ReleaseFeatureV7(id: "v8engineering", index: 7, emoji: "🛠️", title: "工程现代化", subtitle: "模块拆分健康门禁、延迟预算探针、10 万笔后台长稳压测、本地化棘轮与严格并发"),
+        ReleaseFeatureV7(id: "v8compat", index: 8, emoji: "🍎", title: "iOS 18–27 全兼容", subtitle: "白→冰蓝 Liquid Glass、仅 iPhone 竖屏、零第三方库、免费 Apple ID 侧载不变"),
+        ReleaseFeatureV7(id: "v75keep", index: 9, emoji: "🧩", title: "v7.5 工程收官延续", subtitle: "iOS 27 验收、AI 周报月报、备份轮换、双机同步自检与无障碍巡检全部保留"),
+        ReleaseFeatureV7(id: "v74keep", index: 10, emoji: "🧊", title: "体验与质量 7.4 延续", subtitle: "记一笔 2.0、保存筛选、图表 / 规则 / 导入 / 预测全部保留"),
+        ReleaseFeatureV7(id: "v73keep", index: 11, emoji: "🛡️", title: "数据健壮性延续", subtitle: "旧备份前向兼容、数据体检、回滚、回收站与时间机器全部保留"),
+        ReleaseFeatureV7(id: "v72keep", index: 12, emoji: "⌚", title: "Watch 与小组件生态延续", subtitle: "Watch 伴随端、表盘小组件、14 个小组件组件与实时活动全部保留")
     ]
     static let testCoverage: [(name: String, count: Int)] = [
         ("核心 / 洞察 / 性能基础", 85),
@@ -49,6 +49,7 @@ enum ReleaseQualityV7 {
         ("v7.3 工程回归", 22),
         ("v7.4 工程回归", 24),
         ("v7.5 工程回归", 30),
+        ("v8.0 七大工程回归", 32),
         ("XCUITest 按钮级交互", 27)
     ]
 
@@ -74,7 +75,8 @@ enum ReleaseQualityV7 {
         "v7.4：记一笔表达式与连续记账、保存筛选 / 自然语言搜索、可点按图表、规则 2.0、CSV 列映射、30/60 天预测、续签管家、真机验收、性能门禁与色盲调色板",
         "CI 全绿并产出 v7.4.0 未签名 IPA（含 Watch 伴侣 App 与 Watch Widgets 扩展），新增 UI 100% 加英文、本地化棘轮门禁生效",
         "v7.5：iOS 27 兼容验收、本地 AI 周报/月报与 5 类异常提醒、备份 14 份/30 天轮换、双机同步自检、Siri 与控制中心 2.0、无障碍巡检",
-        "CI（Xcode 27 / iphoneos27 SDK）全绿并产出 v7.5.0 未签名 IPA，自动化测试累计 284 项，新增 UI 100% 中英双语"
+        "CI（Xcode 27 / iphoneos27 SDK）全绿并产出 v7.5.0 未签名 IPA，自动化测试累计 284 项，新增 UI 100% 中英双语",
+        "v8.0：复式多币种内核、全渠道自动记账 3.0、Apple 端侧 AI 财务总监、同步 4.0、长期规划与 Monte Carlo、系统融合 3.0、工程现代化与 10 万笔压测；自动化测试累计 316 项"
     ]
 
     static func gates(data: LedgerData, backupsCount: Int, settings: LedgerSettings, privacyEnabled: Bool = false,
@@ -103,6 +105,13 @@ enum ReleaseQualityV7 {
     }
 
     static let changelog: [String] = [
+        "v8.0.0 · 七大工程 · 复式内核 × 真本地 AI × 同步 4.0",
+        "复式记账与多币种财务内核：借贷平衡日记账、试算平衡、资产负债表、账户对账、汇兑重估、月结、审计日志与迁移体检",
+        "全渠道自动记账 3.0：7 类入口统一解析，商户别名归一、模板覆盖分类/账户、批内与历史双重去重",
+        "真本地 AI 财务总监：Apple Foundation Models + Tool Calling + 证据引用，iOS 18–25 与非 AI 设备自动降级本地规则引擎",
+        "同步 4.0：操作日志增量包、删除墓碑、向量时钟、LWW 冲突合并、15 分钟静默调度与 WebDAV/离线三通道",
+        "长期规划与仿真：12–60 个月、6 种情景、FIRE、债务雪崩/雪球、保险与应急金缺口、Monte Carlo 300 路径",
+        "系统融合 3.0 与工程现代化：Spotlight 全库、两个控制中心按钮、3 个 v8 App Intents、延迟探针与 10 万笔后台压测",
         "v7.5.0 · iOS 27 工程收官 × 细节体验",
         "iOS 27 兼容验收 2.0：运行时 / SDK 审计、兼容评分、真机 P0 清单与分享报告；系统生态新增 Siri 周报 / 异常提醒与控制中心按钮",
         "本地 AI 周报 / 月报 2.0 与 5 类异常消费提醒；备份加密轮换 14 份 / 30 天与 90 天密码轮换；WebDAV / CloudKit 双机自检与合并幂等验证",

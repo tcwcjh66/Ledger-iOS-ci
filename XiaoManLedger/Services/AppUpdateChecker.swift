@@ -24,11 +24,11 @@ enum AppUpdateChecker {
     static let actionsURLString = "https://github.com/tcwcjh66/Ledger-iOS/actions"
 
     static var currentVersion: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "7.5.0"
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "8.0.0"
     }
 
     static var currentBuild: Int {
-        Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "750") ?? 750
+        Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "800") ?? 800
     }
 
     static var currentBuildText: String { "\(currentBuild)" }
@@ -64,6 +64,13 @@ enum AppUpdateChecker {
     }
 
     static let changelog: [ChangelogEntry] = [
+        ChangelogEntry(version: "8.0.0", title: "七大工程 · 复式内核 × 真本地 AI × 同步 4.0", date: "2026-12-28", items: [
+            "复式财务内核 8.0：借贷平衡日记账、试算平衡、资产负债表、账户对账、多币种敞口与汇兑重估、月结与审计日志",
+            "全渠道自动记账 3.0：剪贴板 / 分享 / 通知 / 截图 OCR / PDF / CSV / 银行账单统一入口，商户别名归一、模板覆盖与双重去重",
+            "真本地 AI 财务总监：Apple Foundation Models 端侧模型 + Tool Calling + 账单证据引用，iOS 18–25 与非 AI 设备自动降级本地规则",
+            "同步 4.0：操作日志增量包、删除墓碑、向量时钟、LWW 冲突合并、15 分钟静默调度与 WebDAV / 离线三通道",
+            "长期规划与仿真：12–60 个月、6 种情景、FIRE、债务雪崩 / 雪球、保险与应急金缺口、Monte Carlo；系统融合 3.0 与工程现代化，新增 32 项回归测试，累计 316 项自动化；版本升级至 8.0.0 (800)"
+        ]),
         ChangelogEntry(version: "7.5.0", title: "iOS 27 工程收官 × 细节体验", date: "2026-12-28", items: [
             "iOS 27 兼容验收 2.0：读取真实运行时与 DTSDKName，Liquid Glass 原生材质、真机 P0 清单与可分享兼容报告",
             "本地 AI 周报 / 月报 2.0：近 7 天与月度叙事、储蓄率、分类占比、上期对比与下一步建议，离线计算不上传",
