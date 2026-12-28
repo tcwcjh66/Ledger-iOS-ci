@@ -374,7 +374,7 @@ final class V75RegressionTests: XCTestCase {
         let cfg = WebDAVConfig(serverURL: "https://dav.example.com/dav", username: "user", remotePath: "Ledger/ledger.enc", autoSync: true)
         let summary = EngineeringReportV75.summary(data: data, backups: 3, webdav: cfg, cloudSignedIn: true,
                                                     lastSync: day(2027, 1, 15), now: day(2027, 1, 15))
-        XCTAssertTrue(summary.contains("Ledger v7.5.0 工程体检"))
+        XCTAssertTrue(summary.contains("Ledger v8.0.0 工程体检"))
         XCTAssertTrue(summary.contains("iOS 27 兼容分"))
         XCTAssertTrue(summary.contains("自动化测试"))
         XCTAssertTrue(summary.contains("同步自检"))
