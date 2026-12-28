@@ -595,7 +595,7 @@ struct AddTransactionSheet: View {
                 draft.categoryId = suggestion.categoryId
             }
             lastSuggestedCategory = suggestion.categoryId
-            smartHint = "已智能归类到「\(store.categoryName(suggestion.categoryId))」· \(smartReasonText(suggestion.reason))"
+            smartHint = "已智能归类到「\(store.category(suggestion.categoryId)?.name ?? "分类")」· \(smartReasonText(suggestion.reason))"
         }
     }
 
