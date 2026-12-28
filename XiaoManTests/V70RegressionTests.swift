@@ -508,14 +508,14 @@ final class V70RegressionTests: XCTestCase {
     // MARK: 12. 发布与质量 7.0 门禁
 
     func testV70ReleaseGateAndCoverage() {
-        XCTAssertEqual(ReleaseQualityV7.version, "7.3.0")
-        XCTAssertEqual(ReleaseQualityV7.build, 730)
+        XCTAssertEqual(ReleaseQualityV7.version, "7.4.0")
+        XCTAssertEqual(ReleaseQualityV7.build, 740)
         XCTAssertEqual(ReleaseQualityV7.features.count, 12)
-        XCTAssertEqual(ReleaseQualityV7.testCoverage.reduce(0) { $0 + $1.count }, 229)
+        XCTAssertEqual(ReleaseQualityV7.testCoverage.reduce(0) { $0 + $1.count }, 254)
         XCTAssertEqual(ReleaseQualityV7.testCoverage.last?.name, "XCUITest 按钮级交互")
-        XCTAssertEqual(ReleaseQualityV7.testCoverage.last?.count, 26)
+        XCTAssertEqual(ReleaseQualityV7.testCoverage.last?.count, 27)
         XCTAssertEqual(ReleaseQualityV7.qaChecklist.count, 18)
-        XCTAssertTrue(ReleaseQualityV7.changelog.first?.contains("7.3.0") ?? false)
+        XCTAssertTrue(ReleaseQualityV7.changelog.first?.contains("7.4.0") ?? false)
 
         let data = makeData(txs: [tx("t1", 18, DateKey.todayKey(now: fixedNow), note: "咖啡")])
         let gates = ReleaseQualityV7.gates(data: data, backupsCount: 1, settings: data.settings, privacyEnabled: true, stabilityPassed: true, now: fixedNow)

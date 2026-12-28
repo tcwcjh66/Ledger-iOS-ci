@@ -12,9 +12,14 @@ struct AddTransactionSheet: View {
     @State private var sticker: String = ""
     @State private var mood: String = ""
     @State private var reimburse: ReimburseStatus? = nil
+    @State private var continuous = false
+    @State private var smartHint = ""
+    @State private var lastSuggestedCategory: String? = nil
+    @State private var savedFlash = ""
     @FocusState private var noteFocused: Bool
 
     private let keypadRows: [[String]] = [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], [".", "0", "⌫"]]
+    private let operatorKeys: [String] = ["+", "-", "×", "÷"]
 
     init(editingDraft: TxDraft?) {
         self.editingDraft = editingDraft
@@ -91,23 +96,53 @@ struct AddTransactionSheet: View {
     }
 
     private var amountDisplay: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 4) {
-            Text("¥")
-                .font(XMFont.rounded(24, weight: .bold))
-                .foregroundStyle(draft.type == .income ? XMColor.green : XMColor.blue)
-            Text(draft.amountText.isEmpty ? "0" : draft.amountText)
-                .font(XMFont.amount(46, weight: .heavy))
-                .foregroundStyle(draft.amountText.isEmpty ? XMColor.textTertiary : XMColor.textPrimary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.5)
-                .contentTransition(.numericText())
-                .animation(.snappy(duration: 0.15), value: draft.amountText)
-            Spacer()
-            if !isEditing && draft.type != .transfer && isQuickAccount {
-                Text("· 默认用上一个账户")
-                    .font(.system(size: 11))
-                    .foregroundStyle(XMColor.textTertiary)
+        VStack(alignment: .leading, spacing: 3) {
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text("¥")
+                    .font(XMFont.rounded(24, weight: .bold))
+                    .foregroundStyle(draft.type == .income ? XMColor.green : XMColor.blue)
+                Text(draft.amountText.isEmpty ? "0" : draft.amountText)
+                    .font(XMFont.amount(46, weight: .heavy))
+                    .foregroundStyle(draft.amountText.isEmpty ? XMColor.textTertiary : XMColor.textPrimary)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                    .contentTransition(.numericText())
+                    .animation(.snappy(duration: 0.15), value: draft.amountText)
+                    .accessibilityIdentifier("add.amount")
+                Spacer()
+                if !isEditing && draft.type != .transfer && isQuickAccount {
+                    Text("· 默认用上一个账户")
+                        .font(.system(size: 11))
+                        .foregroundStyle(XMColor.textTertiary)
+                        .lineLimit(1)
+                }
+            }
+            if draft.expression.hasOperator {
+                HStack(spacing: 6) {
+                    Image(systemName: "equal.circle.fill").font(.system(size: 12, weight: .bold)).foregroundStyle(XMColor.blue)
+                    if let err = draft.expression.error {
+                        Text(err == "incomplete" && draft.expression.isComplete == false ? "算式还没写完，继续输入数字" : "算式无法计算，请检查")
+                            .font(.system(size: 12, weight: .semibold)).foregroundStyle(XMColor.orange)
+                    } else {
+                        Text("= ¥\(draft.expression.formatted)")
+                            .font(XMFont.amount(15, weight: .bold)).foregroundStyle(XMColor.blue)
+                        if !draft.expression.isComplete {
+                            Text("继续输入…").font(.system(size: 11, weight: .medium)).foregroundStyle(XMColor.textTertiary)
+                        }
+                    }
+                }
+                .accessibilityIdentifier("add.expressionResult")
+            }
+            if !smartHint.isEmpty {
+                HStack(spacing: 5) {
+                    Text("✨").font(.system(size: 11))
+                    Text(smartHint).font(.system(size: 11.5, weight: .semibold)).foregroundStyle(XMColor.purple)
+                }
+                .accessibilityIdentifier("add.smartHint")
+            }
+            if !savedFlash.isEmpty {
+                Text(savedFlash).font(.system(size: 12, weight: .bold)).foregroundStyle(XMColor.green)
+                    .accessibilityIdentifier("add.savedFlash")
             }
         }
         .padding(.vertical, 2)
@@ -162,6 +197,7 @@ struct AddTransactionSheet: View {
                 .focused($noteFocused)
                 .submitLabel(.done)
                 .onSubmit { noteFocused = false }
+                .onChange(of: draft.note) { _, _ in applySmartSuggestionIfNeeded() }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 11)
@@ -387,11 +423,44 @@ struct AddTransactionSheet: View {
 
     private var keypad: some View {
         VStack(spacing: 6) {
+            HStack(spacing: 6) {
+                ForEach(operatorKeys, id: \.self) { op in
+                    Button {
+                        draft.press(op)
+                        Haptics.tap()
+                    } label: {
+                        Text(op)
+                            .font(XMFont.rounded(21, weight: .bold))
+                            .foregroundStyle(XMColor.blue)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 40)
+                            .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    }
+                    .buttonStyle(KeypadButtonStyle())
+                    .accessibilityIdentifier("add.op.\(op)")
+                }
+                Button {
+                    draft.press("AC")
+                    smartHint = ""
+                    savedFlash = ""
+                    Haptics.tap()
+                } label: {
+                    Text("AC")
+                        .font(XMFont.rounded(15, weight: .bold))
+                        .foregroundStyle(XMColor.textSecondary)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 40)
+                        .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                }
+                .buttonStyle(KeypadButtonStyle())
+                .accessibilityIdentifier("add.op.AC")
+            }
             ForEach(keypadRows, id: \.self) { row in
                 HStack(spacing: 6) {
                     ForEach(row, id: \.self) { key in
                         Button {
                             draft.press(key)
+                            Haptics.tap()
                         } label: {
                             Group {
                                 if key == "⌫" {
@@ -431,6 +500,25 @@ struct AddTransactionSheet: View {
                 .accessibilityLabel("删除这笔账单")
                 .accessibilityIdentifier("add.delete")
             }
+            if !isEditing {
+                Button {
+                    continuous.toggle()
+                    Haptics.tap()
+                } label: {
+                    VStack(spacing: 2) {
+                        Image(systemName: continuous ? "infinity.circle.fill" : "infinity.circle").font(.system(size: 19, weight: .semibold))
+                        Text("连续记账").font(.system(size: 9.5, weight: .bold))
+                    }
+                    .foregroundStyle(continuous ? .white : XMColor.blue)
+                    .frame(width: 58, height: 50)
+                    .background(continuous ? AnyShapeStyle(XMColor.blue) : AnyShapeStyle(Color.white.opacity(0.55)), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(continuous ? Color.white.opacity(0.3) : XMColor.blue.opacity(0.25), lineWidth: 0.8))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("连续记账")
+                .accessibilityValue(continuous ? "1" : "0")
+                .accessibilityIdentifier("add.continuous")
+            }
             GlassPrimaryButton(isEditing ? "保存修改" : "保存", systemImage: "checkmark",
                                tint: draft.type == .income ? XMColor.green : XMColor.blue,
                                isEnabled: draft.amount > 0 && !draft.accountId.isEmpty,
@@ -467,6 +555,8 @@ struct AddTransactionSheet: View {
     private func setType(_ newType: TxType) {
         guard newType != draft.type else { return }
         draft.type = newType
+        smartHint = ""
+        lastSuggestedCategory = nil
         if newType == .transfer {
             draft.categoryId = ""
             if draft.toAccountId.isEmpty || draft.toAccountId == draft.accountId {
@@ -477,6 +567,35 @@ struct AddTransactionSheet: View {
             if store.category(draft.categoryId)?.type != kind {
                 draft.categoryId = store.categories.first(where: { $0.type == kind })?.id ?? ""
             }
+        }
+    }
+
+    private func smartReasonText(_ reason: String) -> String {
+        switch reason {
+        case "sameNote": return "同备注记忆"
+        case "similarNote": return "相似备注记忆"
+        case "lastAccount": return "上次用这个账户的分类"
+        default: return "最近常用分类"
+        }
+    }
+
+    /// v7.4：根据备注相似度 / 同账户最近分类自动预选，用户手动改过分类后不再覆盖
+    private func applySmartSuggestionIfNeeded() {
+        guard !isEditing, draft.type != .transfer else { return }
+        let trimmed = draft.note.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else {
+            smartHint = ""
+            lastSuggestedCategory = nil
+            return
+        }
+        guard let suggestion = SmartEntryMemoryV74.suggest(type: draft.type, note: trimmed, data: store.data, accountId: draft.accountId) else { return }
+        let defaultId = categories.first?.id
+        if draft.categoryId.isEmpty || draft.categoryId == defaultId || draft.categoryId == lastSuggestedCategory {
+            if draft.categoryId != suggestion.categoryId {
+                draft.categoryId = suggestion.categoryId
+            }
+            lastSuggestedCategory = suggestion.categoryId
+            smartHint = "已智能归类到「\(store.categoryName(suggestion.categoryId))」· \(smartReasonText(suggestion.reason))"
         }
     }
 
@@ -496,6 +615,24 @@ struct AddTransactionSheet: View {
             store.setReimburse(txId: txID, status: reimburse)
         }
         _ = fun.sync(store: store)
+        if continuous && !isEditing {
+            // 连续记账 2.0：保留类型 / 账户 / 日期 / 分类，清空金额与备注，不关闭面板
+            let savedText = Money.symbol(draft.amount)
+            let keptType = draft.type
+            let keptAccount = draft.accountId
+            let keptTo = draft.toAccountId
+            let keptCategory = draft.categoryId
+            let keptDate = draft.date
+            draft = TxDraft(id: nil, type: keptType, amountText: "", categoryId: keptCategory, accountId: keptAccount, toAccountId: keptTo, date: keptDate, note: "")
+            sticker = ""
+            mood = ""
+            reimburse = nil
+            smartHint = ""
+            lastSuggestedCategory = nil
+            savedFlash = "✓ 已保存 \(savedText)，继续记下一笔"
+            Haptics.success()
+            return
+        }
         if fun.celebration == nil {
             fun.celebrate(message: "记好啦 🐳 小鱼干 +1", emoji: draft.type == .income ? "💰" : "✨")
         }

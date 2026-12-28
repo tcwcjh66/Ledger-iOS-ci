@@ -1,9 +1,9 @@
 import XCTest
 import CoreGraphics
 
-/// Ledger v7.3 · 按钮级真实 UI 交互测试（26 条）
+/// Ledger v7.4 · 按钮级真实 UI 交互测试（27 条）
 /// 覆盖：记一笔/编辑删除/重置清空/页签切换/一句话记账/搜索/预算/分类/备份校验/降低透明度 +
-/// 数据健康修复/10 万压测/粗体文字/13 个业务中心/英文页签。
+/// 数据健康修复/10 万压测/粗体文字/13 个业务中心/英文页签/体验与质量中心 7.4。
 final class XiaoManUITests: XCTestCase {
 
     private var app: XCUIApplication!
@@ -625,5 +625,16 @@ final class XiaoManUITests: XCTestCase {
         XCTAssertTrue(tabButton("Me").exists, "英文模式下找不到 Me 页签")
         XCTAssertTrue(tabButton("Bills").exists, "英文模式下找不到 Bills 页签")
         attachScreenshot("v7.3-英文首页")
+    }
+
+    // MARK: 27. v7.4 体验与质量中心入口
+
+    func testV74StudioOpens() {
+        app = launch(reset: true, route: "v74")
+        XCTAssertTrue(labelContaining("体验与质量中心").waitForExistence(timeout: 20), "体验与质量中心未打开")
+        let renewalEntry = app.buttons["v74.entry.renewal"]
+        let renewalText = app.staticTexts["续签管家 2.0"]
+        XCTAssertTrue(renewalEntry.waitForExistence(timeout: 10) || renewalText.exists, "续签管家入口未渲染")
+        attachScreenshot("v7.4-体验与质量中心")
     }
 }

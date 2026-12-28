@@ -2,10 +2,10 @@
 """Ledger 本地化巡检：
 1) 校验 Localizable.xcstrings 中每条词条都有英文翻译；
 2) 扫描 Swift 源码中的直接 UI 中文文案（Text / Button / Label / HubHeader / 标题 / 占位符等），
-   报告尚未进入 String Catalog 的候选（信息性报告，不阻塞旧页面）。
+   与 v7.4 冻结的旧页面基线对比：任何新增未收录到 String Catalog 的文案都会让门禁失败。
 
 用法：python3 Scripts/localization_audit.py [--limit 30] [--list]
-退出码：String Catalog 有缺翻译时返回 1；其余情况返回 0。
+退出码：String Catalog 有缺翻译、或新增 UI 文案超出冻结基线时返回 1。
 """
 import json
 import os
@@ -14,6 +14,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATALOG = os.path.join(ROOT, "XiaoManLedger", "Resources", "Localizable.xcstrings")
+BASELINE = os.path.join(ROOT, "Scripts", "localization_baseline_v74.json")
 SCAN_DIRS = [
     os.path.join(ROOT, "XiaoManLedger"),
     os.path.join(ROOT, "WatchApp"),
@@ -102,6 +103,22 @@ def main():
     if unique and "--list" in sys.argv:
         for s in sorted(unique)[:limit]:
             print("   ·", s)
+
+    # v7.4 本地化棘轮门禁：旧页面硬编码文案冻结在 baseline，新文案必须全部进入 String Catalog。
+    baseline = set()
+    if os.path.exists(BASELINE):
+        with open(BASELINE, encoding="utf-8") as f:
+            baseline = set(json.load(f).get("keys") or [])
+    else:
+        print("Localization gate failed: 缺少基线文件 Scripts/localization_baseline_v74.json")
+        return 1
+    new_missing = sorted(unique - baseline)
+    print(f"本地化棘轮门禁：基线 {len(baseline)} 条旧硬编码文案；新增未收录 {len(new_missing)} 条")
+    if new_missing:
+        print("新增 UI 文案尚未进入 String Catalog（必须补齐中文 + 英文翻译）：")
+        for key in new_missing[:limit]:
+            print("  +", key)
+        return 1
     print("Localization audit completed.")
     return 0
 

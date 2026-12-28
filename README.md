@@ -1,8 +1,22 @@
-# Ledger · 原生 iOS 记账 App（Xcode 工程：XiaoManLedger）· v7.3.0
+# Ledger · 原生 iOS 记账 App（Xcode 工程：XiaoManLedger）· v7.4.0
 
 「小得盈满」——原生 iPhone 记账 App。SwiftUI + SwiftData 全量重写，液态玻璃（Liquid Glass）设计语言，白 → 冰蓝渐变底板，只做 iPhone 竖屏，兼容 **iOS 18 → iOS 27**（iOS 26 / 27 自动启用系统原生 Liquid Glass 材质）。
 
-> 历史版本说明保留在下方；最新工程状态以本节 v7.3.0 与 `Docs/上架与合规材料-v7.3.md`、`Docs/iOS27兼容审计-v7.3.md` 为准。
+> 历史版本说明保留在下方；最新工程状态以本节 v7.4.0 与 `Docs/v7.4-发布说明与验收.md` 为准。
+
+---
+
+### v7.4 新增：生活体验 × 质量收口（记一笔 2.0 · 体验与质量中心 · 27 条 UI 自动化 · 254 项自动化）
+
+| 工程 | 落地内容 | 主要文件 |
+| --- | --- | --- |
+| 记一笔 2.0 | 金额支持四则运算表达式（`12+8`、`35-6`、`12×3`、`100÷4`）、连续记账不关闭面板、同备注 / 相似备注 / 同账户智能分类记忆、运算符行与触感反馈 | `Core/V74Engineering.swift`、`Core/TxDraft.swift`、`Features/Add/AddTransactionSheet.swift` |
+| 搜索 2.0 | 分类 + 账户组合筛选、保存常用筛选（最多 12 条）、自然语言一句话解析（今天 / 上月 / 收入 / 金额区间 / #标签） | `Features/Hub/SearchView.swift`、`Core/TagsSearch.swift` |
+| 体验与质量中心 7.4 | 续签管家 2.0（7 天倒计时 + 到期前 2/1/0 天本地通知）、真机验收中心（4 项自动 + 8 项 P0 清单 + 可分享报告）、可交互柱状图（点按看当日明细 + 环比同比 + 分类排行）、规则引擎 2.0（关键词 / 正则 / 金额 / 账户 / 星期 / 优先级 + 沙盒预演 + 撤销）、CSV 列映射导入预览与整批撤销、30/60 天账单日历与现金流预测、性能门禁与崩溃演练、色盲友好调色板 | `Features/Hub/V74/V74StudioView.swift`、`Features/Hub/V74/V74FeatureViews.swift`、`Core/V74Engineering.swift` |
+| 本地化棘轮门禁 | 新增界面文案 101 条全部补齐英文，String Catalog 536 → 637 条且 100% 含英文；`localization_audit.py` 冻结 1,367 条旧页面基线，任何新增未收录文案直接失败 | `Resources/Localizable.xcstrings`、`Scripts/localization_audit.py`、`Scripts/localization_baseline_v74.json` |
+| 测试与 CI | 新增 24 项 v7.4 单元/回归 + 1 条 XCUITest，累计 254 项自动化（227 单元/回归 + 27 UI）；CI 版本、产物名与深链冒烟更新到 v7.4 / `v74` | `XiaoManTests/V74RegressionTests.swift`、`XiaoManUITests/XiaoManUITests.swift`、`.github/workflows/ios-acceptance.yml` |
+
+> 版本：`7.4.0 (740)`。边界：iOS 27 兼容为条件化代码 + iOS 26.x 模拟器回归，尚无 iOS 27 运行时真机实测；当前未连接 iPhone，Sideloadly 真机安装与 7 天续签需连接设备后执行；旧页面 1,367 条硬编码中文仍按冻结基线分批迁移。
 
 ---
 

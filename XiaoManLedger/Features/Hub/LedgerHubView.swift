@@ -10,6 +10,7 @@ struct LedgerHubView: View {
     private func T(_ key: String) -> String { L10n.t(key, lang) }
 
     private let features: [(emoji: String, title: String, subtitle: String, dest: HubDestination)] = [
+        ("🧊", "体验与质量 7.4", "记一笔 2.0 · 保存筛选 · 图表 / 规则 / 导入 / 预测", .v74Studio),
         ("🔍", "对账中心 2.0", "账单去重 · 退款冲销 · 转账识别 · 缺失补录", .reconcileV7),
         ("🧠", "本地 AI 4.0", "月报解读 · 自然语言查账 · 语音多笔记账", .ai4V7),
         ("🧾", "票据档案 2.0", "发票税号查重 · 报销单 PDF · 进度核销", .invoiceV7),
@@ -313,6 +314,7 @@ struct HubDestinationView: View {
             case .vaultV7: PrivacyVaultV7View()
             case .storyV7: AnnualStoryV7View()
             case .classV7: FinanceClassV7View()
+            case .v74Studio: V74StudioView()
                 }
     }
 }
@@ -340,6 +342,7 @@ enum HubDestination: Hashable {
     case aiButlerV5, statementAutoV5, familyPlusV5, annualStoryV5, debtStrategyV5, reportPackV5, performanceV5, watchLinkV5
     case receiptV6, rulesStudioV6, budgetV6, assetV6, coachV6, familyV6, systemEcoV6, themeMotionV6, dataSafetyV6, releaseV6
     case reconcileV7, ai4V7, invoiceV7, forecastV7, radarV7, scenesV7, freedomV7, watchV7, qualityV7, vaultV7, storyV7, classV7
+    case v74Studio
 }
 
 extension HubDestination: Identifiable {

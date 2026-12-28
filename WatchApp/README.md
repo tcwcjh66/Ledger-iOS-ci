@@ -19,7 +19,7 @@
 - Target：`LedgerWatchWidgets`（`com.apple.product-type.app-extension`，`PRODUCT_BUNDLE_IDENTIFIER = com.xiaoman.ledger.watchkitapp.widget`，`Config/WatchWidgetInfo.plist`，扩展点 `com.apple.widgetkit-extension`，`WATCHOS_DEPLOYMENT_TARGET = 11.0`），由 `LedgerWatch` 通过 **Embed Watch Extensions**（`PlugIns/LedgerWatchWidgets.appex`）嵌入。
 - Scheme：`LedgerWatch` 可单独编译验证；主 Scheme `XiaoManLedger` 通过 `Embed Watch Content` 自动构建并嵌入 Watch App。
 - iPhone 端同步：`XiaoManLedger/Services/WatchSyncManager.swift` 已在主 App target，负责快照下行与手表 `quickExpense` 待入账队列上行；v7.2 起快照同时尝试写入 App Group `group.com.xiaoman.ledger` 与标准 UserDefaults。
-- CI：`ios-acceptance.yml` 会编译 `LedgerWatch`，并在 `Verify IPA` 阶段校验 `Watch/LedgerWatch.app/LedgerWatch`、`Watch/LedgerWatch.app/PlugIns/LedgerWatchWidgets.appex/LedgerWatchWidgets` 与两者的 `Info.plist` / 版本号 `7.3.0 (730)`。
+- CI：`ios-acceptance.yml` 会编译 `LedgerWatch`，并在 `Verify IPA` 阶段校验 `Watch/LedgerWatch.app/LedgerWatch`、`Watch/LedgerWatch.app/PlugIns/LedgerWatchWidgets.appex/LedgerWatchWidgets` 与两者的 `Info.plist` / 版本号 `7.4.0 (740)`。
 
 ## 说明
 

@@ -404,6 +404,7 @@ struct RootView: View {
         case "vault7": v6Sheet = .vaultV7
         case "story7": v6Sheet = .storyV7
         case "class7": v6Sheet = .classV7
+        case "v74", "renewal74", "acceptance74": v6Sheet = .v74Studio
         default: tab = .home
         }
     }

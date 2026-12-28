@@ -451,6 +451,12 @@ struct ProfileView: View {
                     }
                     .buttonStyle(.plain)
                     divider
+                    NavigationLink(value: HubDestination.v74Studio) {
+                        rowContent(icon: "sparkles.rectangle.stack.fill", color: "#5AB8FF", title: "体验与质量中心 7.4", subtitle: "续签管家 · 真机验收 · 保存筛选 · 图表 / 规则 / 预测", chevron: true)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("profile.v74")
+                    divider
                     Button {
                         showResetSampleConfirm = true
                     } label: {

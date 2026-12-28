@@ -83,6 +83,9 @@ final class LedgerStore {
     // MARK: v3.8 智能记账撤销 / 规则沙盒撤销
     private(set) var lastSmartEntryIDs: [String] = []
     private(set) var ruleUndoTransactions: [Tx]? = nil
+    // MARK: v7.4 规则 2.0 撤销 / CSV 导入批次撤销
+    private var smartRuleUndoV74: [String: String?]? = nil
+    private(set) var lastCSVImportIDsV74: [String] = []
     static let keepSampleKey = "xm.keepSampleOnLaunch"
     @ObservationIgnored private var suppressNextFunCelebration = false
 
@@ -2131,5 +2134,62 @@ extension LedgerStore {
         let allowed = AutoLockPolicy.options.contains(seconds) ? seconds : 60
         data.settings.autoLockSeconds = allowed
         commit()
+    }
+
+    // MARK: - v7.4 规则引擎 2.0 与 CSV 导入批次撤销
+
+    @discardableResult
+    func applySmartRulesV74(_ rules: [SmartRuleV74]) -> Int {
+        let before = Dictionary(uniqueKeysWithValues: data.transactions.map { ($0.id, $0.categoryId) })
+        var copy = data
+        let apps = SmartRuleEngineV74.apply(rules: rules, to: &copy)
+        guard !apps.isEmpty else { return 0 }
+        smartRuleUndoV74 = before
+        data = copy
+        commit()
+        return apps.count
+    }
+
+    var canUndoSmartRulesV74: Bool { smartRuleUndoV74 != nil }
+
+    @discardableResult
+    func undoSmartRulesV74() -> Bool {
+        guard let before = smartRuleUndoV74 else { return false }
+        for idx in data.transactions.indices {
+            if let old = before[data.transactions[idx].id] {
+                data.transactions[idx].categoryId = old
+            }
+        }
+        smartRuleUndoV74 = nil
+        commit()
+        return true
+    }
+
+    @discardableResult
+    func importCSVDraftsV74(_ drafts: [TxDraft]) -> (added: Int, skipped: Int) {
+        let before = Set(data.transactions.map(\.id))
+        let result = importTransactions(drafts)
+        let newIDs = data.transactions.map(\.id).filter { !before.contains($0) }
+        lastCSVImportIDsV74 = newIDs
+        return result
+    }
+
+    var canUndoCSVImportV74: Bool { !lastCSVImportIDsV74.isEmpty }
+
+    /// 把上一次 CSV 导入的流水整批移入回收站（可再恢复），返回移走的笔数
+    @discardableResult
+    func undoLastCSVImportV74() -> Int {
+        let ids = Set(lastCSVImportIDsV74)
+        guard !ids.isEmpty else { return 0 }
+        var moved = 0
+        for tx in data.transactions where ids.contains(tx.id) {
+            if let err = deleteTransaction(id: tx.id) {
+                _ = err
+            } else {
+                moved += 1
+            }
+        }
+        lastCSVImportIDsV74 = []
+        return moved
     }
 }

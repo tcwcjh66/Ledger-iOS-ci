@@ -47,18 +47,19 @@ enum TagEngine {
     }
 }
 
-struct SearchFilter: Equatable, Sendable {
+struct SearchFilter: Codable, Equatable, Sendable {
     var query: String = ""
     var tag: String? = nil
     var type: TxType? = nil
     var categoryId: String? = nil
+    var accountId: String? = nil
     var from: String? = nil      // yyyy-MM-dd 含
     var to: String? = nil        // yyyy-MM-dd 含
     var minAmount: Double? = nil
     var maxAmount: Double? = nil
 
     var isEmpty: Bool {
-        query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && tag == nil && type == nil && categoryId == nil && from == nil && to == nil && minAmount == nil && maxAmount == nil
+        query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && tag == nil && type == nil && categoryId == nil && accountId == nil && from == nil && to == nil && minAmount == nil && maxAmount == nil
     }
 }
 
@@ -69,6 +70,7 @@ enum LedgerSearch {
             if let tag = filter.tag, tag != "全部", !TagEngine.tags(in: t.note).contains(tag) { return false }
             if let type = filter.type, t.type != type { return false }
             if let cid = filter.categoryId, t.categoryId != cid { return false }
+            if let aid = filter.accountId, t.accountId != aid { return false }
             if let from = filter.from, t.date < from { return false }
             if let to = filter.to, t.date > to { return false }
             if let mn = filter.minAmount, t.amount < mn { return false }

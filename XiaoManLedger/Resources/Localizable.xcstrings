@@ -5896,6 +5896,1117 @@
           }
         }
       }
+    },
+    "12+8 金额表达式、连续记账、智能分类记忆、触感反馈": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12+8 amount expressions, continuous entry, smart category memory, haptic feedback"
+          }
+        }
+      }
+    },
+    "7 天免费签名倒计时、到期前 2/1/0 天本地通知、续签历史记录": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7-day free signing countdown, local reminders 2/1/0 days before expiry, renewal history"
+          }
+        }
+      }
+    },
+    "Okabe-Ito 调色板、WCAG 对比度自动检测与可读文字色": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okabe-Ito palette, automatic WCAG contrast checks and readable text colors"
+          }
+        }
+      }
+    },
+    "iOS 27 兼容与发布物料": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 compatibility and release materials"
+          }
+        }
+      }
+    },
+    "上月支出 · 环比": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last month spending · MoM"
+          }
+        }
+      }
+    },
+    "不限": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any"
+          }
+        }
+      }
+    },
+    "优先级（数字越小越先匹配）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priority (lower number matches first)"
+          }
+        }
+      }
+    },
+    "体验与质量中心": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experience & Quality Hub"
+          }
+        }
+      }
+    },
+    "体验与质量中心 7.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experience & Quality Hub 7.4"
+          }
+        }
+      }
+    },
+    "余额可能转负": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balance may go negative"
+          }
+        }
+      }
+    },
+    "使用 Okabe-Ito 高区分度配色，红绿色弱也能分清收入、支出与分类": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uses the Okabe-Ito color-blind safe palette so income, spending and categories stay distinguishable"
+          }
+        }
+      }
+    },
+    "例如：^美团.*": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. ^Meituan.*"
+          }
+        }
+      }
+    },
+    "例如：外卖自动归到餐饮": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. Delivery goes to Dining"
+          }
+        }
+      }
+    },
+    "保存的筛选": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved Filters"
+          }
+        }
+      }
+    },
+    "保存筛选与搜索 2.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved Filters & Search 2.0"
+          }
+        }
+      }
+    },
+    "保留条件化兼容与完整上架、隐私、兼容性文档；真机与 iOS 27 运行时仍如实标注待验证": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keeps conditional compatibility plus full submission, privacy and compatibility docs; device and iOS 27 runtime checks remain marked as pending"
+          }
+        }
+      }
+    },
+    "免费 Apple ID 签名有效期 7 天": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free Apple ID signing is valid for 7 days"
+          }
+        }
+      }
+    },
+    "全部分类": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Categories"
+          }
+        }
+      }
+    },
+    "全部账户": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Accounts"
+          }
+        }
+      }
+    },
+    "关键词 + 正则 + 金额 + 账户 + 星期 + 优先级、沙盒预演、批量应用与撤销": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keywords + regex + amount + account + weekday + priority, sandbox preview, bulk apply and undo"
+          }
+        }
+      }
+    },
+    "关键词 + 正则 + 金额区间 + 账户 + 星期 + 优先级，多条件同时生效；先沙盒预演，再应用到历史流水，可整批撤销。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keywords, regex, amount range, account, weekday and priority all apply together; preview in sandbox, apply to past transactions and undo the whole batch."
+          }
+        }
+      }
+    },
+    "冷启动 / 聚合 / 备份往返 / 内存 / 快照指纹门禁与截断损坏恢复演练": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cold launch, aggregation, backup round-trip, memory and snapshot fingerprint gates plus truncated-backup recovery drill"
+          }
+        }
+      }
+    },
+    "分享验收报告": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share Acceptance Report"
+          }
+        }
+      }
+    },
+    "分类 / 账户组合筛选、保存常用筛选、自然语言解析查询": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Category / account filters, saved filters and natural-language query parsing"
+          }
+        }
+      }
+    },
+    "分类排行（票选前 8）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Category Ranking (Top 8)"
+          }
+        }
+      }
+    },
+    "到期前 2 天、1 天和当天 10:00 各提醒一次": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminders at 10:00 two days before, one day before and on expiry day"
+          }
+        }
+      }
+    },
+    "到期提醒": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expiry Reminders"
+          }
+        }
+      }
+    },
+    "刷新": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh"
+          }
+        }
+      }
+    },
+    "加载示例账单": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Load Sample Statement"
+          }
+        }
+      }
+    },
+    "去年同月 · 同比": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same month last year · YoY"
+          }
+        }
+      }
+    },
+    "可交互图表": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interactive Charts"
+          }
+        }
+      }
+    },
+    "启用规则": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable Rule"
+          }
+        }
+      }
+    },
+    "在这里粘贴 CSV 文本，或点下方「加载示例账单」": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste CSV text here, or tap \"Load Sample Statement\" below"
+          }
+        }
+      }
+    },
+    "外卖，奶茶，咖啡": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delivery, milk tea, coffee"
+          }
+        }
+      }
+    },
+    "导入预览 2.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Preview 2.0"
+          }
+        }
+      }
+    },
+    "崩溃恢复演练": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crash Recovery Drill"
+          }
+        }
+      }
+    },
+    "已升级到首页记账面板": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upgraded in the Home quick-add panel"
+          }
+        }
+      }
+    },
+    "已有可用本地备份": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local backup available"
+          }
+        }
+      }
+    },
+    "应用历史": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply to History"
+          }
+        }
+      }
+    },
+    "当前 iPhone 未连接时，真机项保持待确认；连接后按清单逐项验证并勾选，报告会如实记录。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device items stay pending while no iPhone is connected; after connecting, verify each checklist item. The report records results honestly."
+          }
+        }
+      }
+    },
+    "当填充色在白底上对比度不足 4.5:1 时，图表文字会自动改用加深后的可读色；所有新增控件均带 VoiceOver 标签与 44pt 最小点击区域。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When a fill color has under 4.5:1 contrast on white, chart labels switch to a darker readable color; every new control has a VoiceOver label and 44pt minimum hit area."
+          }
+        }
+      }
+    },
+    "微信 / 支付宝 / 银行 CSV 列映射、重复流水识别、预览导入与整批撤销": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WeChat / Alipay / bank CSV column mapping, duplicate detection, preview import and batch undo"
+          }
+        }
+      }
+    },
+    "性能门禁": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Performance Gates"
+          }
+        }
+      }
+    },
+    "性能门禁与崩溃演练": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Performance Gates & Crash Drill"
+          }
+        }
+      }
+    },
+    "把常用条件存下来：例如「外卖 ≥ 30 元」「本月 收入」，下次一点就能查。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save common filters like \"Delivery ≥ 30\" or \"This month Income\" and reuse them in one tap."
+          }
+        }
+      }
+    },
+    "推荐模板": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommended Templates"
+          }
+        }
+      }
+    },
+    "提示：续签时用 Sideloadly 覆盖安装即可保留账本数据；如果忘记续签导致 App 打不开，重新签名安装后数据仍在。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tip: re-sign and overwrite-install with Sideloadly to keep your ledger. If the app stops opening after expiry, your data is still safe after reinstalling."
+          }
+        }
+      }
+    },
+    "数据健康分达标": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data Health Score OK"
+          }
+        }
+      }
+    },
+    "数据结构版本正常": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data Schema Up to Date"
+          }
+        }
+      }
+    },
+    "新增界面 100% 中英双语，旧硬编码文案冻结基线作为棘轮门禁": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All new screens are 100% bilingual; legacy hard-coded strings are frozen as a ratchet baseline"
+          }
+        }
+      }
+    },
+    "新建规则": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Rule"
+          }
+        }
+      }
+    },
+    "日常开销": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily Spending"
+          }
+        }
+      }
+    },
+    "日常开销基线 / 天": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily Baseline / day"
+          }
+        }
+      }
+    },
+    "智能解析查询": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smart Parse"
+          }
+        }
+      }
+    },
+    "期初可用余额": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening Available Balance"
+          }
+        }
+      }
+    },
+    "期间最低余额": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lowest Balance in Period"
+          }
+        }
+      }
+    },
+    "未来 30 / 60 天账单日历、周期账单 / 分期 / 还款事件、余额曲线与超支预警": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 / 60-day bill calendar with recurring bills, installments, repayments, balance curve and shortfall alerts"
+          }
+        }
+      }
+    },
+    "本地化基线门禁": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Localization Baseline Gate"
+          }
+        }
+      }
+    },
+    "标记今日已续签": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark Renewed Today"
+          }
+        }
+      }
+    },
+    "没有周期账单、分期或到期还款。可以在「周期记账 / 分期管理 / 借还款」里补充，预测会更准确。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No recurring bills, installments or due repayments. Add them in Recurring / Installments / Debts for a more accurate forecast."
+          }
+        }
+      }
+    },
+    "清除记录": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Records"
+          }
+        }
+      }
+    },
+    "点名称套用 · 点 × 删除": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a name to apply · tap × to delete"
+          }
+        }
+      }
+    },
+    "点按任意日期查看当天账单；蓝色描边为当前选中。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap any date to see that day's bills; the blue outline marks the selection."
+          }
+        }
+      }
+    },
+    "点按柱状图查看当天账单明细": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a bar to see that day's transactions"
+          }
+        }
+      }
+    },
+    "点按柱状图看当日明细、收支环比同比、分类排行与占比条": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap bars for daily details, MoM / YoY changes, category ranking and share bars"
+          }
+        }
+      }
+    },
+    "生成预览": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generate Preview"
+          }
+        }
+      }
+    },
+    "生活体验 × 质量收口": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily Experience × Quality Polish"
+          }
+        }
+      }
+    },
+    "真机 P0 清单（点按切换）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device P0 Checklist (tap to toggle)"
+          }
+        }
+      }
+    },
+    "真机验收与 7 天续签需要连接 iPhone 后完成；App 内已完成清单、报告生成与提醒准备，真机项会如实标为待确认。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device acceptance and 7-day renewal need an iPhone; checklist, report and reminders are ready in-app and device items stay marked as pending."
+          }
+        }
+      }
+    },
+    "真机验收中心": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device Acceptance Center"
+          }
+        }
+      }
+    },
+    "粘贴剪贴板": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste Clipboard"
+          }
+        }
+      }
+    },
+    "粘贴微信 / 支付宝 / 银行新版 CSV 账单，自动识别表头并映射日期、金额、收支、备注、分类与账户列。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste a new WeChat / Alipay / bank CSV statement; headers are detected and date, amount, direction, note, category and account columns are mapped automatically."
+          }
+        }
+      }
+    },
+    "给当前筛选起个名字": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name this filter"
+          }
+        }
+      }
+    },
+    "继续输入…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep typing…"
+          }
+        }
+      }
+    },
+    "续签管家 2.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renewal Manager 2.0"
+          }
+        }
+      }
+    },
+    "续签管家 · 真机验收 · 保存筛选 · 图表 / 规则 / 预测": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renewal · Acceptance · Saved Filters · Charts / Rules / Forecast"
+          }
+        }
+      }
+    },
+    "续签记录": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renewal History"
+          }
+        }
+      }
+    },
+    "编辑规则": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit Rule"
+          }
+        }
+      }
+    },
+    "自动健康检查 + 真机 P0 清单、一键生成可分享验收报告": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic health checks + device P0 checklist with a shareable acceptance report"
+          }
+        }
+      }
+    },
+    "自动检查": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto Checks"
+          }
+        }
+      }
+    },
+    "色盲友好与对比度审计": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color-Blind Friendly & Contrast Audit"
+          }
+        }
+      }
+    },
+    "色盲友好调色板": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color-Blind Palette"
+          }
+        }
+      }
+    },
+    "表头之后没有可解析的数据行。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No parseable data rows after the header."
+          }
+        }
+      }
+    },
+    "表达式 · 连续记账 · 智能记忆": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expressions · Continuous Entry · Smart Memory"
+          }
+        }
+      }
+    },
+    "规则引擎 2.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rules 2.0"
+          }
+        }
+      }
+    },
+    "记一笔 2.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick Add 2.0"
+          }
+        }
+      }
+    },
+    "记一笔 2.0（12+8 表达式、连续记账、智能分类）与保存筛选已直接升级到主流程": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick Add 2.0 (12+8 expressions, continuous entry, smart categories) and Saved Filters are now in the main flow"
+          }
+        }
+      }
+    },
+    "账单日历": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bill Calendar"
+          }
+        }
+      }
+    },
+    "账单日历与现金流预测": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bill Calendar & Cash Forecast"
+          }
+        }
+      }
+    },
+    "账单日历预测": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bill Calendar Forecast"
+          }
+        }
+      }
+    },
+    "运行性能门禁": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run Performance Gates"
+          }
+        }
+      }
+    },
+    "还没有续签记录。每次覆盖安装后在上一页点「标记今日已续签」即可。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No renewals yet. After each overwrite install, tap \"Mark Renewed Today\" on the previous screen."
+          }
+        }
+      }
+    },
+    "还没有规则。点「推荐模板」快速创建餐饮、出行、网购、工资四条常用规则，或自己新建一条。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No rules yet. Tap \"Recommended Templates\" to add Dining, Transport, Shopping and Salary rules, or create your own."
+          }
+        }
+      }
+    },
+    "重复跳过": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicates Skipped"
+          }
+        }
+      }
+    },
+    "重新读取": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reload"
+          }
+        }
+      }
+    },
+    "门禁覆盖冷启动耗时、万级流水聚合、备份编码往返、内存占用、数据快照指纹一致性，以及截断损坏备份能否被拒绝的崩溃恢复演练。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gates cover cold launch time, 10k-transaction aggregation, backup encoding round-trip, memory, snapshot fingerprint stability and rejection of truncated backups."
+          }
+        }
+      }
+    },
+    "预演规则": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview Rules"
+          }
+        }
+      }
+    },
+    "预计入账": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expected Inflow"
+          }
+        }
+      }
+    },
+    "预计支出": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expected Outflow"
+          }
+        }
+      }
+    },
+    "预计期末余额": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expected Ending Balance"
+          }
+        }
+      }
+    },
+    "验收报告": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceptance Report"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

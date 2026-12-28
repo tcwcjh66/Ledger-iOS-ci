@@ -11,7 +11,9 @@ struct TxDraft: Equatable, Sendable {
     var date: Date = Date()
     var note: String = ""
 
-    var amount: Double { Double(amountText) ?? 0 }
+    /// v7.4：支持四则运算表达式（12+8、35-6、12×3、100÷4），纯数字行为与旧版一致
+    var expression: LedgerExpressionResultV74 { LedgerExpressionV74.evaluate(amountText) }
+    var amount: Double { expression.value }
 
     static func new(type: TxType = .expense, categoryId: String = "", accountId: String = "", date: Date = Date()) -> TxDraft {
         TxDraft(id: nil, type: type, amountText: "", categoryId: categoryId, accountId: accountId, toAccountId: "", date: date, note: "")
@@ -38,24 +40,8 @@ struct TxDraft: Equatable, Sendable {
         return s
     }
 
-    /// 自定义键盘输入规则：最多 8 位整数 + 2 位小数，不允许前导 0（"0." 除外）
+    /// v7.4：普通数字保持最多 8 位整数 + 2 位小数；额外支持 + − × ÷ 表达式与 AC 清空
     mutating func press(_ key: String) {
-        switch key {
-        case "⌫":
-            if !amountText.isEmpty { amountText.removeLast() }
-        case ".":
-            if amountText.isEmpty { amountText = "0." }
-            else if !amountText.contains(".") { amountText += "." }
-        default:
-            guard key.count == 1, key >= "0", key <= "9" else { return }
-            if let dot = amountText.firstIndex(of: ".") {
-                let decimals = amountText.distance(from: amountText.index(after: dot), to: amountText.endIndex)
-                if decimals >= 2 { return }
-            } else {
-                if amountText == "0" { amountText = key; return }
-                if amountText.count >= 8 { return }
-            }
-            amountText += key
-        }
+        amountText = LedgerExpressionV74.append(key, to: amountText)
     }
 }

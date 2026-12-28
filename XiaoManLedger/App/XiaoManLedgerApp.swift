@@ -3,11 +3,15 @@ import SwiftUI
 @main
 @MainActor
 struct XiaoManLedgerApp: App {
+    static var launchClock = Date()
+    static var launchRecorded = false
     @UIApplicationDelegateAdaptor(SystemEntryDelegate.self) private var appDelegate
     @State private var store: LedgerStore
     @AppStorage("xm.appearance") private var appearanceRaw: String = XMAppearance.system.rawValue
 
     init() {
+        Self.launchClock = Date()
+        Self.launchRecorded = false
         #if DEBUG
         // XCUITest 每次需要干净环境时设置 LEDGER_UI_TEST_RESET=1（仅 Debug 生效，不影响发布包）
         if ProcessInfo.processInfo.environment["LEDGER_UI_TEST_RESET"] == "1" {
@@ -54,6 +58,12 @@ struct A11yRootView: View {
             .environment(\.xmReduceTransparency, reduceTransparency || systemReduceTransparency)
             .environment(\.legibilityWeight, boldText ? LegibilityWeight.bold : nil)
             .modifier(LargeTextRootModifier(enabled: largeText))
+            .onAppear {
+                guard !XiaoManLedgerApp.launchRecorded else { return }
+                XiaoManLedgerApp.launchRecorded = true
+                let ms = max(0, Date().timeIntervalSince(XiaoManLedgerApp.launchClock) * 1000)
+                UserDefaults.standard.set(ms, forKey: "xm.v74.lastLaunchMs")
+            }
     }
 }
 

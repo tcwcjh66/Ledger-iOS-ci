@@ -19,24 +19,24 @@ struct ReleaseGateV7: Identifiable, Equatable, Sendable {
 }
 
 enum ReleaseQualityV7 {
-    static let version = "7.3.0"
-    static let build = 730
-    static let releaseTitle = "工程收官 · 数据健壮性与生态质量"
+    static let version = "7.4.0"
+    static let build = 740
+    static let releaseTitle = "生活体验 × 质量收口"
     static let releaseDate = "2026-12-28"
 
     static let features: [ReleaseFeatureV7] = [
-        ReleaseFeatureV7(id: "reconcile", index: 1, emoji: "🔍", title: "对账中心 2.0", subtitle: "微信 / 支付宝 / 银行卡账单解析、自动去重、退款冲销、转账识别、缺失补录"),
-        ReleaseFeatureV7(id: "ai4", index: 2, emoji: "🧠", title: "本地 AI 财务助手 4.0", subtitle: "离线月报解读、预算建议、自然语言查账、语音多笔记账，iOS 26 可选 Apple 智能"),
-        ReleaseFeatureV7(id: "invoice", index: 3, emoji: "🧾", title: "报销与票据档案 2.0", subtitle: "发票小票 OCR 文本解析、税号查重、报销单 PDF、进度跟踪与到账核销"),
-        ReleaseFeatureV7(id: "forecast", index: 4, emoji: "🔮", title: "12 个月预测与压力测试 2.0", subtitle: "现金流预测、收入中断 / 大额支出 / 利率压力测试、财务健康分、FIRE 进度"),
-        ReleaseFeatureV7(id: "radar", index: 5, emoji: "📡", title: "订阅与固定支出雷达 2.0", subtitle: "隐藏订阅识别、年费折算、涨价历史、试用到期、扣款前提醒与取消清单"),
-        ReleaseFeatureV7(id: "scenes", index: 6, emoji: "🎪", title: "场景账本模板 2.0", subtitle: "旅行 / 装修 / 婚礼 / 社团 / 副业 / 班级活动，项目预算、成员分摊、结项报告"),
-        ReleaseFeatureV7(id: "freedom", index: 7, emoji: "🕊️", title: "数据自由 2.0", subtitle: "钱迹 / 一木 / iCost / 随手记 / 鲨鱼 / 支付宝 / 微信导入，标准 .ledger、多表 CSV 与快照差异"),
-        ReleaseFeatureV7(id: "watch", index: 8, emoji: "⌚", title: "Apple Watch 3.0 + 小组件 4.0", subtitle: "手表离线记账、今日可花 complication、锁屏 / StandBy / 控制中心一键记账"),
-        ReleaseFeatureV7(id: "quality", index: 9, emoji: "🛡️", title: "稳定性「零闪退」2.0", subtitle: "崩溃快照与修复向导、发版门禁、启动指标、12 步冒烟清单与回归测试"),
-        ReleaseFeatureV7(id: "vault", index: 10, emoji: "🔐", title: "隐私保险箱 2.0 + 无障碍", subtitle: "诱饵密码、隐藏账本、敏感分类脱敏、截图遮罩、导出水印与大字号适配"),
-        ReleaseFeatureV7(id: "story", index: 11, emoji: "🎬", title: "年度消费故事 2.0", subtitle: "消费人格、成就徽章、年度高光卡片与分享文案"),
-        ReleaseFeatureV7(id: "class", index: 12, emoji: "🎓", title: "财务小课堂 2.0", subtitle: "每日 30 秒小知识、小测验、连续打卡挑战")
+        ReleaseFeatureV7(id: "quickadd2", index: 1, emoji: "🧮", title: "记一笔 2.0", subtitle: "12+8 金额表达式、连续记账、智能分类记忆、触感反馈"),
+        ReleaseFeatureV7(id: "savedsearch2", index: 2, emoji: "⭐️", title: "保存筛选与搜索 2.0", subtitle: "分类 / 账户组合筛选、保存常用筛选、自然语言解析查询"),
+        ReleaseFeatureV7(id: "charts", index: 3, emoji: "📊", title: "可交互图表", subtitle: "点按柱状图看当日明细、收支环比同比、分类排行与占比条"),
+        ReleaseFeatureV7(id: "rules2", index: 4, emoji: "⚙️", title: "规则引擎 2.0", subtitle: "关键词 + 正则 + 金额 + 账户 + 星期 + 优先级、沙盒预演、批量应用与撤销"),
+        ReleaseFeatureV7(id: "import2", index: 5, emoji: "📥", title: "导入预览 2.0", subtitle: "微信 / 支付宝 / 银行 CSV 列映射、重复流水识别、预览导入与整批撤销"),
+        ReleaseFeatureV7(id: "forecastcal", index: 6, emoji: "📅", title: "账单日历与现金流预测", subtitle: "未来 30 / 60 天账单日历、周期账单 / 分期 / 还款事件、余额曲线与超支预警"),
+        ReleaseFeatureV7(id: "renewal2", index: 7, emoji: "🛡️", title: "续签管家 2.0", subtitle: "7 天免费签名倒计时、到期前 2/1/0 天本地通知、续签历史记录"),
+        ReleaseFeatureV7(id: "acceptance", index: 8, emoji: "📱", title: "真机验收中心", subtitle: "自动健康检查 + 真机 P0 清单、一键生成可分享验收报告"),
+        ReleaseFeatureV7(id: "l10n", index: 9, emoji: "🌐", title: "本地化基线门禁", subtitle: "新增界面 100% 中英双语，旧硬编码文案冻结基线作为棘轮门禁"),
+        ReleaseFeatureV7(id: "a11y", index: 10, emoji: "🎨", title: "色盲友好与对比度审计", subtitle: "Okabe-Ito 调色板、WCAG 对比度自动检测与可读文字色"),
+        ReleaseFeatureV7(id: "perfgate", index: 11, emoji: "🚀", title: "性能门禁与崩溃演练", subtitle: "冷启动 / 聚合 / 备份往返 / 内存 / 快照指纹门禁与截断损坏恢复演练"),
+        ReleaseFeatureV7(id: "ios27", index: 12, emoji: "🍎", title: "iOS 27 兼容与发布物料", subtitle: "保留条件化兼容与完整上架、隐私、兼容性文档；真机与 iOS 27 运行时仍如实标注待验证")
     ]
 
     static let testCoverage: [(name: String, count: Int)] = [
@@ -48,7 +48,8 @@ enum ReleaseQualityV7 {
         ("v7.0 回归", 24),
         ("v7.2 工程回归", 18),
         ("v7.3 工程回归", 22),
-        ("XCUITest 按钮级交互", 26)
+        ("v7.4 工程回归", 24),
+        ("XCUITest 按钮级交互", 27)
     ]
 
     static var totalAutomationTests: Int { testCoverage.reduce(0) { $0 + $1.count } }
@@ -66,12 +67,13 @@ enum ReleaseQualityV7 {
         "隐私保险箱开启后敏感备注自动脱敏，导出带水印",
         "财务小课堂每日一题答对后进度与连续打卡增长",
         "Apple Watch 表盘小组件（预算环 + 今日可花）随 Watch App 嵌入安装包",
-        "26 条按钮级 XCUITest（含 v7.3 新增数据健康、10 万压测、粗体文字、13 个业务中心与英文页签）全绿",
+        "27 条按钮级 XCUITest（含 v7.4 体验与质量中心入口与真机验收面板）全绿",
         "10,000 笔压测低于 3000ms；新增 100,000 笔极限压测可在性能页一键运行",
         "旧版备份缺字段自动回落默认值，损坏 / 截断 / 被篡改备份被拒绝，磁盘写入失败时新增编辑全回滚",
         "数据健康检查可发现并一键修复重复账户 / 分类、异常预算、超长备注、未来 schema 等问题",
-        "导出诊断日志自动脱敏邮箱 / 手机号 / 卡号 / 金额；支持粗体文字、高对比度与系统减弱动效",
-        "CI 全绿并产出 v7.3.0 未签名 IPA（含 Watch 伴侣 App 与 Watch Widgets 扩展），String Catalog 536 条含英文翻译"
+        "v7.4：记一笔支持 12+8 表达式与连续记账；搜索支持保存筛选与自然语言解析；图表可点按查看明细",
+        "v7.4：规则 2.0 / CSV 列映射预览 / 30 与 60 天账单预测 / 7 天续签管家 / 真机验收报告 / 性能门禁与色盲调色板",
+        "CI 全绿并产出 v7.4.0 未签名 IPA（含 Watch 伴侣 App 与 Watch Widgets 扩展），新增 UI 100% 加英文、本地化棘轮门禁生效"
     ]
 
     static func gates(data: LedgerData, backupsCount: Int, settings: LedgerSettings, privacyEnabled: Bool = false,
@@ -100,6 +102,10 @@ enum ReleaseQualityV7 {
     }
 
     static let changelog: [String] = [
+        "v7.4.0 · 生活体验 × 质量收口",
+        "记一笔 2.0：四则运算金额表达式、连续记账、智能分类记忆与触感反馈；搜索 2.0 保存筛选与自然语言解析",
+        "体验与质量中心：可交互图表 / 规则引擎 2.0 / CSV 列映射导入预览与整批撤销 / 30 与 60 天账单日历预测",
+        "续签管家 2.0 本地通知、真机 P0 验收清单与可分享报告、性能门禁与崩溃恢复演练、色盲友好调色板",
         "v7.3.0 · 工程收官 · 数据健壮性与生态质量",
         "数据模型自定义 Codable：旧版备份缺字段 / Watch 快照旧载荷均可安全回落默认值，升级幂等",
         "数据健康检查与一键修复：重复账户 / 分类、异常预算、超长备注、未来 schema、损坏备份与写入失败回滚",

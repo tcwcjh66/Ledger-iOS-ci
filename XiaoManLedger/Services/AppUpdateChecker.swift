@@ -24,11 +24,11 @@ enum AppUpdateChecker {
     static let actionsURLString = "https://github.com/tcwcjh66/Ledger-iOS/actions"
 
     static var currentVersion: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "7.3.0"
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "7.4.0"
     }
 
     static var currentBuild: Int {
-        Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "730") ?? 730
+        Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "740") ?? 740
     }
 
     static var currentBuildText: String { "\(currentBuild)" }
@@ -64,6 +64,13 @@ enum AppUpdateChecker {
     }
 
     static let changelog: [ChangelogEntry] = [
+        ChangelogEntry(version: "7.4.0", title: "生活体验 × 质量收口", date: "2026-12-28", items: [
+            "记一笔 2.0：支持 12+8 / 35-6 / 12×3 / 100÷4 金额表达式、连续记账不关闭面板、同备注 / 同账户智能分类记忆",
+            "搜索 2.0：分类与账户组合筛选、保存常用筛选、一句话解析「上个月 餐饮 大于100」并自动套用条件",
+            "体验与质量中心：可交互图表点按看当天明细、规则引擎 2.0、CSV 列映射导入预览与整批撤销、30/60 天账单日历预测",
+            "续签管家 2.0：7 天倒计时与到期前 2/1/0 天本地通知；真机验收中心生成可分享报告；性能门禁与崩溃恢复演练；色盲友好调色板",
+            "新增 24 项 v7.4 单元/回归测试与 1 条 XCUITest，累计 254 项自动化；版本升级至 7.4.0 (740)"
+        ]),
         ChangelogEntry(version: "7.3.0", title: "工程收官 · 数据健壮性与生态质量", date: "2026-12-28", items: [
             "数据模型自定义 Codable：旧版备份缺字段、Watch 旧快照自动回落默认值，损坏/截断/篡改备份全部拒绝",
             "性能中心新增数据健康检查与一键修复、10 万笔极限压测、诊断日志脱敏导出、粗体文字与高对比度开关",
