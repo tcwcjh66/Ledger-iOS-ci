@@ -34,19 +34,19 @@ enum SystemFusionV8 {
     static func items(spotlightCount: Int, liveSupported: Bool, liveEnabled: Bool,
                       watchPaired: Bool, cloudAvailable: Bool) -> [SystemFusionItemV8] {
         [
-            SystemFusionItemV8(id: "spotlight", title: "Spotlight 全库搜索", icon: "🔎",
-                               detail: "已索引 \(spotlightCount) 条账单/目标/分类/账户，可在系统搜索直接跳转", active: spotlightCount > 0),
-            SystemFusionItemV8(id: "siri", title: "Siri 与快捷指令", icon: "🎙️",
-                               detail: "保留 10 条 App Shortcuts，并新增 v8 文本入账/问总监 App Intents", active: true),
-            SystemFusionItemV8(id: "widget", title: "小组件 + 控制中心", icon: "🧩",
-                               detail: "新增 v8 工程中心控制按钮与财务总监快捷指令，不占用 App Shortcut 配额", active: true),
-            SystemFusionItemV8(id: "live", title: "实时活动 / 灵动岛", icon: "🏝️",
-                               detail: liveSupported ? (liveEnabled ? "设备支持且已开启，预算进度实时展示" : "设备支持，可在设置中开启实时活动") : "当前设备不支持实时活动",
+            SystemFusionItemV8(id: "spotlight", title: "Spotlight 全库搜索",
+                               detail: "已索引 \(spotlightCount) 条账单/目标/分类/账户，可在系统搜索直接跳转", icon: "🔎", active: spotlightCount > 0),
+            SystemFusionItemV8(id: "siri", title: "Siri 与快捷指令",
+                               detail: "保留 10 条 App Shortcuts，并新增 v8 文本入账/问总监 App Intents", icon: "🎙️", active: true),
+            SystemFusionItemV8(id: "widget", title: "小组件 + 控制中心",
+                               detail: "新增 v8 工程中心控制按钮与财务总监快捷指令，不占用 App Shortcut 配额", icon: "🧩", active: true),
+            SystemFusionItemV8(id: "live", title: "实时活动 / 灵动岛",
+                               detail: liveSupported ? (liveEnabled ? "设备支持且已开启，预算进度实时展示" : "设备支持，可在设置中开启实时活动") : "当前设备不支持实时活动", icon: "🏝️",
                                active: liveSupported && liveEnabled),
-            SystemFusionItemV8(id: "watch", title: "Apple Watch 伴随端", icon: "⌚️",
-                               detail: watchPaired ? "已配对 Apple Watch，可查看今日流水与净资产快照" : "未检测到已配对 Watch，安装后自动同步快照", active: watchPaired),
-            SystemFusionItemV8(id: "cloud", title: "iCloud / WebDAV 多端通道", icon: "☁️",
-                               detail: cloudAvailable ? "iCloud 容器在线，可与 WebDAV、离线增量包三通道并行" : "iCloud 未登录时可使用 WebDAV 或离线增量包", active: cloudAvailable)
+            SystemFusionItemV8(id: "watch", title: "Apple Watch 伴随端",
+                               detail: watchPaired ? "已配对 Apple Watch，可查看今日流水与净资产快照" : "未检测到已配对 Watch，安装后自动同步快照", icon: "⌚️", active: watchPaired),
+            SystemFusionItemV8(id: "cloud", title: "iCloud / WebDAV 多端通道",
+                               detail: cloudAvailable ? "iCloud 容器在线，可与 WebDAV、离线增量包三通道并行" : "iCloud 未登录时可使用 WebDAV 或离线增量包", icon: "☁️", active: cloudAvailable)
         ]
     }
 
