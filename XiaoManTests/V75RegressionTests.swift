@@ -142,7 +142,8 @@ final class V75RegressionTests: XCTestCase {
         XCTAssertTrue(report.title.contains("2027年1月"))
         XCTAssertEqual(report.expense, 700, accuracy: 0.001)
         XCTAssertEqual(report.income, 3000, accuracy: 0.001)
-        XCTAssertEqual(report.topCategoryName, "购物")
+        XCTAssertEqual(report.topCategoryName, "餐饮")
+        XCTAssertEqual(report.topCategoryAmount, 500, accuracy: 0.001)
     }
 
     func testV75CoachShareTextContainsAnomaliesAndAdvice() {
@@ -263,13 +264,19 @@ final class V75RegressionTests: XCTestCase {
 
     func testV75BackupPlanMaxAgeThirtyDays() {
         let now = day(2027, 1, 15)
-        let files = [
+        let allExpired = [
             BackupFileV75(url: URL(fileURLWithPath: "/tmp/newest-expired.json"), bytes: 100, modifiedAt: now.addingTimeInterval(-40 * 86400)),
+            BackupFileV75(url: URL(fileURLWithPath: "/tmp/older-expired.json"), bytes: 200, modifiedAt: now.addingTimeInterval(-50 * 86400))
+        ]
+        let expiredPlan = BackupRotationV75.plan(files: allExpired, maxAgeDays: 30, now: now)
+        XCTAssertEqual(expiredPlan.keep.map(\.url.lastPathComponent), ["newest-expired.json"])
+        XCTAssertEqual(expiredPlan.delete.map(\.url.lastPathComponent), ["older-expired.json"])
+        let mixed = [
             BackupFileV75(url: URL(fileURLWithPath: "/tmp/fresh29.json"), bytes: 100, modifiedAt: now.addingTimeInterval(-29 * 86400)),
             BackupFileV75(url: URL(fileURLWithPath: "/tmp/expired31.json"), bytes: 100, modifiedAt: now.addingTimeInterval(-31 * 86400))
         ]
-        let plan = BackupRotationV75.plan(files: files, maxAgeDays: 30, now: now)
-        XCTAssertEqual(Set(plan.keep.map(\.url.lastPathComponent)), ["newest-expired.json", "fresh29.json"])
+        let plan = BackupRotationV75.plan(files: mixed, maxAgeDays: 30, now: now)
+        XCTAssertEqual(plan.keep.map(\.url.lastPathComponent), ["fresh29.json"])
         XCTAssertEqual(plan.delete.map(\.url.lastPathComponent), ["expired31.json"])
     }
 

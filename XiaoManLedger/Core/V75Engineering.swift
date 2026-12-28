@@ -46,7 +46,7 @@ struct CompatibilityReportV75: Equatable, Sendable {
     var summary: String
 
     var shareText: String {
-        var lines = ["Ledger v7.5 iOS 27 兼容验收报告", "系统：\(osText) · SDK：\(sdkText)", summary, ""]
+        var lines = ["Ledger v7.5.0 iOS 27 兼容验收报告", "系统：\(osText) · SDK：\(sdkText)", summary, ""]
         for c in checks { lines.append("\(c.status.symbol) \(c.title)：\(c.detail)") }
         return lines.joined(separator: "\n")
     }
