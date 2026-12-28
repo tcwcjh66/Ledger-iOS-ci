@@ -7,7 +7,7 @@ on:
 
 jobs:
   build-ipa:
-    runs-on: macos-15
+    runs-on: xcode-27
     timeout-minutes: 120
     steps:
       - name: Checkout
@@ -15,9 +15,40 @@ jobs:
 
       - name: Show Xcode
         run: |
-          if [ -d /Applications/Xcode_26.3.app ]; then sudo xcode-select -s /Applications/Xcode_26.3.app; else sudo xcode-select -s /Applications/Xcode.app; fi
+          for x in /Applications/Xcode_27.3.app /Applications/Xcode_27.2.app /Applications/Xcode_27.1.app /Applications/Xcode.app; do
+            if [ -d "$x" ]; then sudo xcode-select -s "$x"; echo "Selected Xcode: $x"; break; fi
+          done
           xcodebuild -version
           swift --version
+          xcodebuild -showsdks | grep -E 'iOS 27|watchOS 27' || true
+
+      - name: Select iOS 27 simulator
+        run: |
+          python3 - <<'PY' >> "$GITHUB_ENV"
+          import json, re, subprocess, sys
+          data = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "--json"]))
+          best = None
+          for runtime, devices in data.get("devices", {}).items():
+              m = re.search(r"iOS-(\d+)-(\d+)", runtime)
+              if not m or m.group(1) != "27":
+                  continue
+              minor = int(m.group(2))
+              for dev in devices:
+                  if not dev.get("isAvailable", True) or not dev.get("name", "").startswith("iPhone"):
+                      continue
+                  # 优先 iOS 27 最新小版本；同版本优先 iPhone 17（CI 镜像标准机型）
+                  score = (minor, 1 if dev["name"] == "iPhone 17" else 0)
+                  if best is None or score > best[0]:
+                      best = (score, dev["udid"], dev["name"], runtime)
+          if not best:
+              print("ERROR: no available iOS 27 iPhone simulator", file=sys.stderr)
+              subprocess.run(["xcrun", "simctl", "list", "devices", "available"], check=False, stdout=sys.stderr)
+              sys.exit(1)
+          print(f"SIM_UDID={best[1]}")
+          print(f"SIM_DESC={best[2]} · {best[3]} · {best[1]}", file=sys.stderr)
+          PY
+          echo "Selected simulator: $SIM_UDID"
+          test -n "$SIM_UDID"
 
       - name: Static engineering gate (version / plist / strings / Swift syntax / Core smoke)
         run: |
@@ -27,20 +58,16 @@ jobs:
         run: |
           python3 Scripts/localization_audit.py --limit 20
 
-      - name: Run ALL XiaoManTests unit + regression tests (simulator)
+      - name: Run ALL XiaoManTests unit + regression tests (iOS 27 simulator)
         run: |
           set -o pipefail
           mkdir -p build
           rm -rf build/TestResults.xcresult
-          SIM_NAME=$(xcrun simctl list devices available | awk -F '(' '/^[[:space:]]+iPhone/ {gsub(/^[ \t]+|[ \t]+$/, "", $1); print $1; exit}')
-          if [ -z "$SIM_NAME" ]; then
-            echo "No iPhone simulator available"; xcrun simctl list devices available; exit 1
-          fi
-          echo "Using simulator: $SIM_NAME"
+          echo "Using simulator UDID: $SIM_UDID"
           xcodebuild test \
             -project XiaoManLedger.xcodeproj \
             -scheme XiaoManLedger \
-            -destination "platform=iOS Simulator,name=$SIM_NAME" \
+            -destination "platform=iOS Simulator,id=$SIM_UDID" \
             -derivedDataPath build/TestDerivedData \
             -only-testing:XiaoManTests \
             -enableCodeCoverage YES \
@@ -75,16 +102,15 @@ jobs:
           PY
           fi
 
-      - name: Run XCUITest button-level UI tests (simulator)
+      - name: Run XCUITest button-level UI tests (iOS 27 simulator)
         run: |
           set -o pipefail
-          SIM_NAME=$(xcrun simctl list devices available | awk -F '(' '/^[[:space:]]+iPhone/ {gsub(/^[ \t]+|[ \t]+$/, "", $1); print $1; exit}')
-          test -n "$SIM_NAME"
+          test -n "$SIM_UDID"
           rm -rf build/UITestResults.xcresult
           xcodebuild test \
             -project XiaoManLedger.xcodeproj \
             -scheme XiaoManLedger \
-            -destination "platform=iOS Simulator,name=$SIM_NAME" \
+            -destination "platform=iOS Simulator,id=$SIM_UDID" \
             -derivedDataPath build/TestDerivedData \
             -only-testing:XiaoManUITests \
             -enableCodeCoverage YES \
@@ -118,27 +144,26 @@ jobs:
           PY
           done
 
-      - name: UI smoke on simulator (launch + every deep link + screenshots)
+      - name: UI smoke on iOS 27 simulator (launch + every deep link + screenshots)
         run: |
           set -euo pipefail
-          SIM_NAME=$(xcrun simctl list devices available | awk -F '(' '/^[[:space:]]+iPhone/ {gsub(/^[ \t]+|[ \t]+$/, "", $1); print $1; exit}')
-          test -n "$SIM_NAME"
-          xcrun simctl boot "$SIM_NAME" 2>/dev/null || true
-          xcrun simctl bootstatus "$SIM_NAME" -b
+          test -n "$SIM_UDID"
+          xcrun simctl boot "$SIM_UDID" 2>/dev/null || true
+          xcrun simctl bootstatus "$SIM_UDID" -b
           APP="build/TestDerivedData/Build/Products/Debug-iphonesimulator/XiaoManLedger.app"
           test -d "$APP"
-          xcrun simctl uninstall "$SIM_NAME" com.xiaoman.ledger >/dev/null 2>&1 || true
-          xcrun simctl install "$SIM_NAME" "$APP"
-          xcrun simctl spawn "$SIM_NAME" defaults write com.xiaoman.ledger xm.didOnboarding -bool YES
+          xcrun simctl uninstall "$SIM_UDID" com.xiaoman.ledger >/dev/null 2>&1 || true
+          xcrun simctl install "$SIM_UDID" "$APP"
+          xcrun simctl spawn "$SIM_UDID" defaults write com.xiaoman.ledger xm.didOnboarding -bool YES
           mkdir -p build/smoke
           # 基线：正常冷启动首页
-          xcrun simctl terminate "$SIM_NAME" com.xiaoman.ledger >/dev/null 2>&1 || true
-          xcrun simctl launch "$SIM_NAME" com.xiaoman.ledger -xm.didOnboarding YES > build/smoke/launch_home.txt
+          xcrun simctl terminate "$SIM_UDID" com.xiaoman.ledger >/dev/null 2>&1 || true
+          xcrun simctl launch "$SIM_UDID" com.xiaoman.ledger -xm.didOnboarding YES > build/smoke/launch_home.txt
           HOME_OUT=$(cat build/smoke/launch_home.txt)
           HOME_PID="${HOME_OUT##*: }"
           sleep 3
           kill -0 "$HOME_PID"
-          xcrun simctl io "$SIM_NAME" screenshot "build/smoke/home.png" >/dev/null
+          xcrun simctl io "$SIM_UDID" screenshot "build/smoke/home.png" >/dev/null
           HOME_HASH=$(shasum -a 256 build/smoke/home.png | awk '{print $1}')
           echo "SMOKE baseline home sha256=$HOME_HASH"
           routes=(
@@ -157,16 +182,16 @@ jobs:
           passed=0
           for item in "${routes[@]}"; do
             name="${item%%:*}"; route="${item#*:}"
-            xcrun simctl terminate "$SIM_NAME" com.xiaoman.ledger >/dev/null 2>&1 || true
+            xcrun simctl terminate "$SIM_UDID" com.xiaoman.ledger >/dev/null 2>&1 || true
             # Debug 包读取 LEDGER_SMOKE_ROUTE 环境变量，在 App 内直接走与 onOpenURL 相同的 handle(url)
-            SIMCTL_CHILD_LEDGER_SMOKE_ROUTE="xiaoman://$route" xcrun simctl launch "$SIM_NAME" com.xiaoman.ledger -xm.didOnboarding YES > "build/smoke/launch_${name}.txt"
+            SIMCTL_CHILD_LEDGER_SMOKE_ROUTE="xiaoman://$route" xcrun simctl launch "$SIM_UDID" com.xiaoman.ledger -xm.didOnboarding YES > "build/smoke/launch_${name}.txt"
             OUT=$(cat "build/smoke/launch_${name}.txt")
             PID="${OUT##*: }"
             sleep 3
             if ! kill -0 "$PID" 2>/dev/null; then
               echo "SMOKE FAIL $name (process exited)"; cat "build/smoke/launch_${name}.txt"; exit 1
             fi
-            xcrun simctl io "$SIM_NAME" screenshot "build/smoke/${name}.png" >/dev/null
+            xcrun simctl io "$SIM_UDID" screenshot "build/smoke/${name}.png" >/dev/null
             SHOT_HASH=$(shasum -a 256 "build/smoke/${name}.png" | awk '{print $1}')
             if [ "$SHOT_HASH" = "$HOME_HASH" ]; then
               echo "SMOKE FAIL $name (画面仍停留在首页，深链未生效)"; exit 1
@@ -174,7 +199,7 @@ jobs:
             echo "SMOKE PASS $name ($SHOT_HASH)"
             passed=$((passed + 1))
           done
-          xcrun simctl terminate "$SIM_NAME" com.xiaoman.ledger >/dev/null 2>&1 || true
+          xcrun simctl terminate "$SIM_UDID" com.xiaoman.ledger >/dev/null 2>&1 || true
           UNIQUE=$(shasum -a 256 build/smoke/*.png | grep -v 'home.png' | awk '{print $1}' | sort -u | wc -l | tr -d ' ')
           echo "SMOKE ALL PASSED: $passed / ${#routes[@]}, unique screenshots: $UNIQUE"
 
@@ -188,7 +213,7 @@ jobs:
             -derivedDataPath build/WatchDerivedData \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/watch.log
 
-      - name: Build unsigned IPA (v7.4)
+      - name: Build unsigned IPA (v7.4 · Xcode 27 / iOS 27 SDK)
         run: |
           set -o pipefail
           bash Scripts/build_unsigned_ipa.sh
@@ -233,7 +258,11 @@ jobs:
           p = plistlib.load(open('build/app_info.plist', 'rb'))
           assert p.get('CFBundleShortVersionString') == '7.4.0', p.get('CFBundleShortVersionString')
           assert str(p.get('CFBundleVersion')) == '740', p.get('CFBundleVersion')
-          print('App version OK:', p.get('CFBundleShortVersionString'), p.get('CFBundleVersion'))
+          sdk = p.get('DTSDKName', '')
+          platform = p.get('DTPlatformVersion', '')
+          assert sdk.startswith('iphoneos27'), sdk
+          assert platform.startswith('27'), platform
+          print('App version OK:', p.get('CFBundleShortVersionString'), p.get('CFBundleVersion'), 'SDK:', sdk, platform)
           PY
           shasum -a 256 "$IPA"
 

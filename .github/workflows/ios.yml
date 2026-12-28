@@ -10,8 +10,8 @@ on:
 
 jobs:
   build:
-    # 需要 Xcode 26+（iOS 26 SDK：Liquid Glass API / objectVersion 77）
-    runs-on: macos-26
+    # 需要 Xcode 27 + iOS 27 SDK（同时保留 iOS 18–27 兼容部署目标）
+    runs-on: xcode-27
     defaults:
       run:
         working-directory: .
@@ -38,16 +38,13 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             | tail -n 60
 
-      - name: Unit tests (Simulator)
+      - name: Unit tests (iOS 27 Simulator)
         run: |
           set -o pipefail
-          # 自动挑选第一台可用的 iPhone 模拟器（不同 Xcode 版本内置机型不同）
-          DEVICE=$(xcrun simctl list devices available | grep -Eo 'iPhone [0-9]+( Pro)?' | head -1)
-          echo "使用模拟器：$DEVICE"
           xcodebuild test \
             -project XiaoManLedger.xcodeproj \
             -scheme XiaoManLedger \
-            -destination "platform=iOS Simulator,name=$DEVICE" \
+            -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' \
             CODE_SIGNING_ALLOWED=NO \
             | tail -n 80
 
