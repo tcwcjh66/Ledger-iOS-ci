@@ -295,17 +295,18 @@ enum DebtOptimizerV8 {
                     if cleared[i] == nil { cleared[i] = month }
                 }
             }
-            // 2) 剩余预算全部砸向当前优先级最高的未清债务
-            if pool > 0.009, let target = balances.firstIndex(where: { $0 > 0.009 }) {
-                let pay = min(balances[target], pool)
-                balances[target] -= pay
-                pool -= pay
-                if balances[target] <= 0.009 {
-                    balances[target] = 0
-                    if cleared[target] == nil { cleared[target] = month }
+            // 2) 剩余预算按优先级依次砸向未清债务（可跨多笔连续分配）
+            if pool > 0.009 {
+                for i in balances.indices where pool > 0.009 && balances[i] > 0.009 {
+                    let pay = min(balances[i], pool)
+                    balances[i] -= pay
+                    pool -= pay
+                    if balances[i] <= 0.009 {
+                        balances[i] = 0
+                        if cleared[i] == nil { cleared[i] = month }
+                    }
                 }
             }
-            if pool > 0.009 { break }
         }
         let feasible = !balances.contains(where: { $0 > 0.009 })
         let steps = ranked.indices.map { i in
