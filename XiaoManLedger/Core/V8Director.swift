@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(FoundationModels)
+import FoundationModels
+#endif
 
 // MARK: - v8.0 工程 3：真本地 AI 财务总监（本地检索/规则引擎 + Apple Foundation Models 升级）
 

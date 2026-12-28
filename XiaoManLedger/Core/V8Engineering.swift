@@ -26,7 +26,7 @@ struct StressReportV8: Sendable, Equatable {
 
 struct EngineeringCheckV8: Identifiable, Sendable, Equatable {
     enum Status: String, Sendable { case pass = "通过", warn = "优化中", info = "已启用" }
-    var id: String { title }
+    var id: String
     var title: String
     var status: Status
     var detail: String
