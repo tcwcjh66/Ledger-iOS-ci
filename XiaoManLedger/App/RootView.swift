@@ -404,6 +404,14 @@ struct RootView: View {
         case "vault7": v6Sheet = .vaultV7
         case "story7": v6Sheet = .storyV7
         case "class7": v6Sheet = .classV7
+        case "v75", "v75coach", "v75backup", "v75sync":
+            let q = url.query ?? ""
+            let host = url.host ?? ""
+            if q.contains("focus=coach") || host == "v75coach" { UserDefaults.standard.set("coach", forKey: "xm.v75.focus") }
+            else if q.contains("focus=backup") || host == "v75backup" { UserDefaults.standard.set("backup", forKey: "xm.v75.focus") }
+            else if q.contains("focus=sync") || host == "v75sync" { UserDefaults.standard.set("sync", forKey: "xm.v75.focus") }
+            else { UserDefaults.standard.set("compat", forKey: "xm.v75.focus") }
+            v6Sheet = .v75Studio
         case "v74", "renewal74", "acceptance74": v6Sheet = .v74Studio
         default: tab = .home
         }

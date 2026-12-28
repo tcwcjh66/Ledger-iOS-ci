@@ -430,15 +430,15 @@ final class V73RegressionTests: XCTestCase {
     // MARK: 17. 发布元数据与实际测试数校准
 
     func testV73ReleaseMetadataCalibrated() {
-        XCTAssertEqual(ReleaseQualityV7.version, "7.4.0")
-        XCTAssertEqual(ReleaseQualityV7.build, 740)
+        XCTAssertEqual(ReleaseQualityV7.version, "7.5.0")
+        XCTAssertEqual(ReleaseQualityV7.build, 750)
         XCTAssertEqual(ReleaseQualityV7.testCoverage.reduce(0) { $0 + $1.count }, ReleaseQualityV7.totalAutomationTests)
-        XCTAssertEqual(ReleaseQualityV7.totalAutomationTests, 254, "应等于 227 项单元/回归 + 27 条 XCUITest")
+        XCTAssertEqual(ReleaseQualityV7.totalAutomationTests, 284, "应等于 257 项单元/回归 + 27 条 XCUITest")
         XCTAssertEqual(ReleaseQualityV7.testCoverage.last?.name, "XCUITest 按钮级交互")
         XCTAssertEqual(ReleaseQualityV7.testCoverage.last?.count, 27)
-        XCTAssertEqual(ReleaseQualityV7.qaChecklist.count, 18)
+        XCTAssertEqual(ReleaseQualityV7.qaChecklist.count, 20)
         XCTAssertTrue(ReleaseQualityV7.qaChecklist.contains { $0.contains("v7.4.0") })
-        XCTAssertTrue(ReleaseQualityV7.changelog.first?.contains("7.4.0") ?? false)
+        XCTAssertTrue(ReleaseQualityV7.changelog.first?.contains("7.5.0") ?? false)
         let data = makeData(txs: [tx("t1", 10, DateKey.key(from: fixedNow))])
         var settings = data.settings
         settings.faceIDLock = true

@@ -59,3 +59,13 @@
 5. 7 天免费签名续签：到期前用 `Tools/LedgerRenewal.ps1 -VerifyOnly` 校验新 IPA，再通过 Sideloadly 覆盖安装并确认数据保留。
 
 > 上述未执行项已在交付说明中列为阻塞/待实测，不将“代码级兼容”表述为“真机已通过”。
+---
+
+## v7.5.0 更新（2026-12-28）：iOS 27 构建与验收补强
+
+> 本节取代上方 v7.3 时期“尚无 iOS 27 运行时”的旧结论。
+
+- CI 已从 `macos-15` / `Xcode_26.3.app` 迁移到 `xcode-27` runner，自动选择 Xcode 27.3 与 iOS 27.2 iPhone 模拟器（`SIM_UDID`）；单元测试、XCUITest 与 53 条深链冒烟全部运行在 iOS 27 运行时。
+- `Verify IPA` 增加 `DTSDKName` 以 `iphoneos27` 开头、`DTPlatformVersion` 以 `27` 开头的强断言，确保交付 IPA 真正由 Xcode 27 / iOS 27 SDK 构建。
+- App 内新增「工程收官 7.5 → iOS 27 验收 2.0」：实时读取系统版本、`DTSDKName`、Liquid Glass 可用性与 schema / 备份状态；3 项物理真机 P0 仍需连接 iPhone 手动勾选，不夸大为已通过。
+- 真机、Sideloadly 安装与 7 天续签仍以物理设备连接状态为准。

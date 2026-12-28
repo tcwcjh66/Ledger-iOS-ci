@@ -7007,6 +7007,1150 @@
           }
         }
       }
+    },
+    "1. 快捷指令 App → 新建快捷指令 → 搜索「Ledger」即可看到全部动作，也可以直接对 Siri 说「用 Ledger 本周花了多少」。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Shortcuts app → New Shortcut → search for Ledger to see every action, or ask Siri: “Ask Ledger how much I spent this week.”"
+          }
+        }
+      }
+    },
+    "2. 控制中心 → 长按空白处 → 添加控制 → 搜索 Ledger，选择「本地 AI 周报」「记一笔」等即可一键直达。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Control Center → touch and hold the background → Add Control → search Ledger and pick “Local AI Weekly Report” or “Quick Add”."
+          }
+        }
+      }
+    },
+    "3. 锁屏与灵动岛：在「系统生态 4.0」中开启实时活动后，预算进度会跟随记账自动更新。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. Lock Screen & Dynamic Island: enable Live Activities in System Ecosystem 4.0 and budget progress updates as you log transactions."
+          }
+        }
+      }
+    },
+    "44pt 最小点击区域": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "44pt minimum tap target"
+          }
+        }
+      }
+    },
+    "App Store 截图脚本、隐私与更新文案、v7.5 发布说明与验收清单": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store screenshot scripts, privacy copy, release notes and acceptance checklist"
+          }
+        }
+      }
+    },
+    "Apple Watch 同步与小组件": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch sync and widgets"
+          }
+        }
+      }
+    },
+    "Liquid Glass 材质": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liquid Glass material"
+          }
+        }
+      }
+    },
+    "Siri 一句话，周报与提醒直接到耳边": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One sentence to Siri — weekly report and alerts read straight to you"
+          }
+        }
+      }
+    },
+    "Siri 本周花了多少 / 异常提醒、控制中心本地 AI 周报按钮": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spent this week / anomaly alerts via Siri, plus a Local AI Report button in Control Center"
+          }
+        }
+      }
+    },
+    "String Catalog 抽取 / 合并工具、新增 UI 100% 中英双语、棘轮门禁": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "String Catalog extract / merge tools, 100% bilingual new UI, ratchet gate"
+          }
+        }
+      }
+    },
+    "Swift 6 并发审计、大文件清单、v7.5 模块化拆分与编译提速指南": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swift 6 concurrency audit, large-file inventory, v7.5 modular split and build-speed guide"
+          }
+        }
+      }
+    },
+    "VoiceOver 全页面巡检": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full-page VoiceOver inspection"
+          }
+        }
+      }
+    },
+    "VoiceOver 标签": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoiceOver labels"
+          }
+        }
+      }
+    },
+    "WebDAV 配置": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebDAV configuration"
+          }
+        }
+      }
+    },
+    "iCloud / CloudKit 登录状态": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud / CloudKit sign-in status"
+          }
+        }
+      }
+    },
+    "iOS 27 兼容分": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 compatibility score"
+          }
+        }
+      }
+    },
+    "iOS 27 兼容验收": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 compatibility acceptance"
+          }
+        }
+      }
+    },
+    "iOS 27 工程收官 × 细节体验": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 Engineering Finale × Detail Polish"
+          }
+        }
+      }
+    },
+    "iOS 27 真机冷启动与记账": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 device cold launch and logging"
+          }
+        }
+      }
+    },
+    "iOS 27 真机视觉回归": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 device visual regression"
+          }
+        }
+      }
+    },
+    "iOS 27 验收 2.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 Acceptance 2.0"
+          }
+        }
+      }
+    },
+    "iOS 27 验收 · AI 周报 · 备份轮换 · 同步自检 · 无障碍": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 acceptance · AI weekly report · Backup rotation · Sync self-check · Accessibility"
+          }
+        }
+      }
+    },
+    "上架物料 2.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Store assets 2.0"
+          }
+        }
+      }
+    },
+    "下一步建议": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next steps"
+          }
+        }
+      }
+    },
+    "以上内容由设备端规则与统计模型本地生成，不联网、不上传账本；仅作为消费参考，不构成投资建议。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generated on-device by local rules and statistical models. No network, no ledger upload; for reference only, not investment advice."
+          }
+        }
+      }
+    },
+    "体验与质量 7.4 延续": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experience & Quality 7.4 retained"
+          }
+        }
+      }
+    },
+    "保留最近 14 份 / 30 天、最新备份永不清理、90 天密码轮换提醒": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the latest 14 backups / 30 days, never delete the newest, 90-day password rotation reminder"
+          }
+        }
+      }
+    },
+    "关闭快捷入口提示": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close quick-entry tip"
+          }
+        }
+      }
+    },
+    "减弱动效": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reduce motion"
+          }
+        }
+      }
+    },
+    "分享报告": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share report"
+          }
+        }
+      }
+    },
+    "加密信封往返、双向合并幂等、WebDAV HTTPS 与 iCloud 状态体检": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encrypted envelope round-trip, idempotent two-way merge, WebDAV HTTPS and iCloud status check"
+          }
+        }
+      }
+    },
+    "加密信封编解码自检": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encrypted envelope codec self-check"
+          }
+        }
+      }
+    },
+    "加密导出请在「数据安全」中使用带密码的完整备份；本页只清理本地自动备份，不会删除当前账本流水。更换导出密码后旧备份仍可用旧密码打开，请自行妥善保管。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use Data Safety for password-protected full exports. This page only prunes local auto backups and never deletes current ledger entries. Old backups still open with the old password after you change it — keep it safe."
+          }
+        }
+      }
+    },
+    "动态字体 / 超大字号": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dynamic Type / extra-large text"
+          }
+        }
+      }
+    },
+    "单笔大额支出": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Large single transaction"
+          }
+        }
+      }
+    },
+    "双向合并幂等自检": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two-way merge idempotency self-check"
+          }
+        }
+      }
+    },
+    "双机同步自检": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two-device sync self-check"
+          }
+        }
+      }
+    },
+    "双机同步自检 2.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two-device Sync Self-check 2.0"
+          }
+        }
+      }
+    },
+    "双机同步诊断": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two-device sync diagnostics"
+          }
+        }
+      }
+    },
+    "双机真机互灌验证": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two-device real-device exchange check"
+          }
+        }
+      }
+    },
+    "双机真机验证步骤": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two-device real-device verification steps"
+          }
+        }
+      }
+    },
+    "可释放": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reclaimable"
+          }
+        }
+      }
+    },
+    "备份加密轮换 2.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup Encryption Rotation 2.0"
+          }
+        }
+      }
+    },
+    "备份占用": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup storage"
+          }
+        }
+      }
+    },
+    "备份轮换体检": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup rotation checkup"
+          }
+        }
+      }
+    },
+    "复制巡检清单": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy inspection checklist"
+          }
+        }
+      }
+    },
+    "复制诊断": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy diagnostics"
+          }
+        }
+      }
+    },
+    "大额单笔、疑似重复、分类飙升、小额高频、预算燃烧速度 5 类检测": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Large single charges, possible duplicates, category spikes, frequent small spends, fast budget burn — 5 detectors"
+          }
+        }
+      }
+    },
+    "如何添加到系统": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to add to the system"
+          }
+        }
+      }
+    },
+    "字号变化时自动换行，不截断关键信息": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text wraps automatically at larger sizes without truncating key info"
+          }
+        }
+      }
+    },
+    "密码建议轮换": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Password rotation"
+          }
+        }
+      }
+    },
+    "小额高频消费偏多": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Many small but frequent purchases"
+          }
+        }
+      }
+    },
+    "工程健康与拆分": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engineering health & split"
+          }
+        }
+      }
+    },
+    "工程收官中心": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engineering Finale Center"
+          }
+        }
+      }
+    },
+    "工程收官中心 7.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engineering Finale Center 7.5"
+          }
+        }
+      }
+    },
+    "已确认": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmed"
+          }
+        }
+      }
+    },
+    "异常消费提醒": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anomaly alerts"
+          }
+        }
+      }
+    },
+    "异常消费提醒 2.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anomaly Alerts 2.0"
+          }
+        }
+      }
+    },
+    "必选": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Required"
+          }
+        }
+      }
+    },
+    "打开 v7.5 工程中心": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open v7.5 Engineering Center"
+          }
+        }
+      }
+    },
+    "打开本地 AI 周报": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Local AI Weekly Report"
+          }
+        }
+      }
+    },
+    "按策略清理": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clean up by policy"
+          }
+        }
+      }
+    },
+    "提示：真机确认项需要在 iPhone 上实际体验后手动勾选；模拟器与自动检查项由 App 实时读取，不做任何夸大。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note: device-only items must be checked manually on a real iPhone after trying them. Simulator and automatic checks are read live from the app — nothing is overstated."
+          }
+        }
+      }
+    },
+    "新增 30 项 v7.5 回归，自动化测试累计 284 项（257 单元/回归 + 27 XCUITest）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 new v7.5 regression tests; 284 automation tests in total (257 unit/regression + 27 XCUITest)"
+          }
+        }
+      }
+    },
+    "新增「本周花了多少」「异常消费提醒」「打开工程中心」三条快捷指令，以及控制中心「本地 AI 周报」按钮。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three new shortcuts — Spent this week, Anomaly alerts, Open Engineering Center — plus a Local AI Report button in Control Center."
+          }
+        }
+      }
+    },
+    "无障碍巡检 2.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessibility Inspection 2.0"
+          }
+        }
+      }
+    },
+    "最低系统与方向": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimum OS & orientation"
+          }
+        }
+      }
+    },
+    "最多保留": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max kept"
+          }
+        }
+      }
+    },
+    "最新一份永远保留，其余按时间轮换": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The newest backup is always preserved; older ones rotate by time"
+          }
+        }
+      }
+    },
+    "最近 7 天同步记录": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync records in the last 7 days"
+          }
+        }
+      }
+    },
+    "最长保留": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max age"
+          }
+        }
+      }
+    },
+    "本周期未发现明显异常：没有重复记账、大额单笔或预算燃烧过快。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No obvious anomalies this period: no duplicate entries, large single charges or fast budget burn."
+          }
+        }
+      }
+    },
+    "本地 AI 周报 / 月报 2.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local AI Weekly / Monthly Report 2.0"
+          }
+        }
+      }
+    },
+    "本地 AI 周报与异常提醒": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local AI weekly report & anomaly alerts"
+          }
+        }
+      }
+    },
+    "本地化迁移 2.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Localization Migration 2.0"
+          }
+        }
+      }
+    },
+    "条件化新框架": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conditional new frameworks"
+          }
+        }
+      }
+    },
+    "构建 SDK": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build SDK"
+          }
+        }
+      }
+    },
+    "标记密码已轮换": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark password rotated"
+          }
+        }
+      }
+    },
+    "正在读取自动备份…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading auto backups…"
+          }
+        }
+      }
+    },
+    "点按确认": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to confirm"
+          }
+        }
+      }
+    },
+    "疑似重复记账": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Possible duplicate entry"
+          }
+        }
+      }
+    },
+    "真机 VoiceOver 巡检顺序": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Real-device VoiceOver inspection order"
+          }
+        }
+      }
+    },
+    "真机确认": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm on device"
+          }
+        }
+      }
+    },
+    "真机运行时 / SDK 审计、兼容评分、真机 P0 清单与可分享报告": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runtime / SDK audit, compatibility score, real-device P0 checklist and shareable report"
+          }
+        }
+      }
+    },
+    "示例按钮 · 最小 44pt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sample button · 44pt minimum"
+          }
+        }
+      }
+    },
+    "示例按钮，最小点击区域 44 点": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sample button, minimum 44-point tap target"
+          }
+        }
+      }
+    },
+    "立即备份一份": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back up now"
+          }
+        }
+      }
+    },
+    "系统版本": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OS version"
+          }
+        }
+      }
+    },
+    "系统生态 2.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System Ecosystem 2.0"
+          }
+        }
+      }
+    },
+    "自动备份可用": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto backup available"
+          }
+        }
+      }
+    },
+    "自动备份轮换策略": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto backup rotation policy"
+          }
+        }
+      }
+    },
+    "自检只在设备上验证加密信封编解码、双向合并幂等与配置状态，不会上传或改动任何流水。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This self-check only verifies the encrypted envelope codec, idempotent two-way merge and configuration on-device. It never uploads or changes any transactions."
+          }
+        }
+      }
+    },
+    "覆盖率提升": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coverage boost"
+          }
+        }
+      }
+    },
+    "记一笔 2.0、保存筛选、图表 / 规则 / 导入 / 预测全部保留": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick Add 2.0, saved filters and charts / rules / import / forecast all retained"
+          }
+        }
+      }
+    },
+    "账本 schema": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ledger schema"
+          }
+        }
+      }
+    },
+    "超大动态字体布局、VoiceOver 标签、44pt 点击区、降低透明度 / 减弱动效": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Large Dynamic Type layout, VoiceOver labels, 44pt targets, Reduce Transparency / Reduce Motion"
+          }
+        }
+      }
+    },
+    "超大字体布局示例": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Large text layout sample"
+          }
+        }
+      }
+    },
+    "近 7 天与月度叙事、储蓄率、分类占比、上期对比与下一步建议": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7-day and monthly narrative, savings rate, category share, period comparison and next-step advice"
+          }
+        }
+      }
+    },
+    "近 7 天周报": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 7 days"
+          }
+        }
+      }
+    },
+    "通知异常": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notify anomalies"
+          }
+        }
+      }
+    },
+    "重新检测": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Re-check"
+          }
+        }
+      }
+    },
+    "重新自检": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run self-check again"
+          }
+        }
+      }
+    },
+    "预算消耗偏快": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budget burning fast"
+          }
+        }
+      }
+    },
+    "首页 → 记一笔 → 统计 → 趣味中心 → 工程收官中心 → 本页。每个页面确认：朗读顺序合理、按钮有名称、金额与状态可读、44pt 点击区不误触。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home → Add Transaction → Stats → Fun Hub → Engineering Finale Center → this page. On each page confirm: logical reading order, named buttons, readable amounts and states, and no mis-taps on 44pt targets."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

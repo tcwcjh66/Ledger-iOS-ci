@@ -88,6 +88,7 @@ struct XiaoManWidgetsBundle: WidgetBundle {
         LedgerSafeTodayWidgetV7()
         LedgerV7GlanceWidget()
         LedgerReconcileControlV7()
+        LedgerV75CoachControl()
     }
 }
 
@@ -330,3 +331,4 @@ struct AccessoryCircularView: View {
         }
     }
 }
+

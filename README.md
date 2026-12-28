@@ -1,8 +1,27 @@
-# Ledger · 原生 iOS 记账 App（Xcode 工程：XiaoManLedger）· v7.4.0
+# Ledger · 原生 iOS 记账 App（Xcode 工程：XiaoManLedger）· v7.5.0
 
 「小得盈满」——原生 iPhone 记账 App。SwiftUI + SwiftData 全量重写，液态玻璃（Liquid Glass）设计语言，白 → 冰蓝渐变底板，只做 iPhone 竖屏，兼容 **iOS 18 → iOS 27**（iOS 26 / 27 自动启用系统原生 Liquid Glass 材质）。
 
-> 历史版本说明保留在下方；最新工程状态以本节 v7.4.0 与 `Docs/v7.4-发布说明与验收.md` 为准。
+> 历史版本说明保留在下方；最新工程状态以本节 v7.5.0 与 `Docs/v7.5-发布说明与验收.md` 为准。
+
+---
+
+### v7.5 新增：iOS 27 工程收官 × 细节体验（兼容验收 · 本地 AI 2.0 · 备份轮换 · 同步自检 · 284 项自动化）
+
+| 工程 | 落地内容 | 主要文件 |
+| --- | --- | --- |
+| iOS 27 兼容验收 2.0 | 实时读取系统版本与 `DTSDKName`，展示 iOS 27 原生 Liquid Glass / 兼容模式、最低系统与条件化框架、账本 schema、备份状态；3 项真机 P0 可手动确认并生成可分享报告 | `Core/V75Engineering.swift`、`Features/Hub/V75/V75FeatureViews.swift` |
+| 本地 AI 周报 / 月报 2.0 | 近 7 天与月度叙事、收入 / 支出 / 结余 / 储蓄率、最大分类、上期环比、可复制分享报告；全部设备本地计算 | `Core/V75Engineering.swift`、`Features/Hub/V75/V75FeatureViews.swift` |
+| 异常消费提醒 2.0 | 大额单笔、同日同额疑似重复、分类支出飙升 / 新增、小额高频、预算燃烧过快 5 类检测，最多展示 6 条并支持本地通知 | `Core/V75Engineering.swift`、`Features/Hub/V75/V75FeatureViews.swift` |
+| 备份加密轮换 2.0 | 保留最近 14 份 / 30 天、最新一份永不清理、按策略清理并统计可释放空间、90 天导出密码轮换提醒与一键备份 | `Core/V75Engineering.swift`、`Features/Hub/V75/V75FeatureViews.swift` |
+| 双机同步自检 | 加密信封编解码往返、双向合并幂等、WebDAV HTTPS / iCloud 登录状态 / 最近 7 天同步记录自动巡检，另含双机真机互灌 4 步验证清单 | `Core/V75Engineering.swift`、`Features/Hub/V75/V75SystemViews.swift` |
+| 系统生态 2.0 | 新增 Siri / 快捷指令 `WeeklyCoachVoiceIntent`、`AnomalyAlertIntent`、`OpenV75StudioIntent`，控制中心新增「本地 AI 周报」按钮 `LedgerV75CoachControl` | `Intents/LedgerIntents.swift`、`XiaoManWidgets/LedgerV75Widgets.swift` |
+| 无障碍巡检 2.0 | 超大动态字体示例、VoiceOver 标签、44pt 点击区、降低透明度 / 减弱动效实时状态与真机巡检清单 | `Core/V75Engineering.swift`、`Features/Hub/V75/V75SystemViews.swift` |
+| 工程健康与并发 | `SWIFT_STRICT_CONCURRENCY = complete` 全 14 个配置启用；新增严格并发审计（0 处 `@unchecked Sendable` / `nonisolated(unsafe)`）、无障碍巡检与工程健康脚本；v7.5 新模块全部 ≤ 800 行 | `Scripts/concurrency_audit_v75.py`、`Scripts/a11y_audit_v75.py`、`Scripts/engineering_report_v75.py` |
+| 本地化迁移 2.0 | 新界面 104 条文案全部补齐英文（String Catalog 637 → 741 条）；新增旧硬编码导出 / 合并 / 基线收缩工具，棘轮门禁新增未收录保持 0 | `Resources/Localizable.xcstrings`、`Scripts/localization_migrate_v75.py` |
+| 测试、CI 与物料 | 新增 30 项 v7.5 回归测试，累计 284 项自动化（257 单元/回归 + 27 XCUITest）；CI 增加 3 个审计步骤与 `v75` 深链冒烟，产物升级 v7.5 / `iphoneos27`；补齐 App Store 截图脚本、更新文案与验收清单 | `XiaoManTests/V75RegressionTests.swift`、`.github/workflows/ios-acceptance.yml`、`Docs/v7.5-*` |
+
+> 版本：`7.5.0 (750)`。边界：CI 已升级到 `xcode-27` runner（Xcode 27.3 / iOS 27 SDK / iOS 27.2 模拟器），本轮 v7.5 构建与测试结果以 GitHub Actions 实跑为准；当前未连接 iPhone，Sideloadly 真机安装、iOS 27 真机视觉回归与双机真机互灌需连接设备后完成；旧页面 1,352 条硬编码中文已提供迁移队列与批量合并工具，尚未全量人工翻译。
 
 ---
 

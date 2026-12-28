@@ -480,6 +480,55 @@ struct OpenUpdateCenterIntent: AppIntent {
     }
 }
 
+// MARK: - v7.5 本地 AI 周报 / 异常提醒 / 工程中心
+
+struct WeeklyCoachVoiceIntent: AppIntent {
+    static var title: LocalizedStringResource = "问 Ledger 本周花了多少"
+    static var description: IntentDescription = IntentDescription("在设备本地生成近 7 天消费周报与异常提醒，不修改账本、不上传数据。")
+    static var openAppWhenRun: Bool = false
+
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let reply: String = await MainActor.run {
+            let store = LedgerStore(repository: JSONFileLedgerRepository())
+            let report = LocalAICoachV75.weeklyReport(data: store.data)
+            if report.transactionCount == 0 { return "本周还没有流水，记一笔后就能生成周报啦" }
+            let first = report.highlights.prefix(2).joined(separator: " ")
+            if let a = report.anomalies.first {
+                return "本周支出 \(Money.symbol(report.expense))。\(first) 提醒：\(a.title)。"
+            }
+            return "本周支出 \(Money.symbol(report.expense))，收入 \(Money.symbol(report.income))。\(first)"
+        }
+        return .result(dialog: IntentDialog(stringLiteral: reply))
+    }
+}
+
+struct AnomalyAlertIntent: AppIntent {
+    static var title: LocalizedStringResource = "异常消费提醒"
+    static var description: IntentDescription = IntentDescription("扫描本月的重复记账、大额单笔、预算消耗过快与分类支出飙升。")
+    static var openAppWhenRun: Bool = false
+
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let reply: String = await MainActor.run {
+            let store = LedgerStore(repository: JSONFileLedgerRepository())
+            let report = LocalAICoachV75.monthlyReport(data: store.data)
+            guard let first = report.anomalies.first else { return "本月暂未发现异常消费，节奏很稳 ✨" }
+            return "发现 \(report.anomalies.count) 条值得留意：\(first.title) — \(first.detail)"
+        }
+        return .result(dialog: IntentDialog(stringLiteral: reply))
+    }
+}
+
+struct OpenV75StudioIntent: AppIntent {
+    static var title: LocalizedStringResource = "打开 Ledger 工程中心"
+    static var description: IntentDescription = IntentDescription("打开 v7.5 工程收官中心：iOS 27 验收、本地 AI 周报、备份轮换、同步自检与无障碍。")
+    static var openAppWhenRun: Bool = true
+
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        await DeepLinkOpenIntent.open("v75")
+        return .result(dialog: "Ledger 工程中心已打开 🧩")
+    }
+}
+
 struct XiaoManShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
@@ -562,6 +611,24 @@ struct XiaoManShortcuts: AppShortcutsProvider {
             phrases: ["用 \(.applicationName) 看年度预算", "\(.applicationName) 年度预算"],
             shortTitle: "年度预算",
             systemImageName: "calendar.badge.clock"
+        )
+        AppShortcut(
+            intent: WeeklyCoachVoiceIntent(),
+            phrases: ["用 \(.applicationName) 本周花了多少", "\(.applicationName) 本周周报"],
+            shortTitle: "本周周报",
+            systemImageName: "brain.head.profile"
+        )
+        AppShortcut(
+            intent: AnomalyAlertIntent(),
+            phrases: ["用 \(.applicationName) 异常消费提醒", "\(.applicationName) 有没有异常消费"],
+            shortTitle: "异常消费",
+            systemImageName: "exclamationmark.triangle.fill"
+        )
+        AppShortcut(
+            intent: OpenV75StudioIntent(),
+            phrases: ["用 \(.applicationName) 打开工程中心", "\(.applicationName) 工程收官中心"],
+            shortTitle: "工程中心",
+            systemImageName: "puzzlepiece.extension.fill"
         )
     }
 }

@@ -24,11 +24,11 @@ enum AppUpdateChecker {
     static let actionsURLString = "https://github.com/tcwcjh66/Ledger-iOS/actions"
 
     static var currentVersion: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "7.4.0"
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "7.5.0"
     }
 
     static var currentBuild: Int {
-        Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "740") ?? 740
+        Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "750") ?? 750
     }
 
     static var currentBuildText: String { "\(currentBuild)" }
@@ -64,6 +64,14 @@ enum AppUpdateChecker {
     }
 
     static let changelog: [ChangelogEntry] = [
+        ChangelogEntry(version: "7.5.0", title: "iOS 27 工程收官 × 细节体验", date: "2026-12-28", items: [
+            "iOS 27 兼容验收 2.0：读取真实运行时与 DTSDKName，Liquid Glass 原生材质、真机 P0 清单与可分享兼容报告",
+            "本地 AI 周报 / 月报 2.0：近 7 天与月度叙事、储蓄率、分类占比、上期对比与下一步建议，离线计算不上传",
+            "异常消费提醒 2.0：大额单笔、疑似重复、分类支出飙升、小额高频、预算燃烧过快 5 类检测并支持本地通知",
+            "备份加密轮换 2.0：保留最近 14 份 / 30 天、最新一份永不清理、90 天密码轮换提醒；双机同步自检与合并幂等验证",
+            "系统生态 2.0：Siri 新增「本周花了多少」「异常消费提醒」「打开工程中心」，控制中心新增本地 AI 周报按钮",
+            "无障碍巡检 2.0：超大动态字体布局、VoiceOver 标签、44pt 点击区与降低透明度 / 减弱动效状态；新增 30 项回归测试，累计 284 项自动化；版本升级至 7.5.0 (750)"
+        ]),
         ChangelogEntry(version: "7.4.0", title: "生活体验 × 质量收口", date: "2026-12-28", items: [
             "记一笔 2.0：支持 12+8 / 35-6 / 12×3 / 100÷4 金额表达式、连续记账不关闭面板、同备注 / 同账户智能分类记忆",
             "搜索 2.0：分类与账户组合筛选、保存常用筛选、一句话解析「上个月 餐饮 大于100」并自动套用条件",

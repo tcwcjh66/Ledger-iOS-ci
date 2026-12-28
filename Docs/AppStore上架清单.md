@@ -99,3 +99,14 @@
 - 审核备注：直接使用 `Docs/AppStore提审包.md` 第 5 节英文 Review Notes；如被问到 CKShare / Family Sharing，按第 6 节第 6 条回答。
 - 元数据：App Name / Subtitle / Promotional Text / Keywords / Description / What's New 均在 `Docs/AppStore提审包.md`；6 张 6.7" 截图脚本与中英文标题见第 2 节。
 - 仍需人工在 Mac 上完成：Xcode 真机编译、XCTest / UI 冒烟、免费签名双机验证；清单见 `Docs/Mac真机验收与双机测试.md`。
+
+---
+
+## v7.5.0 更新（2026-12-28）：iOS 27 构建与验收补强
+
+> 本节取代上方 v7.3 时期“尚无 iOS 27 运行时”的旧结论。
+
+- CI 已从 `macos-15` / `Xcode_26.3.app` 迁移到 `xcode-27` runner，自动选择 Xcode 27.3 与 iOS 27.2 iPhone 模拟器（`SIM_UDID`）；单元测试、XCUITest 与 53 条深链冒烟全部运行在 iOS 27 运行时。
+- `Verify IPA` 增加 `DTSDKName` 以 `iphoneos27` 开头、`DTPlatformVersion` 以 `27` 开头的强断言，确保交付 IPA 真正由 Xcode 27 / iOS 27 SDK 构建。
+- App 内新增「工程收官 7.5 → iOS 27 验收 2.0」：实时读取系统版本、`DTSDKName`、Liquid Glass 可用性与 schema / 备份状态；3 项物理真机 P0 仍需连接 iPhone 手动勾选，不夸大为已通过。
+- 真机、Sideloadly 安装与 7 天续签仍以物理设备连接状态为准。

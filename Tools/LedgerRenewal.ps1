@@ -147,7 +147,7 @@ function Save-LatestIpaFromActions {
         [System.IO.Compression.ZipFile]::ExtractToDirectory($zip, $extract)
         $ipa = Get-ChildItem -LiteralPath $extract -Recurse -Filter '*.ipa' | Select-Object -First 1
         if (-not $ipa) { throw '压缩包里没有 IPA' }
-        $dst = Join-Path $script:ChatRoot 'Ledger-iOS-v7.4.0-unsigned.ipa'
+        $dst = Join-Path $script:ChatRoot 'Ledger-iOS-v7.5.0-unsigned.ipa'
         Copy-Item -LiteralPath $ipa.FullName -Destination $dst -Force
         return (Get-Item -LiteralPath $dst)
     } catch {

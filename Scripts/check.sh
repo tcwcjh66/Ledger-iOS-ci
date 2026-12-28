@@ -54,13 +54,14 @@ PY
 echo "== 2/4 解析 project.pbxproj =="
 python3 - <<'PY'
 raw = open('XiaoManLedger.xcodeproj/project.pbxproj', encoding='utf-8').read()
-assert raw.count('MARKETING_VERSION = 7.4.0;') == 14, f"v7.4.0 配置数量异常：{raw.count('MARKETING_VERSION = 7.4.0;')}"
-assert raw.count('CURRENT_PROJECT_VERSION = 740;') == 14, f"build 740 配置数量异常：{raw.count('CURRENT_PROJECT_VERSION = 740;')}"
-for old in ['7.3.0', '7.2.0', '7.1.0', '7.0.0', '6.0.0', '5.0.0', '4.0.0', '3.8.0', '3.7.0', '3.6.0', '3.4.0']:
+assert raw.count('MARKETING_VERSION = 7.5.0;') == 14, f"v7.5.0 配置数量异常：{raw.count('MARKETING_VERSION = 7.5.0;')}"
+assert raw.count('CURRENT_PROJECT_VERSION = 750;') == 14, f"build 750 配置数量异常：{raw.count('CURRENT_PROJECT_VERSION = 750;')}"
+assert raw.count('SWIFT_STRICT_CONCURRENCY = complete;') == 14, f"严格并发配置数量异常：{raw.count('SWIFT_STRICT_CONCURRENCY = complete;')}"
+for old in ['7.4.0', '7.3.0', '7.2.0', '7.1.0', '7.0.0', '6.0.0', '5.0.0', '4.0.0', '3.8.0', '3.7.0', '3.6.0', '3.4.0']:
     assert f'MARKETING_VERSION = {old};' not in raw, f'仍有旧版本号 {old} 未替换'
-for old_build in ['730', '720', '710', '700', '600', '500', '400', '380', '370', '360', '340']:
+for old_build in ['740', '730', '720', '710', '700', '600', '500', '400', '380', '370', '360', '340']:
     assert f'CURRENT_PROJECT_VERSION = {old_build};' not in raw, f'仍有旧 build {old_build} 未替换'
-print('  ok  project.pbxproj 版本号 v7.4.0 (740) · 14 个配置全部同步')
+print('  ok  project.pbxproj 版本号 v7.5.0 (750) · 14 个配置全部同步 · Swift 严格并发 complete')
 try:
     from pbxproj import XcodeProject
 except ImportError:
@@ -78,7 +79,7 @@ else:
     assert 'XiaoManUITests' in raw and 'com.apple.product-type.bundle.ui-testing' in raw, 'XCUITest UI 测试 target 未接入'
     assert 'XiaoManShare.appex' in raw and 'com.xiaoman.ledger.share' in raw, 'Share Extension 未嵌入 App target'
     assert 'CODE_SIGN_ENTITLEMENTS = Config/XiaoManLedger.icloud.entitlements;' not in raw, '默认不要接入 iCloud entitlement，避免破坏免费 Apple ID 侧载签名（见 Docs/iCloud同步.md）'
-    print('  ok  v7.4.0 (740) 版本号 + Share/Widgets/Watch 已嵌入 App + LedgerWatch/Widgets/XCUITest target 已接入')
+    print('  ok  v7.5.0 (750) 版本号 + Share/Widgets/Watch 已嵌入 App + LedgerWatch/Widgets/XCUITest target 已接入')
 PY
 
 echo "== 3/4 Swift 语法解析（swiftc -parse） =="

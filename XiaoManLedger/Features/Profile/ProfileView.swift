@@ -457,6 +457,12 @@ struct ProfileView: View {
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("profile.v74")
                     divider
+                    NavigationLink(value: HubDestination.v75Studio) {
+                        rowContent(icon: "puzzlepiece.extension.fill", color: "#5AB8FF", title: "工程收官中心 7.5", subtitle: "iOS 27 验收 · AI 周报 · 备份轮换 · 同步自检 · 无障碍", chevron: true)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("profile.v75")
+                    divider
                     Button {
                         showResetSampleConfirm = true
                     } label: {

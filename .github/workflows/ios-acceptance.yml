@@ -8,7 +8,7 @@ on:
 jobs:
   build-ipa:
     runs-on: xcode-27
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -60,6 +60,12 @@ jobs:
         run: |
           python3 Scripts/localization_audit.py --limit 20
 
+      - name: Engineering audits (Swift concurrency / a11y / module health)
+        run: |
+          python3 Scripts/concurrency_audit_v75.py
+          python3 Scripts/a11y_audit_v75.py
+          python3 Scripts/engineering_report_v75.py
+
       - name: Run ALL XiaoManTests unit + regression tests (iOS 27 simulator)
         run: |
           set -o pipefail
@@ -105,6 +111,7 @@ jobs:
           fi
 
       - name: Run XCUITest button-level UI tests (iOS 27 simulator)
+        timeout-minutes: 50
         run: |
           set -o pipefail
           test -n "$SIM_UDID"
@@ -184,7 +191,7 @@ jobs:
             "reconcile7:reconcile7" "ai4:ai4" "invoice7:invoice7" "forecast7:forecast7" "radar7:radar7"
             "scenes7:scenes7" "freedom7:freedom7" "watch7:watch7" "quality7:quality7" "vault7:vault7"
             "story7:story7" "class7:class7" "search:search" "budgetview:budgetview" "performance5:performance5"
-            "backupcenter:backupcenter" "debt5:debt5" "familyplus:familyplus" "v74:v74"
+            "backupcenter:backupcenter" "debt5:debt5" "familyplus:familyplus" "v74:v74" "v75:v75"
           )
           passed=0
           for item in "${routes[@]}"; do
@@ -220,7 +227,7 @@ jobs:
             -derivedDataPath build/WatchDerivedData \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/watch.log
 
-      - name: Build unsigned IPA (v7.4 · Xcode 27 / iOS 27 SDK)
+      - name: Build unsigned IPA (v7.5 · Xcode 27 / iOS 27 SDK)
         run: |
           set -o pipefail
           bash Scripts/build_unsigned_ipa.sh
@@ -245,7 +252,7 @@ jobs:
           import plistlib
           ww = plistlib.load(open('build/watch_widget_info.plist', 'rb'))
           assert ww.get('CFBundleIdentifier') == 'com.xiaoman.ledger.watchkitapp.widget', ww.get('CFBundleIdentifier')
-          assert ww.get('CFBundleShortVersionString') == '7.4.0', ww.get('CFBundleShortVersionString')
+          assert ww.get('CFBundleShortVersionString') == '7.5.0', ww.get('CFBundleShortVersionString')
           ext = ww.get('NSExtension') or {}
           assert ext.get('NSExtensionPointIdentifier') == 'com.apple.widgetkit-extension', ext
           print('Watch Widget Info.plist OK:', ww.get('CFBundleIdentifier'), ext.get('NSExtensionPointIdentifier'))
@@ -263,8 +270,8 @@ jobs:
           python3 - <<'PY'
           import plistlib
           p = plistlib.load(open('build/app_info.plist', 'rb'))
-          assert p.get('CFBundleShortVersionString') == '7.4.0', p.get('CFBundleShortVersionString')
-          assert str(p.get('CFBundleVersion')) == '740', p.get('CFBundleVersion')
+          assert p.get('CFBundleShortVersionString') == '7.5.0', p.get('CFBundleShortVersionString')
+          assert str(p.get('CFBundleVersion')) == '750', p.get('CFBundleVersion')
           sdk = p.get('DTSDKName', '')
           platform = p.get('DTPlatformVersion', '')
           assert sdk.startswith('iphoneos27'), sdk
@@ -276,7 +283,7 @@ jobs:
       - name: Upload unsigned IPA
         uses: actions/upload-artifact@v4
         with:
-          name: Ledger-iOS-v7.4-unsigned-ipa
+          name: Ledger-iOS-v7.5-unsigned-ipa
           path: build/Ledger-iOS-v*-unsigned.ipa
           if-no-files-found: error
           retention-days: 14
@@ -285,7 +292,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Ledger-v7.4-full-test-evidence
+          name: Ledger-v7.5-full-test-evidence
           path: |
             build/test.log
             build/uitest.log
@@ -294,3 +301,4 @@ jobs:
             build/smoke/*.png
           if-no-files-found: ignore
           retention-days: 14
+
