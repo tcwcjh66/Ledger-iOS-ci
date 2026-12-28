@@ -679,7 +679,7 @@ struct V74RulesView: View {
         if !rule.regex.isEmpty { parts.append("正则: \(rule.regex)") }
         if let mn = rule.minAmount { parts.append("≥\(TxDraft.text(from: mn))") }
         if let mx = rule.maxAmount { parts.append("≤\(TxDraft.text(from: mx))") }
-        if let acc = rule.accountId, !acc.isEmpty { parts.append(store.accountName(acc)) }
+        if let acc = rule.accountId, !acc.isEmpty { parts.append(store.account(acc)?.name ?? "账户") }
         if !rule.weekdays.isEmpty { parts.append("星期: " + rule.weekdays.map { "\($0)" }.joined(separator: ",")) }
         return parts.joined(separator: " · ")
     }
