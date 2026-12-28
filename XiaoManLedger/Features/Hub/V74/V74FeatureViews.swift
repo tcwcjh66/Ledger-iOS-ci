@@ -108,9 +108,9 @@ struct V74RenewalView: View {
     }
 
     private var countdownBig: String {
-        guard let status.daysLeft else { return "—" }
+        guard let days = status.daysLeft else { return "—" }
         if status.state == .expired { return "已过期" }
-        return "\(max(0, status.daysLeft)) 天"
+        return "\(max(0, days)) 天"
     }
 
     private var countdownSub: String {
